@@ -91,7 +91,7 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
 #lN{font-weight:700;font-size:15px}#lN:empty{display:none}
 .news #lL{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px;overflow-y:auto;touch-action:pan-y;flex:1 1 0;min-height:0}
 #lL li,.news .cq .bem{border:0;padding:6px 8px;background:var(--mist);border-radius:10px;display:flex;align-items:center;gap:8px;flex:none;color:var(--ink)}#lL div,.bem div{flex:1;min-width:0}#lL li b,.bem b{white-space:normal!important;font-size:18px!important;line-height:1.15!important}#lL span,.bem span{font-size:13px;line-height:1.25;display:block;color:var(--mut)}
-#lL canvas,.bem canvas{position:static;flex:none;width:64px;height:60px;background:#8fcbe6;border-radius:8px}#lL .go{width:auto;min-width:84px;min-height:44px;font-size:16px;padding:2px 10px 0;margin:0 0 4px;flex:none}#lL .meu{background:#fff3c4}#lL .tranca{background:#ececea}#lL .tranca canvas{filter:brightness(0);opacity:.28;background:none}#lL .tranca b{color:var(--mut)}#lL .tranca .go{background:#d6d5cf;color:#4a4a46;box-shadow:none;border-color:#9a9993;opacity:1}#lL .tranca svg{width:15px;height:15px;vertical-align:-1px;margin-right:5px}
+#lL canvas,.bem canvas{position:static;flex:none;width:64px;height:60px;background:#8fcbe6;border-radius:8px}#lL .go{width:auto;min-width:84px;min-height:44px;font-size:16px;padding:2px 10px 0;margin:0 0 4px;flex:none}#lL .meu{background:#fff3c4}#lL .passou{opacity:.5}#lL .passou .go{background:none;box-shadow:none;border-color:transparent;opacity:1}#lL .tranca{background:#ececea}#lL .tranca canvas{filter:brightness(0);opacity:.28;background:none}#lL .tranca b{color:var(--mut)}#lL .tranca .go{background:#d6d5cf;color:#4a4a46;box-shadow:none;border-color:#9a9993;opacity:1}#lL .tranca svg{width:15px;height:15px;vertical-align:-1px;margin-right:5px}
 .news .ouros{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.news .ouros li{border:0;background:var(--mist);border-radius:10px;padding:6px;text-align:center;font-size:12px;line-height:1.25;color:var(--mut)}.ouros canvas{position:static;display:block;width:100%;height:auto;background:#16202b;border-radius:8px;margin-bottom:4px}.news .ouros b{white-space:normal;font-size:15px;line-height:1.15}.ouros .falta canvas{filter:brightness(0);background:none;opacity:.22}.news .ouros .falta b{color:var(--mut)}
 #aviso.ouro{background:#c79f1dc0}#aviso.ouro #aI{background:#16202b}
 .linha{display:flex;align-items:center;justify-content:center;gap:10px}.linha .go{font-size:17px;padding:2px 18px 0}.linha .site{margin:0!important;white-space:nowrap}
@@ -921,7 +921,7 @@ const LOJA=[
  {id:'relogio',c:'r',n:'Relógio cravejado',t:'Não dá para ver a hora. Nem precisa.',p:600,o:{rel:'#bff3ff'}},
  {id:'dourado',c:'r',n:'Uniforme de fio de ouro',t:'Não pode lavar na máquina.',p:3000,o:{...T_('#ffd23c',{trim:'#fff3b0'}),...P_('#e0a91c'),sock:'#fff3b0'}},
  {id:'raqueteouro',c:'r',n:'Raquete de ouro 24k',t:'Pesa quatro quilos. Ótima para fotos.',p:9000,o:{rq:'#ffb800',wrist:'#ffd23c'}},
- {id:'coroa',c:'r',n:'Coroa cravejada',t:'Discreta, como todo campeão.',p:25000,o:{coroa:1,cap:null,visor:null}},
+ {id:'coroa',c:'r',n:'Coroa cravejada',t:'Discreta, como todo campeão.',p:25000,o:{coroa:1}},
 
  {id:'barraca',c:'i',n:'Barraca de camping',t:'Vista para a represa.',p:.1,d(){poly('#ff7a2c',-34,0,0,-40,34,0);poly('#c8551a',0,-40,34,0,12,0);poly('#5a2a10',-9,0,0,-26,9,0)}},
  {id:'kitnet',c:'i',n:'Kitnet de 18 m²',t:'Da cama já dá para fritar o ovo.',p:2,d(){rect('#e9dcb8',-18,-44,36,44);rect('#cbb98c',10,-44,8,44);rect('#8a5a30',-12,-22,11,22,1);rect('#8fcbe6',2,-36,8,10);rect('#a34a2c',-21,-48,42,6,1);rect('#8fcbe6',-12,-36,10,8)}},
@@ -988,8 +988,10 @@ const NIVEL=[
 ];
 const grau=c=>{let n=c.tour=='g'?c.i*2:{f:8,i:10,c:12,a:14}[c.tour];if(c.tour=='a'||c.nv>=14){const b=c.best||999,g=c.slams||0;n=Math.max(n,b<=10?17:b<=50?16:b<=100?15:14,g?18:0,b==1?g>=12?22:g>=8?21:g>=4?20:19:0)}return Math.max(n,c.nv||0)};
 /* Carreiras de antes do Four Seasons: os níveis de cima andam duas casas, e quem acabou de chegar ao Interclubes passa por ele */
+/* Um veículo e um imóvel por vez: fica só o mais caro. Roupas acumulam */
+const soUm=c=>{if(c.bens)for(const k of'vi'){const m=melhor(c,k);if(m)c.bens=c.bens.filter(id=>id==m.id||(peca(id)||{}).c!=k)}};
 function migra(c){
-  if(!c||c.fs)return c;c.fs=1;if(c.tour=='i'&&c.titles>4)c.nv=Math.max(c.nv||0,9);if(c.nv>=8)c.nv+=2;
+  if(c)soUm(c);if(!c||c.fs)return c;c.fs=1;if(c.tour=='i'&&c.titles>4)c.nv=Math.max(c.nv||0,9);if(c.nv>=8)c.nv+=2;
   if(c.tour=='i'&&!c.i&&c.titles<=4&&c.slots.every(x=>!x)){c.tour='f';c.nv=8}return c;
 }
 const nivel=c=>NIVEL[c&&c.tour?grau(c):0][0];
@@ -1084,20 +1086,21 @@ const tenho=id=>(C.bens||[]).includes(id),uso=id=>(C.usa||[]).some(u=>u.i=='r:'+
 const figLoja=a=>a.c=='r'?pic(()=>at(28,54,()=>person(comRaquete({...vestido(C),...a.o}),0),.56),2):pic(()=>at(30,47,()=>a.d(),.56),2);
 const vida=c=>(w,h)=>{const G=g.createLinearGradient(0,0,0,h);G.addColorStop(0,'#8ccbea');G.addColorStop(1,'#f3f6d8');g.fillStyle=G;g.fillRect(0,0,w,h);rect('#7fb07a',0,h-34,w,34);rect('#5b6068',0,h-20,w,20);for(let i=0;i<8;i++)rect('#ffdd57',8+i*46,h-9,24,2.5);
   const i=melhor(c,'i'),v=melhor(c,'v');if(i)at(w-70,h-22,()=>i.d(),1.15);if(v)at(68,h-7,()=>v.d(),1.05)};
-const rola=()=>{const l=LOJA.filter(a=>a.c==aba),n=l.reduce((m,a,i)=>!tenho(a.id)&&a.p<=C.money?i:m,0),e=$('lL').children[n];$('lL').scrollTop=e?Math.max(0,e.offsetTop-$('lL').offsetTop-90):0};
+const rola=()=>{const l=LOJA.filter(a=>a.c==aba),mi=aba=='r'?null:melhor(C,aba),n=l.reduce((m,a,i)=>tenho(a.id)&&mi||!tenho(a.id)&&a.p<=C.money&&!(mi&&mi.p>a.p)?i:m,0),e=$('lL').children[n];$('lL').scrollTop=e?Math.max(0,e.offsetTop-$('lL').offsetTop-90):0};
 function loja(k){
   if(k)aba=k;mode='loja';ult=ult||vestido(C);vis=[ult,vestido(C)];ult=null;
   $('lG').textContent=money(C.money);for(const b of $('lT').children)b.setAttribute('aria-pressed',b.dataset.k==aba);
   $('lL').replaceChildren(...LOJA.filter(a=>a.c==aba).map(a=>{
-    const e=document.createElement('li'),b=document.createElement('button'),t=tenho(a.id),f=a.p-C.money;e.append(figLoja(a));e.insertAdjacentHTML('beforeend',`<div><b>${a.n}</b><span>${a.t}</span></div>`);
+    const e=document.createElement('li'),b=document.createElement('button'),t=tenho(a.id),f=a.p-C.money,mi=a.c=='r'?null:melhor(C,a.c);e.append(figLoja(a));e.insertAdjacentHTML('beforeend',`<div><b>${a.n}</b><span>${a.t}</span></div>`);
     b.className='go';if(t){e.className='meu';if(a.c=='r'){b.textContent=uso(a.id)?'Tirar':'Vestir';b.classList.add('alt');b.onclick=()=>{ult=vestido(C);if(uso(a.id))C.usa=C.usa.filter(u=>u.i!='r:'+a.id);else veste('r:'+a.id);guarda();lt0=clock;loja();tone([520,660],.06)}}else{b.textContent='É seu';b.disabled=true}}
+    else if(mi&&mi.p>a.p){e.className='passou';b.textContent='Superado';b.disabled=true}
     else{b.textContent=money(a.p);b.disabled=f>1e-9;if(b.disabled){e.className='tranca';b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor"/></svg>');b.setAttribute('aria-label','Bloqueado: '+money(a.p));e.querySelector('span').textContent=`Bloqueado. Faltam ${money(f)}.`}if(!b.disabled)b.onclick=()=>compra(a)}
     e.append(b);return e}));
   show('loja');
 }
 function compra(a){
-  if(mode!='loja'||tenho(a.id)||a.p-C.money>1e-9)return;wake();ult=vestido(C);C.money=Math.max(0,C.money-a.p);C.gasto=(C.gasto||0)+a.p;C.bens=[...(C.bens||[]),a.id];if(a.c=='r')veste('r:'+a.id);guarda();
-  const y=$('lL').scrollTop;lt0=clock;loja();$('lL').scrollTop=y;$('lN').textContent=`${a.n}: ${a.c=='r'?'já está vestindo':'é seu'}!`;tone([784,988,1175,1568],.08);
+  if(mode!='loja'||tenho(a.id)||a.p-C.money>1e-9)return;wake();ult=vestido(C);C.money=Math.max(0,C.money-a.p);C.gasto=(C.gasto||0)+a.p;const velho=a.c=='r'?null:melhor(C,a.c);C.bens=[...(C.bens||[]).filter(id=>!velho||id!=velho.id),a.id];if(a.c=='r')veste('r:'+a.id);guarda();
+  const y=$('lL').scrollTop;lt0=clock;loja();$('lL').scrollTop=y;$('lN').textContent=a.c=='r'?`${a.n}: já está vestindo!`:velho?`${a.n} no lugar de ${velho.n}!`:`${a.n}: é seu!`;tone([784,988,1175,1568],.08);
 }
 function abreLoja(){if(mode!='premio'||$('pV').disabled)return;wake();premio=null;lt0=clock-9;$('lN').textContent='';loja();rola();trava($('lB'))}
 function saiLoja(){if(mode!='loja'||$('lB').disabled)return;wake();$('lB').blur();segue()}
