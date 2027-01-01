@@ -106,7 +106,7 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
 #lN{font-weight:700;font-size:15px}#lN:empty{display:none}
 .news #lL{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px;overflow-y:auto;touch-action:pan-y;flex:1 1 0;min-height:0}
 #lL li,.news .cq .bem{border:0;padding:6px 8px;background:var(--mist);border-radius:10px;display:flex;align-items:center;gap:8px;flex:none;color:var(--ink)}#lL div,.bem div{flex:1;min-width:0}#lL li b,.bem b{white-space:normal!important;font-size:18px!important;line-height:1.15!important}#lL span,.bem span{font-size:13px;line-height:1.25;display:block;color:var(--mut)}
-#lL canvas,.bem canvas{position:static;flex:none;width:64px;height:60px;background:#8fcbe6;border-radius:8px}#lL .go{width:auto;min-width:84px;min-height:44px;font-size:16px;padding:2px 10px 0;margin:0 0 4px;flex:none}#lL .meu{background:#fff3c4}#lL .passou{opacity:.5}#lL .passou .go{background:none;box-shadow:none;border-color:transparent;opacity:1}#lL .tranca{background:#ececea}#lL .tranca canvas{filter:brightness(0);opacity:.28;background:none}#lL .tranca b{color:var(--mut)}#lL .tranca .go{background:#d6d5cf;color:#4a4a46;box-shadow:none;border-color:#9a9993;opacity:1}#lL .tranca svg{width:15px;height:15px;vertical-align:-1px;margin-right:5px}
+#lL canvas,.bem canvas{position:static;flex:none;width:64px;height:60px;background:#8fcbe6;border-radius:8px}#lL .go{width:auto;min-width:84px;min-height:44px;font-size:16px;padding:2px 10px 0;margin:0 0 4px;flex:none}#lL .meu{background:#fff3c4}#lL .passou{opacity:.5}#lL .passou .go{background:none;box-shadow:none;border-color:transparent;opacity:1}#lL .tranca{background:#ececea}#lL .mist{flex:none;width:64px;height:60px;border-radius:8px;background:#d6d5cf;color:#8b8a84;display:grid;place-items:center;font:400 32px/1 var(--f)}#lL .tranca b{color:var(--mut)}#lL .tranca .go{background:#d6d5cf;color:#4a4a46;box-shadow:none;border-color:#9a9993;opacity:1}#lL .tranca svg{width:15px;height:15px;vertical-align:-1px;margin-right:5px}
 .news .ouros{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.news .ouros li{border:0;background:var(--mist);border-radius:10px;padding:6px;text-align:center;font-size:12px;line-height:1.25;color:var(--mut)}.ouros canvas{position:static;display:block;width:100%;height:auto;background:#16202b;border-radius:8px;margin-bottom:4px}.news .ouros b{white-space:normal;font-size:15px;line-height:1.15}.ouros li{display:flex;flex-direction:column}.ouros button{margin-top:auto;min-height:44px;width:100%;font-size:16px;padding:2px 4px 0;background:#fff;border-width:2px}.ouros li span{margin-bottom:6px}.news .ouros .uso{background:#fff3c4}.ouros .uso button{background:var(--ink);color:var(--y)}#aviso .go+.go{font-size:16px;white-space:normal;line-height:1.1;padding:4px 10px}
 .ouros .falta canvas{filter:brightness(0);background:none;opacity:.22}.news .ouros .falta b{color:var(--mut)}
 @media(max-height:640px){#aviso.ouro #aI canvas{width:78px;height:73px}#aviso.ouro h2{font-size:21px;margin:3px 0}#aviso.ouro #aT{font-size:14px;line-height:1.25}#aviso.ouro #aE{margin:5px 0 7px!important;padding:3px 8px}#aviso.ouro .go+.go{margin-top:8px;min-height:44px}}
@@ -398,7 +398,7 @@ const BOSS={
 };
 /* Do Interclubes em diante, paródias: bn é o nome no torneio; a cor da camisa varia com ele */
 /* Rodízio das taças: semifinalistas de cada uma no GEN ZY Finals 2026. O Romero fecha sempre a Titanium */
-const TURMA=[['andy-marley','bibiga','malu','jasmine-paulinha'],['bob-shelton','bere','john-wick','jannick'],['marco-cobolli','almeidvedev','jp7','sami'],['fogninhos','gawrinka','filu','lufederer']],ALTURA=[.42,.5,.58,.72],CHAMA={'andy-marley':'Marley',fogninhos:'Marquinhos'};
+const TURMA=[['andy-marley','bibiga','malu','jasmine-paulinha'],['bob-shelton','bere','john-wick','jannick'],['marco-cobolli','almeidvedev','jp7','sami'],['fogninhos','gawrinka','filu','lufederer']],ALTURA=[.38,.46,.55,.72],CHAMA={'andy-marley':'Marley',fogninhos:'Marquinhos'};
 let ultimos=[];
 /* n gigantes diferentes para a taça i, o da final por último; não repete o da final anterior nem o próprio atleta */
 function rodizio(i,n){
@@ -603,12 +603,12 @@ function addSeg(novo){
     if(i>=T.length){i=0;year++}
     if(skip)last.noFinals=true;
   }
-  const count={g:i-3,f:.1+i*.12,i:.5+i*.5,c:2+i,a:9+13*(C.ap||0)+i}[C.tour],t=T[i],cat=CAT[t.c],df=1-Math.exp(-count/12),sp=Math.min(880,395+300*(1-Math.exp(-count/17))+count*2.6);
-  const f=1+.38*(1-Math.exp(-count/15)),gs=(1.42-.36*df-Math.min(.08,count*.002))/f,z=Math.max(44,sp*.098),n=cat.p.length-1;
+  const count={g:i-3,f:.1+i*.12,i:.5+i*.5,c:2+i,a:9+13*(C.ap||0)+i}[C.tour],t=T[i],cat=CAT[t.c],df=1-Math.exp(-count/12),leve=C.tour=='g'?[.78,.85,.91,.96][i]:1,sp=leve*Math.min(880,395+300*(1-Math.exp(-count/17))+count*2.6); /* leve: as taças começam mais devagar e mais vazias */
+  const f=1+.38*(1-Math.exp(-count/15)),gs=(1.42-.36*df-Math.min(.08,count*.002))/f*(1+(1-leve)*1.3),z=Math.max(44,sp*.098),n=cat.p.length-1;
   const K=Math.round(cat.seg/gs),x0=last?last.x1:d-HX-400,lead=last?sp*1.7:HX+400+sp*2.4;
   const cond=C.tour=='f'?(t.cond&&Math.random()<.6?t.cond:''):count<1?'':t.n=='Wimbledon'?'chuva':t.s=='indoor'?(Math.random()<.5?'apagao':''):Math.random()<.42?['vento','chuva','apagao'][Math.random()*3|0]:'';
   const s={i,year,count,t,cat,x0,sp,f,n,cond,sets:cat.sets,need:cat.sets*(n-1),b:0,got:0,cash:0,nt:0,rk:0,pas:0,obs:[],balls:[],items:[],cols:[],tro:null,voos:[]};
-  const pull=()=>{if(!bag.length)bag=mix(C.tour=='g'?[...POOL_G]:C.tour=='f'?[...POOL_G,'raquete','irriga','smash','tecnico','chuveiro']:C.tour=='i'?[...POOL_I]:C.tour=='c'?[...POOL_C]:Object.keys(OB).filter(k=>!SO_C.includes(k)&&k!='buraco'&&!OB[k].so&&(!OB[k].c||k=='foto')).concat(count>14?['lesao']:[],count>24?['fiscal','furia']:[],count>36?['jato','craque']:[]));return bag.pop()};
+  const pull=()=>{if(!bag.length)bag=mix(C.tour=='g'?POOL_G.filter(k=>i>1||k!='lesao'):C.tour=='f'?[...POOL_G,'raquete','irriga','smash','tecnico','chuveiro']:C.tour=='i'?[...POOL_I]:C.tour=='c'?[...POOL_C]:Object.keys(OB).filter(k=>!SO_C.includes(k)&&k!='buraco'&&!OB[k].so&&(!OB[k].c||k=='foto')).concat(count>14?['lesao']:[],count>24?['fiscal','furia']:[],count>36?['jato','craque']:[]));return bag.pop()};
   const loc=Object.keys(OB).find(k=>(OB[k].c||[]).includes(t.n)),lk=[2+(Math.random()*(K/2-3)|0),(K/2|0)+(Math.random()*(K/2-3)|0)];
   /* o gigante aparece na final e, menos na Marley, também no meio do caminho */
   const enc=C.tour=='g'&&!i?[]:t.b=='romero'||C.tour=='a'?[Math.round(K*.36),Math.round(K*.68)]:[Math.round(K*.55)];
@@ -691,7 +691,7 @@ function trilha(s,df){
     if(Math.random()<.7)for(let k=0;k<5;k++)s.items.push({...em(j,j.tt*(.18+.16*k),38),k:'nt'});
   }
   /* céu: perigos no alto, fora do caminho do fantasma */
-  const base=s.obs.filter(o=>!o.mute).map(o=>o.x),ps=Math.max(.06,(s.count>0?.26:.2)+.42*df),topo=A+16;
+  const base=s.obs.filter(o=>!o.mute).map(o=>o.x),ps=Math.max(.05,((s.count>0?.26:.2)+.42*df)*(s.count<-2?.5:s.count<-1?.75:1)),topo=A+16;
   for(let k=1;k<base.length;k++)if(Math.random()<ps)for(let q=0;q<8;q++){
     const type=CEU[C.tour][Math.random()*CEU[C.tour].length|0],o={type,o:OB[type],x:rnd(base[k-1],base[k]),y:rnd(218,Math.max(230,topo)),sky:1,hit:false,seed:Math.random()*9};
     if(s.obs.some(a=>a.o.boss&&Math.abs(a.x-o.x)<a.o.w/2+150))continue;
@@ -1068,7 +1068,7 @@ function ganha(win,s){
   C.conq=C.conq||[];const tr=C.tour,t=s.t,L=LEMB[t.n],q={win,tr,i:s.i,t,cash:0,cols:s.cols||[],antes:vestido(C)},tem=(k,a)=>C.conq.find(c=>c.k==k&&c.a==a);
   const poe=(k,a,b,x={})=>{const c={k,a,b,...x},v=tem(k,a);if(v){c.x=(v.x||1)+1;C.conq.splice(C.conq.indexOf(v),1)}C.conq.push(c);return c},sorte=a=>a[Math.random()*a.length|0];
   /* lembrança do lugar */
-  if(tr=='f'){q.med=Math.max(0,s.got-s.n+3);C.med=Math.max(C.med||0,q.med+1)}
+  if(tr=='f'){q.med=Math.max(0,Math.min(win?3:2,s.got-s.n+3));C.med=Math.max(C.med||0,q.med+1)}
   const l=tr=='f'?[`${MED[q.med][0]} do Four Seasons, ${t.est}`,win?VANO[t.est]:sorte(VAN[q.med])]:win?(tr=='g'?PREMIO[s.i]:L[0]):L[1].find(x=>!tem('p',x[0]))||sorte(L[1]);q.p=poe('p',l[0],l[1]);q.cena=win&&tr=='g';
   /* patrocínio: um novo ou, quando acabam, coleção nova de quem já patrocina */
   const P=PATRO[tr],n=P.find(x=>!tem('s',x[0]));
@@ -1163,7 +1163,7 @@ function loja(k){
     const e=document.createElement('li'),b=document.createElement('button'),t=tenho(a.id),f=a.p-C.money,mi=a.c=='r'?null:melhor(C,a.c);e.append(figLoja(a));e.insertAdjacentHTML('beforeend',`<div><b>${a.n}</b><span>${a.t}</span></div>`);
     b.className='go';if(t){e.className='meu';if(a.c=='r'){b.textContent=uso(a.id)?'Tirar':'Vestir';b.classList.add('alt');b.onclick=()=>{ult=vestido(C);if(uso(a.id))C.usa=C.usa.filter(u=>u.i!='r:'+a.id);else veste('r:'+a.id);guarda();lt0=clock;loja();tone([520,660],.06)}}else{b.textContent='É seu';b.disabled=true}}
     else if(mi&&mi.p>a.p){e.className='passou';b.textContent='Superado';b.disabled=true}
-    else{b.textContent=money(a.p);b.disabled=f>1e-9;if(b.disabled){e.className='tranca';b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor"/></svg>');b.setAttribute('aria-label','Bloqueado: '+money(a.p));e.querySelector('span').textContent=`Bloqueado. Faltam ${money(f)}.`}if(!b.disabled)b.onclick=()=>compra(a)}
+    else{b.textContent=money(a.p);b.disabled=f>1e-9;if(b.disabled){e.className='tranca';b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor"/></svg>');b.setAttribute('aria-label','Bloqueado: '+money(a.p));e.querySelector('span').textContent=`Faltam ${money(f)} para descobrir.`;e.querySelector('b').textContent='Item secreto';const c=document.createElement('div');c.className='mist';c.textContent='?';e.querySelector('canvas').replaceWith(c)}if(!b.disabled)b.onclick=()=>compra(a)}
     e.append(b);return e}));
   show('loja');
 }
@@ -1366,6 +1366,7 @@ function escolher(){
 function pause(){if(mode=='run'){mode='pause';held=false;show('stop');icons()}}
 function resume(){if(mode=='pause'){wake();mode='run';show();icons();$('cont').blur()}}
 function die(ob){
+  if(cur.got==cur.n&&cur.obs.includes(ob)){ob.hit=true;return} /* já é campeão: nada mais derruba */
   C.sea.bad[ob.type]=(C.sea.bad[ob.type]||0)+1;
   if(ob.o.lv){
     const s=segs.find(q=>q.obs.includes(ob));
