@@ -6,6 +6,9 @@
 // Inscrições: aba "Inscrições". Se o mesmo e-mail se inscrever de novo, a linha existente é atualizada.
 // Resultados: aba "Resultados" guarda um resultado por jogo (o último enviado vale);
 //             aba "Resultados (histórico)" guarda todos os envios, para auditoria.
+// Jogo Ride to the Top: aba "Jogo" guarda uma linha por aparelho (nome, nível, títulos e tempo de jogo);
+//             aba "Jogo (por dia)" guarda os minutos de cada aparelho em cada dia.
+//             O ranking público mostra só nome, atleta, nível e títulos: o código do aparelho e o tempo ficam na planilha.
 
 const ABA = 'Inscrições';
 const CAMPOS = ['nome', 'apelido', 'favorito', 'joga2027', 'liga', 'camiseta', 'voluntario', 'email', 'whatsapp'];
@@ -17,12 +20,19 @@ const ABA_RES_LOG = 'Resultados (histórico)';
 const CAMPOS_RES = ['id', 'liga', 'rodada', 'j1', 'j2', 'tipo', 'vencedor', 'placar', 'por'];
 const CABECALHO_RES = ['Data', 'Jogo', 'Liga', 'Rodada', 'Atleta 1', 'Atleta 2', 'Tipo', 'Vencedor', 'Placar', 'Lançado por'];
 
+const ABA_JOGO = 'Jogo';
+const CABECALHO_JOGO = ['Código do aparelho', 'Nome', 'Atleta', 'Nível nº', 'Nível', 'Títulos', 'Grand Slams', 'Melhor ranking', 'Desafios vencidos', 'Colecionáveis', 'Minutos jogados', 'Primeira vez', 'Última vez'];
+const ABA_JOGO_DIA = 'Jogo (por dia)';
+const CABECALHO_JOGO_DIA = ['Dia', 'Código do aparelho', 'Nome', 'Minutos'];
+const MAX_APARELHOS = 1000; // trava contra envios em massa
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const p = (e && e.parameter) || {};
     if (p.acao === 'resultado') return gravarResultado(p);
+    if (p.acao === 'jogo') return gravarJogo(p);
     return gravarInscricao(p);
   } finally {
     lock.releaseLock();
@@ -32,6 +42,7 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.acao === 'resultados') return resposta({ ok: true, resultados: lerResultados() });
+  if (p.acao === 'ranking') return resposta({ ok: true, ranking: lerRanking() });
   return resposta({ ok: true, servico: 'GEN ZY 2027' });
 }
 
@@ -104,6 +115,67 @@ function lerResultados() {
     data: l[0], id: l[1], liga: l[2], rodada: l[3], j1: l[4], j2: l[5],
     tipo: l[6], vencedor: l[7], placar: l[8], por: l[9]
   }));
+}
+
+// ---------- Jogo ----------
+function gravarJogo(p) {
+  const cod = String(p.cod || '');
+  if (!/^[a-z0-9]{12,24}$/.test(cod)) return resposta({ ok: false, erro: 'cod' });
+  const inteiro = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v)) || 0));
+  const texto = (v, n) => seguro(String(v || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n));
+  const nome = texto(p.nome, 20);
+  const minutos = Math.round(inteiro(p.seg, 6000000) / 6) / 10;
+  const agora = new Date();
+  const sh = aba(ABA_JOGO, CABECALHO_JOGO);
+  const alvo = acharLinha(sh, 1, cod);
+  if (!alvo && sh.getLastRow() > MAX_APARELHOS) return resposta({ ok: false, erro: 'cheio' });
+  const velha = alvo ? sh.getRange(alvo, 1, 1, CABECALHO_JOGO.length).getValues()[0] : null;
+  // O tempo enviado é sempre o total do aparelho; nunca diminui
+  const linha = [cod, nome, texto(p.atleta, 30), inteiro(p.nv, 22), texto(p.nivel, 30), inteiro(p.tit, 9999), inteiro(p.slams, 999),
+    inteiro(p.rk, 20000) || '', inteiro(p.des, 9999), inteiro(p.col, 99), velha ? Math.max(Number(velha[10]) || 0, minutos) : minutos,
+    velha ? velha[11] : agora, agora];
+  if (alvo) sh.getRange(alvo, 1, 1, linha.length).setValues([linha]);
+  else sh.appendRow(linha);
+
+  const dia = Utilities.formatDate(agora, 'America/Sao_Paulo', 'yyyy-MM-dd');
+  const hoje = Math.round(inteiro(p.hoje, 86400) / 6) / 10;
+  if (String(p.dia || '') === dia && hoje > 0) {
+    const sd = aba(ABA_JOGO_DIA, CABECALHO_JOGO_DIA);
+    sd.getRange('A:B').setNumberFormat('@'); // texto puro: o dia não vira data
+    const n = sd.getLastRow() - 1;
+    const de = Math.max(2, n - 1200 + 2); // o dia de hoje está sempre no fim
+    const ult = n > 0 ? sd.getRange(de, 1, n + 2 - de, 4).getValues() : [];
+    let d = 0;
+    for (let i = ult.length - 1; i >= 0; i--) if (String(ult[i][0]) === dia && String(ult[i][1]) === cod) { d = de + i; break; }
+    const ld = [dia, cod, nome, d ? Math.max(Number(ult[d - de][3]) || 0, hoje) : hoje];
+    if (d) sd.getRange(d, 1, 1, 4).setValues([ld]);
+    else sd.appendRow(ld);
+  }
+  return resposta({ ok: true });
+}
+
+// Público: sem código de aparelho e sem tempo. Mesmo nome em dois aparelhos vira uma linha só, com a melhor carreira
+function lerRanking() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ABA_JOGO);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const melhor = (a, b) => b.nv - a.nv || b.slams - a.slams || b.tit - a.tit || (a.rk || 99999) - (b.rk || 99999);
+  const por = {};
+  sh.getRange(2, 1, sh.getLastRow() - 1, CABECALHO_JOGO.length).getValues().forEach(l => {
+    const nome = String(l[1]).trim();
+    if (!nome) return;
+    const j = { nome: nome, atleta: String(l[2]), nv: Number(l[3]) || 0, tit: Number(l[5]) || 0, slams: Number(l[6]) || 0, rk: Number(l[7]) || 0 };
+    const k = nome.toLowerCase();
+    if (!por[k] || melhor(j, por[k]) < 0) por[k] = j;
+  });
+  return Object.keys(por).map(k => por[k]).sort(melhor).slice(0, 100);
+}
+
+function acharLinha(sh, coluna, valor) {
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return 0;
+  const v = sh.getRange(2, coluna, n, 1).getValues();
+  for (let i = 0; i < v.length; i++) if (String(v[i][0]) === valor) return i + 2;
+  return 0;
 }
 
 // ---------- Utilidades ----------

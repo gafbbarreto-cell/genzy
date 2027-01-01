@@ -6,7 +6,7 @@ Site oficial da GEN ZY League (temporada 2027), liga de tênis entre amigos do C
 - **Sigilo:** só a próxima rodada aparece antes de começar; as seguintes ficam ocultas na página até a rodada anterior iniciar (os confrontos continuam no código-fonte).
 - **Classificação:** calculada no navegador a partir dos resultados lançados (3 pontos por vitória, inclusive por WO; ordem: pontos, confronto direto, saldo de games; WO conta como 6-3 6-3).
 - **Lançar resultado:** os próprios atletas enviam o placar; o site grava na planilha e confirma relendo.
-- **Jogo:** "GEN ZY Ride to the Top", página própria em `jogo/index.html`, aberta pela aba Jogo. O elenco fica na constante `ATL`: atualizar à mão se os atletas mudarem.
+- **Jogo:** "GEN ZY Ride to the Top", página própria em `jogo/index.html`, aberta pela aba Jogo. O elenco fica na constante `ATL`: atualizar à mão se os atletas mudarem. No site, o jogo pede um nome (opcional) e envia nível, títulos e tempo para a aba "Jogo" da planilha; o ranking público não mostra o tempo.
 - **Ficha de inscrição:** fora do menu, abre pelo botão do rodapé.
 
 O calendário fica embutido em `index.html` (constante `TEMPORADA`). Os ids dos jogos (ex.: `A-R3-07`) saem da posição na lista: não reordenar depois que houver resultados lançados.
