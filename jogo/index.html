@@ -45,7 +45,7 @@ header svg{width:20px;height:20px;fill:currentColor}
   <div id="rk"><small id="rks">Taça</small><span id="rkn">Marley</span></div>
   <dl>
     <div><dt>Pontos</dt><dd id="pt">0</dd></div>
-    <div><dt>Prêmios</dt><dd id="mo">US$ 0</dd></div>
+    <div><dt>Dinheiro</dt><dd id="mo">US$ 0</dd></div>
     <div><dt>Ano</dt><dd id="yr">2027</dd></div>
     <div><dt>Títulos</dt><dd id="ti">0</dd></div>
   </dl>
@@ -78,10 +78,25 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
 #aI{background:#8fcbe6;border-radius:10px}#aI canvas{position:static;display:block;width:150px;height:140px;margin:0 auto}#aE{margin:10px 0 12px!important}
 .topo{display:flex;justify-content:space-between;align-items:center;gap:10px}#eI{flex:none}#eI canvas{position:static;display:block;width:92px;height:86px;background:#8fcbe6;border-radius:10px}
 #pC canvas{position:static;display:block;height:auto;border-radius:10px;margin-bottom:6px}
-#pU{display:flex;align-items:center;gap:8px;margin-top:8px!important}#pU canvas{position:static;flex:none;width:50px;height:47px;background:#8fcbe6;border-radius:8px}
+.fig{display:flex;align-items:center;gap:8px;margin-top:8px!important;line-height:1.25}.fig canvas{position:static;flex:none;width:50px;height:47px;background:#8fcbe6;border-radius:8px}#pO canvas{background:#16202b}
+.k{font-size:14px;font-weight:700;color:var(--mut)}
+#pG,#lC{position:static;display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px}
+.news .cq.par{grid-template-columns:1fr auto}
+#loja{position:fixed;z-index:5;justify-content:center;background:var(--ink)}#loja .news,#conq .news{overflow:hidden;height:100%;max-height:760px}
+.lt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lt h2{margin:0}.lt b{font:400 22px/1.2 var(--f)}
+.abas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px}.abas button{min-height:44px;font-size:17px;background:var(--mist);border-width:0;color:var(--ink);padding:2px 4px 0}.abas button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+#lN{font-weight:700;font-size:15px}#lN:empty{display:none}
+.news #lL{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px;overflow-y:auto;touch-action:pan-y;flex:1 1 0;min-height:0}
+#lL li,.news .cq .bem{border:0;padding:6px 8px;background:var(--mist);border-radius:10px;display:flex;align-items:center;gap:8px;flex:none;color:var(--ink)}#lL div,.bem div{flex:1;min-width:0}#lL li b,.bem b{white-space:normal!important;font-size:18px!important;line-height:1.15!important}#lL span,.bem span{font-size:13px;line-height:1.25;display:block;color:var(--mut)}
+#lL canvas,.bem canvas{position:static;flex:none;width:64px;height:60px;background:#8fcbe6;border-radius:8px}#lL .go{width:auto;min-width:84px;min-height:44px;font-size:16px;padding:2px 10px 0;margin:0 0 4px;flex:none}#lL .meu{background:#fff3c4}
+.news .ouros{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.news .ouros li{border:0;background:var(--mist);border-radius:10px;padding:6px;text-align:center;font-size:12px;line-height:1.25;color:var(--mut)}.ouros canvas{position:static;display:block;width:100%;height:auto;background:#16202b;border-radius:8px;margin-bottom:4px}.news .ouros b{white-space:normal;font-size:15px;line-height:1.15}.ouros .falta canvas{filter:brightness(0);background:none;opacity:.22}.news .ouros .falta b{color:var(--mut)}
+#aviso.ouro{background:#c79f1dc0}#aviso.ouro #aI{background:#16202b}
+.linha{display:flex;align-items:center;justify-content:center;gap:10px}.linha .go{font-size:17px;padding:2px 18px 0}.linha .site{margin:0!important;white-space:nowrap}
+@media(max-height:660px){#intro{gap:8px!important}#intro .go{min-height:46px;font-size:20px}#intro .linha .go{min-height:44px;font-size:17px}}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.news .dupla .go.alt{margin:0;padding:2px 6px 0}
 .news .cq{grid-template-columns:1fr;gap:8px;margin:10px 0 14px}.news .cq li{border:0;background:var(--mist);border-radius:10px;padding:8px 12px;color:var(--ink);font-size:15px}.news .cq li b{white-space:normal;font-size:20px}.cq small{font-size:13px;color:var(--mut)}.news .cq .m{background:#dcf3d2;border-radius:14px 14px 14px 3px}
-#qL{overflow-y:auto;touch-action:pan-y;flex:0 1 auto!important}#conq .news{overflow:hidden}
-@media(max-height:640px){#aI canvas{width:112px;height:104px}#pre .news{padding-bottom:10px}#pC{height:96px;overflow:hidden;border-radius:10px;margin-bottom:6px;flex:none}#pC canvas{margin-top:-34px}#pre h2{font-size:22px}#pT{font-size:14px;line-height:1.25}.news .cq{gap:6px;margin:6px 0 8px}#pre .cq li{padding:4px 10px;font-size:14px;line-height:1.2}#pre .cq li b{font-size:17px}#pU{padding:4px 8px!important;margin-top:4px!important;font-size:14px;line-height:1.2}#pU canvas{width:38px;height:36px}}
+.news #qL{overflow-y:auto;touch-action:pan-y;flex:1 1 0;min-height:0;align-content:start}
+@media(max-height:640px){#aI canvas{width:112px;height:104px}#pre .news{padding-bottom:10px}#pC{height:96px;overflow:hidden;border-radius:10px;margin-bottom:6px;flex:none}#pC canvas{margin-top:-34px}#pre h2{font-size:22px}#pT{font-size:14px;line-height:1.25}.news .cq{gap:6px;margin:6px 0 8px}#pre .cq li{padding:4px 10px;font-size:14px;line-height:1.2}#pre .cq li b{font-size:17px}.fig{padding:4px 8px!important;margin-top:4px!important;font-size:14px;line-height:1.2}.fig canvas{width:38px;height:36px}#pG{width:86%;margin:0 auto 4px}#pre .news .go+.go{margin-top:8px}.k{font-size:13px}}
 #end{background:#111111e6}#tor.win{background:var(--y)}
 .news{background:#fff;color:var(--ink);border-radius:12px;padding:14px 18px 18px;width:min(100%,440px);max-height:100%;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column}
 .news>*{flex:none}
@@ -102,19 +117,20 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
   <section class="ov on" id="intro">
     <p class="pre">GEN ZY Academy and BetMarley present</p>
     <h1><span>GEN ZY</span><em>Ride to the Top</em></h1>
-    <p id="dica">Toque para pular. Segure para voar por cima dos gigantes. Pegue as bolinhas para liberar o troféu.</p>
+    <p id="dica">Toque para pular e segure para voar. Bolinhas liberam o troféu, itens dourados vão para a coleção.</p>
     <button class="go" id="segue" hidden>Continuar</button>
     <button class="go" id="play">Escolher atleta</button>
-    <a class="site" href="../#jogo">Voltar ao site</a>
+    <div class="linha"><button class="go alt" id="vcol">Coleção</button><a class="site" href="../#jogo">Voltar ao site</a></div>
   </section>
   <section class="ov" id="stop">
     <button class="go" id="cont">Continuar</button>
-    <button class="go alt" id="vconq">Conquistas</button>
+    <button class="go alt" id="vconq">Coleção e conquistas</button>
     <button class="go alt" id="troca">Trocar de atleta</button>
     <a class="site" href="../#jogo">Voltar ao site</a>
   </section>
   <section class="ov" id="aviso" role="dialog" aria-labelledby="aH">
     <article class="news">
+      <p id="aK" class="k" hidden>Colecionável dourado</p>
       <div id="aI"></div>
       <h2 id="aH"></h2>
       <p id="aT"></p>
@@ -129,8 +145,8 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
       <p id="eT"></p>
       <ul id="eS"></ul>
       <p id="rec"></p>
-      <button class="go" id="volta">Recomeçar o torneio</button>
-      <button class="go alt" id="again">Trocar de atleta</button>
+      <button class="go" id="eB">Ver o que você ganhou</button>
+      <div class="dupla"><button class="go alt" id="volta">Recomeçar</button><button class="go alt" id="again">Trocar atleta</button></div>
     </article>
   </section>
 </main>
@@ -186,19 +202,33 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
     <button class="go" id="next"></button>
   </article>
 </section>
-<section class="ov" id="pre" aria-label="Conquistas do título">
+<section class="ov" id="pre" aria-label="O que o torneio rendeu">
   <article class="news">
+    <canvas id="pG" width="640" height="400" aria-label="Atleta com o visual novo"></canvas>
     <div id="pC"></div>
+    <p id="pK" class="k"></p>
     <h2 id="pH"></h2>
     <p id="pT"></p>
-    <div id="pU" class="tag" hidden></div>
+    <div id="pU" class="tag fig" hidden></div>
+    <div id="pO" class="tag fig" hidden></div>
     <ul id="pL" class="cq"></ul>
     <button class="go" id="pB">Continuar</button>
+    <button class="go alt" id="pV"></button>
   </article>
 </section>
-<section class="ov" id="conq" aria-label="Conquistas da carreira">
+<section class="ov" id="loja" aria-label="Loja">
   <article class="news">
-    <h2>Conquistas</h2>
+    <canvas id="lC" width="720" height="272" aria-label="Seu atleta e seus bens"></canvas>
+    <div class="lt"><h2>Loja</h2><p>Você tem <b id="lG"></b></p></div>
+    <div id="lT" class="abas"><button data-k="v">Veículos</button><button data-k="r">Roupas</button><button data-k="i">Imóveis</button></div>
+    <p id="lN" role="status"></p>
+    <ul id="lL"></ul>
+    <button class="go" id="lB">Voltar ao jogo</button>
+  </article>
+</section>
+<section class="ov" id="conq" aria-label="Coleção e conquistas">
+  <article class="news">
+    <div id="qA" class="abas"><button data-k="c">Coleção</button><button data-k="b">Bens</button><button data-k="q">Conquistas</button></div>
     <p id="qT"></p>
     <ul id="qL" class="cq"></ul>
     <button class="go" id="qB">Voltar</button>
@@ -493,7 +523,7 @@ const newC=()=>({at:At.id,tour:'g',year:2027,i:0,ap:0,slots:GZ.map(()=>0),res:GZ
 const pro=t=>t=='c'||t=='a'; /* só Challenger e ATP têm ranking mundial */
 const selo=()=>C.tour=='g'?['Torneio da Guarapiranga',T[C.i].n]:C.tour=='i'?['Interclubes, São Paulo',`${pts()} de ${META} pts`]:[C.tour=='c'?'Challenger, ranking':'ATP, ranking','nº '+rankOf(pts())];
 const longe=()=>C.tour=='g'?{v:C.i,txt:T[C.i].n}:C.tour=='i'?{v:10,txt:'Interclubes'}:{v:2000-rankOf(pts()),txt:'nº '+rankOf(pts())};
-const newSea=()=>({ok:{},bad:{},m0:C.money,r0:rankOf(pts()),t0:C.tot,won:[],balls:0,rk:0});
+const newSea=()=>({ok:{},bad:{},m0:C.money+(C.gasto||0),r0:rankOf(pts()),t0:C.tot,won:[],balls:0,rk:0});
 const pts=()=>C.slots.reduce((a,b)=>a+b,0);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -515,7 +545,7 @@ function addSeg(novo){
   const f=1+.38*(1-Math.exp(-count/15)),gs=(1.42-.36*df-Math.min(.08,count*.002))/f,z=Math.max(44,sp*.098),n=cat.p.length-1;
   const K=Math.round(cat.seg/gs),x0=last?last.x1:d-HX-400,lead=last?sp*1.7:HX+400+sp*2.4;
   const cond=count<1?'':t.n=='Wimbledon'?'chuva':t.s=='indoor'?(Math.random()<.5?'apagao':''):Math.random()<.42?['vento','chuva','apagao'][Math.random()*3|0]:'';
-  const s={i,year,count,t,cat,x0,sp,f,n,cond,sets:cat.sets,need:cat.sets*(n-1),b:0,got:0,cash:0,nt:0,rk:0,pas:0,obs:[],balls:[],items:[],tro:null,voos:[]};
+  const s={i,year,count,t,cat,x0,sp,f,n,cond,sets:cat.sets,need:cat.sets*(n-1),b:0,got:0,cash:0,nt:0,rk:0,pas:0,obs:[],balls:[],items:[],cols:[],tro:null,voos:[]};
   const pull=()=>{if(!bag.length)bag=mix(C.tour=='g'?[...POOL_G]:C.tour=='i'?[...POOL_I]:C.tour=='c'?[...POOL_C]:Object.keys(OB).filter(k=>!SO_C.includes(k)&&k!='buraco'&&!OB[k].so&&(!OB[k].c||k=='foto')).concat(count>14?['lesao']:[],count>24?['fiscal','furia']:[],count>36?['jato','craque']:[]));return bag.pop()};
   const loc=Object.keys(OB).find(k=>(OB[k].c||[]).includes(t.n)),lk=[2+(Math.random()*(K/2-3)|0),(K/2|0)+(Math.random()*(K/2-3)|0)];
   /* o gigante aparece na final e, menos na Marley, também no meio do caminho */
@@ -585,6 +615,8 @@ function trilha(s,df){
     const dois=pega.has(q);pega.add(q);
     s.balls.push(em(q,dois?q.top+(q.tt-q.top)*.55:q.top+rnd(-.07,.07)/f,dois?40:60));
   }
+  const cq=sorteia();
+  if(cq){const l=V.slice(0,-1).filter(a=>!pega.has(a)).sort((a,b)=>b.ap-a.ap),j=l[Math.random()*Math.min(3,l.length)|0];if(j){pega.add(j);s.items.push({...em(j,j.top,56),k:'col',id:cq})}}
   let rq=Math.random()<.6?1:0;
   for(const j of mix(V.slice(0,-1).filter(a=>!pega.has(a)))){
     if(rq){rq=0;s.items.push({...em(j,j.top,55),k:'rk'});continue}
@@ -606,7 +638,7 @@ function enter(s){
   if(old){
     const q=C.sea,win=old.got==old.n,p=old.cat.p[old.got],m=old.cat.m[old.got],tr=C.tour,p0=pts(),r0=pro(tr)?rankOf(p0):0;
     C.slots[old.i]=p;C.res[old.i]=win?2:1;C.money+=m;C.tot+=p;
-    premio=win?ganha(tr,old.i):null;
+    premio=ganha(win,old);$('av').replaceChildren(rosto(C));
     if(win){q.won.push(old.t.n);C.titles++;if(old.t.c=='gs')C.slams++}
     if(old.noFinals)C.slots[12]=0;
     const r1=pro(tr)?rankOf(pts()):0;let mud='',tag='';
@@ -629,14 +661,14 @@ function enter(s){
       }else{if(nt!='a')mud='fica';if(nt=='i')C.slots=T.map(()=>0)}
       segs.length=segs.indexOf(old)+1;addSeg(true);cur=s=segs[segs.length-1];
       C.res=T.map(()=>-1);
-      after={old,s,q,tr,nt,P,rank:r1,mud,m:C.money-q.m0,p:C.tot-q.t0};C.sea=newSea();
+      after={old,s,q,tr,nt,P,rank:r1,mud,m:C.money+(C.gasto||0)-q.m0,p:C.tot-q.t0};C.sea=newSea();
     }
     ticket(old,s,{win,p,m,r0,r1,tag});
   }
   C.i=s.i;C.year=s.year;C.count=s.count;
   const lg=longe();if(lg.v>C.max.v)C.max=lg;
   zx=Math.max(0,Math.min(130,(s.sp-400)*.26));size();hud();
-  if(old)antes=ini;
+  if(old){antes=ini;if(old.wo)antes=junta(antes)}
   ini=JSON.stringify(C);if(old)grava();
 }
 function grava(){salva('c-'+At.id,ini);salva('last',JSON.stringify(At.id))}
@@ -661,12 +693,12 @@ function ticket(old,s,x){
     [()=>at(22,50,()=>racket(0,0,.45,'#f2c21c'),1.05),old.rk,pl(old.rk,'raquete','raquetes'),old.rk]
   ].map(([f,v,l,ok])=>{const e=document.createElement('li');e.className=ok?'':'no';e.append(pic(f));e.insertAdjacentHTML('beforeend',`<b>${v}</b>${l}`);return e}));
   $('kT').textContent=`Superou ${old.pas} ${pl(old.pas,'perigo','perigos')}. `+(after?`Fim da temporada ${old.year}.`:`A seguir: ${s.t.n}, contra ${gigante(s.t.b,s.t.bn).n}${s.cond?', com '+{vento:'ventania',chuva:'chuva',apagao:'risco de apagão'}[s.cond]:''}.`);
-  const b=$('nextT');b.textContent=premio?'Ver conquistas':after?'Fechar a temporada':s.t===old.t?`Jogar a ${s.t.n} de novo`:s.t.cat?`Jogar a ${s.t.n}`:'Próximo torneio';trava(b);
+  const b=$('nextT');b.textContent=premio?'Ver o que você ganhou':after?'Fechar a temporada':s.t===old.t?`Jogar a ${s.t.n} de novo`:s.t.cat?`Jogar a ${s.t.n}`:'Próximo torneio';trava(b);
   $('refaz').hidden=!old.wo||!!old.t.cat;trava($('refaz'));
   $('toast').classList.remove('on');mode='card';held=false;buf=0;show('tor');
   tone(x.win?[523,659,784,1047,1319]:x.tag&&!old.wo?[523,659,784]:[440,554],.11);
 }
-function nextT(){if(mode!='card'||$('nextT').disabled)return;wake();$('nextT').blur();if(premio)verPremio();else if(after)close(after);else go()}
+function nextT(){if(mode!='card'||$('nextT').disabled)return;wake();$('nextT').blur();segue=segueJogo;premio?verPremio():segue()}
 function go(){mode='run';show();const c=COND[cur.cond];c?toast(...c):toast(cur.t.n,CAT[cur.t.c].n,1500)}
 /* Card de fechamento do ano */
 function icon(k,q=1){
@@ -713,7 +745,7 @@ const hz=m=>440*2**((m-69)/12);
 function hit(t,f0,f1,l,v,ty='sine'){const o=ac.createOscillator(),a=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t);if(f1!=f0)o.frequency.exponentialRampToValueAtTime(f1,t+l);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+l+.02)}
 function hiss(t,l,v,q){if(!noise){noise=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const b=noise.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}const n=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();n.buffer=noise;f.type='highpass';f.frequency.value=q;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+l);n.connect(f).connect(a).connect(ac.destination);n.start(t);n.stop(t+l+.02)}
 setInterval(()=>{
-  const on=sound&&['run','card','season','pop','premio'].includes(mode),bpm=Math.min(200,156+Math.max(0,cur.sp-400)*.09),forte=cur.sp>560;
+  const on=sound&&['run','card','season','pop','premio','loja'].includes(mode),bpm=Math.min(200,156+Math.max(0,cur.sp-400)*.09),forte=cur.sp>560;
   if(!on||!ac||ac.state!='running'){nx=0;return}
   if(nx<ac.currentTime)nx=ac.currentTime+.05;
   while(nx<ac.currentTime+.2){
@@ -728,9 +760,9 @@ setInterval(()=>{
   }
 },60);
 /* ---------- Fluxo ---------- */
-function show(id){for(const k of['intro','stop','end','sea','tor','sel','aviso','pre','conq'])$(k).classList.toggle('on',k==id)}
+function show(id){for(const k of['intro','stop','end','sea','tor','sel','aviso','pre','conq','loja'])$(k).classList.toggle('on',k==id)}
 function setup(saved){
-  C=saved||newC();At=quem(C.at)||At;$('av').replaceChildren(retrato(At));T=TOUR[C.tour];if(pro(C.tour))C.best=Math.min(C.best,rankOf(pts()));C.sea={...newSea(),...C.sea};after=null;cut=null;C.all=C.all||0;segs=[];cur=null;d=0;y=vy=0;fx=[];pops=[];bag=[];inv=0;dizzy=0;killer=null;
+  C=saved||newC();if(!C.usa)C.usa=(C.conq||[]).filter(q=>q.k=='s').map(q=>({i:'s:'+q.a}));At=quem(C.at)||At;$('av').replaceChildren(rosto(C));T=TOUR[C.tour];if(pro(C.tour))C.best=Math.min(C.best,rankOf(pts()));C.sea={...newSea(),...C.sea};after=null;cut=null;premio=null;C.all=C.all||0;segs=[];cur=null;d=0;y=vy=0;fx=[];pops=[];bag=[];inv=0;dizzy=0;killer=null;
   addSeg();enter(segs[0]);
 }
 function play(){wake();setup();grava();toast('Taça Marley','Vença para subir: Prata, Ouro e Titanium',3400);mode='run';show();icons()}
@@ -741,33 +773,70 @@ const carreira=a=>{const c=ler('c-'+a.id);return c&&c.tour&&TOUR[c.tour]?c:null}
 const onde=c=>c.tour=='g'?GZ[c.i].n:c.tour=='i'?'Interclubes':'nº '+rankOf(c.slots.reduce((a,b)=>a+b,0));
 function retomar(){const c=carreira(At);if(!c)return play();wake();setup(c);mode='run';show();icons();toast(cur.t.n,`${curto(At)}, ${C.year}`,1800)}
 function confirma(b,txt){if(b.dataset.ok){delete b.dataset.ok;b.textContent=txt;play();return}b.dataset.ok=1;b.textContent='Apagar esta carreira? Toque de novo';setTimeout(()=>{delete b.dataset.ok;b.textContent=txt},3000)}
-/* ---------- Conquistas: cada título traz um patrocínio e uma mensagem; nas taças da GEN ZY, também um prêmio da sede ---------- */
 const PREMIO=[
  ['Chocolate quente na Terezinha','A Terezinha da sede já separou a caneca. Capricha no chantilly e não aceita não como resposta.'],
  ['Passeio de van com o Macaco','O alemão mais querido da sede liga o som, abre a porta da van e só conta o destino na volta.'],
  ['Pescaria com o Lorenzo','Lago dos Patos, duas varas e muita história. O peixe, se vier, volta para a água.'],
  ['Tour personalizado com o Messias','Aos 90 anos, o vigia da sede conhece cada canto e cada segredo do clube. Visita completa, com lanterna.']
 ];
-/* [marca, o que mandou, valor em mil dólares] */
+/* ---------- Conquistas: todo torneio, ganho ou perdido, rende uma lembrança do lugar, um patrocínio e uma mensagem ---------- */
+/* Peças de roupa: T troca a camisa inteira, P troca a parte de baixo */
+const T_=(top,x)=>({top,trim:null,flor:null,tie:null,collar:null,zip:null,logo:null,tank:null,av:null,luva:null,...x}),P_=(sh,legg=null)=>({sh,legg});
+/* [marca, o que mandou, valor em mil dólares, peças que mudam, o que mudou] */
 const PATRO={
- g:[['Padaria da Tia Neide','Um pão na chapa por vitória.',.01],['Umbro','Mandou chuteira. Disse que no saibro serve.',.02],['Mizuno','Um tênis de corrida. Só o pé esquerdo.',.03],['Topper','Uma bola de futsal e um abraço.',.05]],
- i:[['Funilaria do Jair','Desamassa o carro e a raquete.',.1],['Rainha','O kit é de 1994, mas está novinho.',.2],['Penalty','Camisa de goleiro, tamanho GG.',.3],['Olympikus','Agora sim, um par completo.',.5]],
- c:[['Autopeças Dois Irmãos','Logo nas costas, na manga e na testa.',1],['Kappa','Agasalho que abre do lado. Cuidado no saque.',2],['Diadora','Direto do túnel do tempo.',3],['Reebok','Veio com a bombinha de ar.',5],['Fila','O contrato demorou. Era uma fila.',8],['Puma','Primeiro contrato com mais de uma página.',12],['Asics','Tênis de tênis. Finalmente.',20]],
- a:[['Head','Raquete com nome gravado.',50],['New Balance','Campanha nacional e outdoor na Marginal.',80],['Babolat','Corda infinita até o fim da carreira.',100],['Lacoste','O jacaré foi com a sua cara.',150],['Adidas','Três listras e muitos zeros.',300],['On','Tênis com nuvem na sola e sócio famoso.',500],['Nike','Just assinou.',900],['Emirates','Nunca mais na janela do meio.',1000],['Mercedes','Adeus, kombi.',1200],['Rolex','Agora não tem desculpa para atraso.',2000]]
+ g:[['Padaria da Tia Neide','Um pão na chapa por vitória.',.01,{av:'#fff'},'Avental de padeiro'],['Umbro','Mandou meião de futebol. Disse que no saibro serve.',.02,{sock:'#2459b8',sh:'#fff'},'Meião e calção de boleiro'],['Mizuno','Um tênis de corrida. Só o pé esquerdo.',.03,{shoeL:'#ff4d3d'},'Um pé de tênis'],['Topper','Uma bola de futsal e um abraço.',.05,T_('#f0c93a',{trim:'#1f9e5a'}),'Camisa de futsal'],
+  ['Borracharia 24 Horas','Remendo grátis em pneu e em corda.',.02,{wrist:'#23242a',sh:'#4a4e55'},'Munhequeira de borracha'],['Ótica da Praça','Para enxergar melhor a linha.',.03,{shade:null,glasses:1},'Óculos de grau'],['Banca do Seu Nivaldo','Cada vitória vale um álbum de figurinhas.',.02,{cap:'#1f9e5a',visor:null},'Boné da banca'],['Pet Shop Amigo Fiel','Inclui banho e tosa.',.03,{chain:1},'Coleira com plaquinha'],['Farmácia do Bairro','Esparadrapo à vontade.',.02,{band:'#fff'},'Faixa de esparadrapo'],['Pastelaria do Zé','Um de queijo a cada ace.',.02,T_('#ff9a2c',{collar:'#fff'}),'Uniforme de pasteleiro']],
+ i:[['Funilaria do Jair','Desamassa o carro e a raquete.',.1,T_('#2f6f9a',{zip:1}),'Macacão da oficina'],['Rainha','O kit é de 1994, mas está novinho.',.2,{shoe:'#fff',shoeL:null,sock:'#fff'},'Tênis de educação física'],['Penalty','Camisa de goleiro, tamanho GG.',.3,T_('#9bd13a',{trim:'#23242a',luva:'#ff7a2c'}),'Camisa e luvas de goleiro'],['Olympikus','Agora sim, um par completo.',.5,{shoe:'#ff7a2c',shoeL:null,sh:'#23242a'},'Par de tênis'],
+  ['Autoescola Curva Certa','Baliza e backhand no mesmo pacote.',.15,{cap:'#ffdd57',visor:null},'Boné amarelo'],['Academia Suor e Cia','Plano anual e muita regata.',.15,T_('#c8202c',{tank:1,band:'#c8202c'}),'Regata e faixa'],['Pizzaria Forno Alto','Meia calabresa, meia quadra.',.2,T_('#fff',{trim:'#c8202c',collar:'#1f9e5a'}),'Camisa tricolor da pizza'],['Papelaria do Colégio','Caneta, lapiseira e meia alta.',.1,{sock:'#f0588f',wrist:'#f0588f'},'Meia e munhequeira rosa']],
+ c:[['Autopeças Dois Irmãos','Logo nas costas, na manga e na testa.',1,T_('#ff7a2c',{band:'#2459b8'}),'Camisa de piloto de stock car'],['Kappa','Agasalho que abre do lado. Cuidado no saque.',2,{...T_('#1b3350',{zip:1}),...P_('#1b3350','#1b3350')},'Agasalho completo'],['Diadora','Direto do túnel do tempo.',3,{shoe:'#1f9e5a',shoeL:null,band:'#c8202c',legg:null},'Tênis e faixa retrô'],['Reebok','Veio com a bombinha de ar.',5,{shoe:'#fff',shoeL:null,sock:'#c8202c'},'Tênis de cano alto'],['Fila','O contrato demorou. Era uma fila.',8,{...T_('#f4f4f2',{trim:'#c8202c',collar:'#1b3350'}),...P_('#1b3350')},'Uniforme clássico'],['Puma','Primeiro contrato com mais de uma página.',12,{shoe:'#c8202c',shoeL:null,cap:'#23242a',visor:null,...P_('#23242a')},'Tênis, calção e boné'],['Asics','Tênis de tênis. Finalmente.',20,{shoe:'#2f79c4',shoeL:null,sock:'#fff',wrist:'#2f79c4'},'Tênis de tênis'],
+  ['Cooperativa de Leite','Um litro por set. Integral.',2,T_('#fff',{flor:'#23242a'}),'Camisa malhada'],['Posto Três Irmãos','Ducha grátis, para o carro.',3,{cap:'#c8202c',visor:null,wrist:'#ffdd57'},'Boné de frentista'],['Rádio Interior FM','Seu nome entre duas modas de viola.',2,{cap:'#a9713e',visor:null,chain:1},'Chapéu da rádio']],
+ a:[['Head','Raquete com nome gravado.',50,{rq:'#ff6b1c'},'Raquete laranja'],['New Balance','Campanha nacional e outdoor na Marginal.',80,{shoe:'#8a8f96',shoeL:null,...P_('#3a3d44'),sock:'#fff'},'Tênis e calção cinza'],['Babolat','Corda infinita até o fim da carreira.',100,{rq:'#3ec6e0',wrist:'#3ec6e0'},'Raquete azul'],['Lacoste','O jacaré foi com a sua cara.',150,{...T_('#1f7a45',{collar:'#fff'}),...P_('#fff')},'Polo verde'],['Adidas','Muitas listras e muitos zeros.',300,{...T_('#23242a',{zip:1}),...P_('#23242a'),shoe:'#fff',shoeL:null},'Conjunto preto e branco'],['On','Tênis com nuvem na sola e sócio famoso.',500,{shoe:'#dff5fd',shoeL:null,...T_('#dfe6ea',{trim:'#9fb4bf'}),sock:'#dff5fd'},'Tênis de nuvem e camisa'],['Nike','Just assinou.',900,{...T_('#ff4d6d'),shoe:'#e2f04a',shoeL:null,band:'#ff4d6d',sock:'#fff'},'Look de Grand Slam'],['Emirates','Nunca mais na janela do meio.',1000,{cap:'#c8202c',visor:null,...T_('#e9dcb8',{collar:'#c8202c'})},'Boné e polo de comissário'],['Mercedes','Adeus, kombi.',1200,{...T_('#b9bdc2',{zip:1}),shade:1},'Jaqueta prata e óculos'],['Rolex','Agora não tem desculpa para atraso.',2000,{rel:'#ffd23c'},'Relógio de ouro']]
+};
+/* Lembranças: [se vencer, [se não vencer...]]. Nas taças, a vitória rende o prêmio da sede */
+const LEMB={
+ 'Taça Marley':[null,[['Gravador do reggae','Tocou a mesma música o torneio inteiro. Você já sabe a letra.'],['Meia suja de saibro','Nunca mais volta a ser branca.'],['Foto com a capivara','Ela saiu melhor do que você.']]],
+ 'Taça Prata':[null,[['Talher de prata da sede','Vieram só o garfo e a boa intenção.'],['Abraço kind do Sami','Ele elogiou até os seus erros.'],['Caneca do churrasco','Com marca de dedo e cheiro de alho.']]],
+ 'Taça Ouro':[null,[['Medalha de chocolate','Dourada por fora, derretida por dentro.'],['Pena de quero-quero','Lembrança de um ataque surpresa.'],['Areia da quadra 1','Um potinho. O resto está no tênis.']]],
+ 'Taça Titanium':[null,[['Parafuso de titânio','Caiu da taça. É o mais perto que deu.'],['Autógrafo do Romero','Escreveu: “boa sorte na próxima”.'],['Bolinha amassada','O Romero bateu nela uma vez só.']]],
+ 'Interclubes de Santo Amaro':[['Réplica do Borba Gato','Trinta centímetros de concreto e orgulho.'],[['Bilhete único','Com saldo para uma volta. Só a volta.']]],
+ 'Interclubes de Pinheiros':[['Chope da vitória','Mesa na calçada e conta dividida por doze.'],[['Comanda perdida','Custou mais que a inscrição.']]],
+ 'Interclubes do Morumbi':[['Vaga coberta no clube','Com o seu nome. Escrito errado.'],[['Crachá de visitante','Validade: até o primeiro set.']]],
+ 'Final Paulista':[['Chave da quadra central','Abre também o armário da faxina.'],[['Sanduíche de mortadela','Maior que a sua campanha.']]],
+ 'Challenger de Varre-Sai':[['Saca de café premiado','Sessenta quilos. Boa sorte no ônibus.'],[['Vassoura autografada','Varre, e sai.']]],
+ 'Challenger de Xique-Xique':[['Carranca do São Francisco','Espanta mau-olhado e adversário.'],[['Peixe embrulhado no jornal','Não abra dentro do ônibus.']]],
+ 'Challenger de Passa Quatro':[['Passeio de maria-fumaça','Na cabine, puxando o apito.'],[['Queijo meia cura','Passaram quatro. Você não.']]],
+ 'Challenger de Não-Me-Toque':[['Trator em miniatura','Homenagem da cooperativa local.'],[['Placa “Não me toque”','Os juízes levaram a sério.']]],
+ 'Challenger de Quixeramobim':[['Rede de descanso','Bordada com a data do título.'],[['Rapadura de consolação','Doce, mas dura.']]],
+ 'Challenger de Pindamonhangaba':[['Diploma de soletração','P-I-N-D-A... e você acertou.'],[['Camiseta com o nome da cidade','Não coube na frente. Continua atrás.']]],
+ 'Challenger de Anta Gorda':[['Anta de pelúcia','Gorda, como manda o nome.'],[['Salame colonial','Consolo fatiado bem fininho.']]],
+ 'Australian Open':[['Mergulho no rio Yarra','Campeão pula. A água é marrom mesmo.'],[['Bumerangue','Para garantir que você volta.']]],
+ 'Rio Open':[['Camarote no Sambódromo','Com abadá e sem dormir.'],[['Canga de Ipanema','Estampada com o placar da derrota.']]],
+ 'Indian Wells':[['Cacto de estimação','Abraço não recomendado.'],[['Protetor solar fator 90','Tarde demais.']]],
+ 'Miami Open':[['Lancha por um dia','Com som alto e bandeirinha.'],[['Flamingo inflável','Ocupou a mala inteira.']]],
+ 'Monte Carlo':[['Ficha de cassino emoldurada','Só de enfeite. Combinado?'],[['Água de 30 euros','Sem gás. E sem gelo.']]],
+ 'Roma':[['Aula de carbonara com a nonna','Creme de leite está proibido.'],[['Moeda da fonte','Você jogou. Ela voltou.']]],
+ 'Roland Garros':[['Pote de saibro sagrado','Não é tempero. Já perguntaram.'],[['Baguete debaixo do braço','Dura desde a primeira rodada.']]],
+ 'Wimbledon':[['Morango com creme vitalício','E um convite para o chá.'],[['Guarda-chuva britânico','Usado quatro vezes no mesmo game.']]],
+ 'Cincinnati':[['Volta na montanha-russa','Menos emoção que o seu tie-break.'],[['Chili com canela','Ninguém soube explicar.']]],
+ 'US Open':[['Seu nome na Times Square','Sete segundos. Estava lindo.'],[['Hot dog de 18 dólares','A mostarda era à parte.']]],
+ 'Xangai':[['Jantar no alto da torre','Giratório, igual ao seu forehand.'],[['Panda de chaveiro','O único que sorriu no aeroporto.']]],
+ 'Paris Masters':[['Troféu em forma de árvore','Não precisa regar.'],[['Cadeado da ponte','Com as iniciais de você e da raquete.']]],
+ 'ATP Finals':[['Fumaça no palco','Agora você só entra em casa assim.'],[['Gianduia de Turim','Acabou antes do hotel.']]]
 };
 /* [quem, mensagem]; famosos são paródias inventadas */
 const RECADO={
- g:[['Gerente do banco','Oi, sumid[o|a]. Vi seu limite e pensei em você.'],['Ex da quinta série','Você ainda está com o meu estojo?'],['Robô da operadora','Gostei do seu perfil. Digite 1 para continuar.'],['Vizinh[a|o] do 42','Te vi com a taça. Agora abaixa o som.']],
- i:[['Dentista','Faz seis meses, né? Estou falando da limpeza.'],['Motorista do app','Cinco estrelas para você. Esqueceu a raquete no banco.'],['Corret[ora|or] de imóveis','Imaginei nós dois num dois quartos com varanda.'],['Crush da academia','Era você no jogo? Achei que fosse o gandula.']],
- c:[['[Rainha|Rei] da Festa do Milho','Guardei uma pamonha com o seu nome.'],['Influencer local, 312 seguidores','Collab? Te marco e você me marca.'],['Cantor[a|] de barzinho','Dediquei Evidências para você. Ninguém pediu.'],['Garot[a|o]-propaganda de margarina','Café da manhã lá em casa? Tem margarina.'],['[Apresentadora|Apresentador] da TV regional','Entrevista exclusiva. E um jantar, se sobrar pauta.'],['Ex-participante de reality','Te coloco no meu top 3 fácil.'],['[Atriz|Ator] da novela das seis','Meu personagem acordou do coma só para te ver jogar.']],
+ g:[['Gerente do banco','Oi, sumid[o|a]. Vi seu limite e pensei em você.'],['Ex da quinta série','Você ainda está com o meu estojo?'],['Robô da operadora','Gostei do seu perfil. Digite 1 para continuar.'],['Vizinh[a|o] do 42','Te vi com a raquete. Agora abaixa o som.'],['Número desconhecido','Oi, é o João do sofá. Ainda tem interesse?'],['Caixa do mercado','CPF na nota? E o telefone?'],['Atendente do pedágio','Passou tão rápido pela minha vida.'],['Prim[a|o] do seu vizinho','Me falaram que você joga peteca.'],['Grupo do condomínio','Mensagem apagada. Mas eu li você, viu?'],['Fiscal da Zona Azul','Te multei só para saber seu nome.']],
+ i:[['Dentista','Faz seis meses, né? Estou falando da limpeza.'],['Motorista do app','Cinco estrelas para você. Esqueceu a raquete no banco.'],['Corret[ora|or] de imóveis','Imaginei nós dois num dois quartos com varanda.'],['Crush da academia','Era você no jogo? Achei que fosse o gandula.'],['Professor[a|] de pilates','Seu core me preocupa. Jantar?'],['Síndic[a|o] do prédio','Liberei a churrasqueira para nós dois.'],['Recrutador[a|] do LinkedIn','Seu perfil combina muito com o meu.'],['DJ de casamento','Toco a sua, se você tocar a campainha.']],
+ c:[['[Rainha|Rei] da Festa do Milho','Guardei uma pamonha com o seu nome.'],['Influencer local, 312 seguidores','Collab? Te marco e você me marca.'],['Cantor[a|] de barzinho','Dediquei Evidências para você. Ninguém pediu.'],['Garot[a|o]-propaganda de margarina','Café da manhã lá em casa? Tem margarina.'],['[Apresentadora|Apresentador] da TV regional','Entrevista exclusiva. E um jantar, se sobrar pauta.'],['Ex-participante de reality','Te coloco no meu top 3 fácil.'],['[Atriz|Ator] da novela das seis','Meu personagem acordou do coma só para te ver jogar.'],['Locutor[a|] de rodeio','Segura, peão! Mas pode segurar minha mão.'],['[Miss|Mister] Simpatia 2019','A faixa ainda serve. O convite também.'],['Filh[a|o] do prefeito','Papai vai dar o seu nome a uma rotatória.']],
  a:{m:['Anittinha','Bruna Marquesinha','Dua Lipo','Shakirinha da Silva','Zendaia Maria','Margot Robô','Scarlett Iogurte','Rihanda','Lady Gagá','Selena Gourmet','Taylor Suíte','Beyoncélia'],
     f:['Bruno Marte','Cauã Raimundo','Harry Estilos','Justin Biberão','Ryan Golzinho','Pedro Pascoal','Chris Hemisfério','Timothée Chalezinho','Jason Momoeda','George Cloninho','Tom Cruzeiro','Brad Pitanga'],
-    t:['Vi seu backhand e errei a letra no show.','Meu segurança também é seu fã. Ele que mandou o oi.','Aprendi português só para comentar na sua foto.','Estou no camarote. Olha para cima. Mais para a esquerda.','Escrevi uma música sobre o seu segundo saque.','Cancelei a turnê. Que horas é o seu jogo?','Meu jatinho tem lugar na janela.','Minha mãe já te segue.','Te guardei um lugar no Oscar. Do lado do meu.','Troco uma estatueta por uma aula de voleio.','Hollywood pode esperar. Você, não.','Casa em Malibu, quadra de saibro e um cachorro. Pensa com carinho.']}
+    t:['Vi seu backhand e errei a letra no show.','Meu segurança também é seu fã. Ele que mandou o oi.','Aprendi português só para comentar na sua foto.','Estou no camarote. Olha para cima. Mais para a esquerda.','Escrevi uma música sobre o seu segundo saque.','Cancelei a turnê. Que horas é o seu jogo?','Meu jatinho tem lugar na janela.','Minha mãe já te segue.','Te guardei um lugar no Oscar. Do lado do meu.','Troco uma estatueta por uma aula de voleio.','Hollywood pode esperar. Você, não.','Casa em Malibu, quadra de saibro e um cachorro. Pensa com carinho.']},
+ de_novo:['Você visualizou e não respondeu. Gostei do mistério.','Oi, sou eu de novo. Comprei uma raquete.','Estou aprendendo a contar os pontos. Por que 15 e 30 e depois 40?','Assisti ao jogo inteiro. Entendi metade. Torci o dobro.','Fiz um cartaz com o seu nome. Ficou meio torto.','Você ganhando ou perdendo, eu comento emoji de fogo.','Meu cachorro late quando você saca. É amor.','Só passei para saber se você comeu.']
 };
 /* Desenho largo para a cartela de prêmio */
 function cena(n){
   const c=document.createElement('canvas'),was=g;c.width=960;c.height=432;g=c.getContext('2d');g.scale(3,3);
-  const bg=(a,b,z=112)=>{const G=g.createLinearGradient(0,0,0,z);G.addColorStop(0,a);G.addColorStop(1,b);g.fillStyle=G;g.fillRect(0,0,320,144)},gente=(o,x,z=1,lado=1,y=136)=>at(x,y,()=>person(o,0),z*lado,z),eu={...At.o,smile:1,mad:0};
+  const bg=(a,b,z=112)=>{const G=g.createLinearGradient(0,0,0,z);G.addColorStop(0,a);G.addColorStop(1,b);g.fillStyle=G;g.fillRect(0,0,320,144)},gente=(o,x,z=1,lado=1,y=136)=>at(x,y,()=>person(o,0),z*lado,z),eu={...vestido(C),smile:1,mad:0};
   if(n==0){bg('#f4d9a8','#fbeccb');rect('#8a5a30',0,96,320,48);rect('#6b4526',0,96,320,5);for(let i=0;i<3;i++){rect('#a9713e',16,26+i*22,86,4);for(let j=0;j<5;j++)rect(['#c8202c','#ffdd57','#2f9a5a','#fff'][(i+j)%4],20+j*16,14+i*22,10,12,2)}
     gente({skin:PELE[0],hc:'#eceae4',hair:'bun',glasses:1,smile:1,top:'#c98ab8',sh:'#8a5a9a',skirt:1,sock:'#fff',shoe:'#5b4634',stop:1,prop:(x,z)=>xic(x+3,z)},190,1.02,-1);rect('#fff',180,82,18,24,4);gente(eu,112,1.15);xic(238,96,2)}
   if(n==1){bg('#7cc4ea','#eaf6dc');rect('#6fa36a',0,92,320,20);rect('#5b6068',0,112,320,32);for(let i=0;i<6;i++)rect('#ffdd57',10+i*56,126,28,4);at(196,130,()=>DR.kombi(),1.75);gente({skin:PELE[0],hc:'#ecd27a',hair:'short',stache:1,smile:1,top:'#2f7a45',collar:'#fff',sh:'#c9b48a',sock:'#fff',shoe:'#5b4634'},82,1.16);gente(eu,42,1.08)}
@@ -784,39 +853,204 @@ const xic=(x,z,k=1)=>at(x,z,()=>{rect('#fff',-7,-12,14,13,3);g.strokeStyle='#fff
 const passou=()=>!!ler('titanium')||best.v>=10||ATL.some(b=>{const c=carreira(b);return c&&c.tour!='g'});
 let aberto=passou();if(aberto)salva('titanium','1');
 const livre=a=>!a.lock||aberto;
-/* Sorteia o que o título trouxe e guarda na carreira */
-function ganha(tr,i){
-  C.conq=C.conq||[];const novo=[],tem=(k,a)=>C.conq.some(c=>c.k==k&&c.a==a),add=(k,a,b,v)=>{const c={k,a,b};if(v){c.v=v;C.money+=v}C.conq.push(c);novo.push(c)};
-  if(tr=='g'){if(!tem('p',PREMIO[i][0]))add('p',...PREMIO[i]);if(i==3){novo.lib=!aberto;aberto=true;salva('titanium','1')}}
-  const s=PATRO[tr].find(x=>!tem('s',x[0]));if(s)add('s',...s);
-  const R=tr=='a'?RECADO.a[At.f?'f':'m'].map((q,j)=>[q,RECADO.a.t[j]]):RECADO[tr],m=R.map(x=>x.map(tx)).find(x=>!tem('m',x[0]));if(m)add('m',...m);
-  return novo.length||novo.lib?Object.assign(novo,{i}):null;
+/* ---------- Loja: preços em mil dólares; d desenha com a base em 0,0 ---------- */
+const roda=(x,r=7)=>{circ(INK,x,-r,r);circ('#c9d0d6',x,-r,r*.45)},aro=(x,r=9)=>{g.strokeStyle=INK;g.lineWidth=2.5;g.beginPath();g.arc(x,-r,r-1,0,7);g.stroke();circ('#8b8f92',x,-r,1.6)};
+const predio=(c,x,w,h,n,m,lz='#8fcbe6')=>{rect(c,x,-h,w,h);rect(shade(c,.84),x+w*.72,-h,w*.28,h);for(let i=0;i<n;i++)for(let j=0;j<m;j++)rect(lz,x+w*(j+.25)/m,-h+6+i*(h-16)/n,w*.5/m,(h-16)/n*.55)};
+const LOJA=[
+ {id:'patinete',c:'v',n:'Patinete usado',t:'Freia quase sempre.',p:.03,d(){aro(-14,5);aro(14,5);line('#1f9e5a',4,-14,-7,12,-7);line(INK,3,13,-6,9,-40,4,-40)}},
+ {id:'bike',c:'v',n:'Bicicleta com cestinha',t:'Cabem seis bolinhas e um pão.',p:.12,d(){aro(-17);aro(17);line('#c8202c',3,-17,-9,-5,-26,10,-26,0,-9,-17,-9);line('#c8202c',3,0,-9,-6,-31);line('#c8202c',3,17,-9,9,-32);rect(INK,-12,-33,11,3,1);line(INK,2.5,9,-32,4,-35);rect('#a9713e',12,-32,13,9,2)}},
+ {id:'mobilete',c:'v',n:'Mobilete 1987',t:'Faz barulho de avião e anda a 30.',p:.6,d(){aro(-19);aro(19);poly('#2f9a8a',-20,-20,-4,-15,8,-14,16,-32,10,-32,2,-21,-6,-27,-20,-26);rect('#5b6068',-7,-16,13,10,2);rect(INK,-21,-30,17,4,2);line(INK,3,19,-9,11,-36,5,-38);circ('#ffe9a0',16,-31,3.5)}},
+ {id:'fusca',c:'v',n:'Fusca 76',t:'Cheira a gasolina e a infância.',p:3,d(){g.fillStyle='#8fcbe6';g.beginPath();g.arc(0,-20,21,Math.PI,0);g.fill();g.strokeStyle='#e9b93a';g.lineWidth=5;g.beginPath();g.arc(0,-20,20,Math.PI,0);g.stroke();line('#e9b93a',4,0,-39,0,-20);rect('#e9b93a',-36,-23,72,16,8);rect('#c9952a',-36,-12,72,5,2);circ('#fff6d0',-32,-17,4);roda(-21);roda(21)}},
+ {id:'kombi',c:'v',n:'Kombi retrô',t:'Reformada. Agora quebra com estilo.',p:12,d(){at(0,0,()=>DR.kombi(),.86)}},
+ {id:'picape',c:'v',n:'Picape cabine dupla',t:'Nunca viu barro. Só saibro.',p:45,d(){rect('#2b3a55',-40,-28,80,18,4);poly('#2b3a55',-24,-27,-16,-44,10,-44,14,-27);poly('#8fcbe6',-20,-28,-14,-41,-4,-41,-4,-28);rect('#8fcbe6',-1,-41,10,13);rect('#1d2942',-40,-15,80,6,2);circ('#fff6d0',-37,-22,3);roda(-24,9);roda(24,9)}},
+ {id:'conversivel',c:'v',n:'Conversível vermelho',t:'O vento desmancha qualquer topete.',p:160,d(){poly('#c8202c',-42,-12,-40,-22,-14,-26,20,-26,40,-22,42,-12);line('#8fcbe6',3,-15,-26,-7,-39);rect('#5a1a1a',2,-32,10,8,3);rect('#8f1620',-42,-14,84,5,2);circ('#fff6d0',-38,-19,3);roda(-24,8);roda(25,8)}},
+ {id:'esportivo',c:'v',n:'Esportivo italiano',t:'De zero ao radar em três segundos.',p:650,d(){poly('#ffd23c',-46,-10,-44,-17,-18,-22,-4,-33,14,-33,32,-22,44,-20,45,-10);poly('#1b2530',-13,-22,-2,-31,11,-31,20,-22);poly('#e0a91c',-46,-12,45,-12,44,-7,-45,-7);line(INK,3,33,-27,46,-28);line(INK,2,38,-27,38,-20);circ('#fff',-41,-15,2.5);roda(-26,8);roda(27,8)}},
+ {id:'helicoptero',c:'v',n:'Helicóptero',t:'A Marginal nunca mais.',p:3500,d(){line('#5b6068',3,-22,-4,20,-4);line('#5b6068',2,-12,-12,-14,-4);line('#5b6068',2,10,-12,12,-4);poly('#1f5f9e',8,-32,44,-33,44,-27,10,-16);poly('#1f5f9e',39,-31,48,-46,48,-30);g.fillStyle='#2f79c4';g.beginPath();g.ellipse(-4,-24,24,14,0,0,7);g.fill();g.fillStyle='#bfe6f5';g.beginPath();g.ellipse(-15,-26,11,9,0,0,7);g.fill();line(INK,3,-4,-37,-4,-44);line(INK,3,-42,-45,34,-45)}},
+ {id:'iate',c:'v',n:'Iate de três andares',t:'Tem quadra no convés. De dança.',p:12000,d(){rect('#4f9fc9',-50,-8,100,8,3);poly('#fff',-50,-22,48,-22,36,-6,-38,-6);rect('#1b3350',-42,-15,80,3);rect('#f4f7f8',-30,-34,58,12,3);rect('#f4f7f8',-20,-45,38,11,3);rect('#f4f7f8',-8,-53,20,8,3);for(let i=0;i<5;i++)rect('#4a86b8',-25+i*10,-31,7,5);for(let i=0;i<3;i++)rect('#4a86b8',-15+i*10,-42,7,5);line('#8b8f92',2,2,-53,2,-62);poly('#ffdd57',2,-62,13,-58,2,-55)}},
+ {id:'jatinho',c:'v',n:'Jatinho particular',t:'Assento na janela. Em todas elas.',p:45000,d(){poly('#dfe4ea',20,-30,38,-52,46,-52,42,-26);g.fillStyle='#fff';g.beginPath();g.moveTo(-50,-22);g.quadraticCurveTo(-38,-34,-10,-34);g.lineTo(36,-32);g.quadraticCurveTo(48,-28,36,-20);g.lineTo(-34,-16);g.quadraticCurveTo(-46,-17,-50,-22);g.fill();line('#ffd23c',2.5,-42,-20,38,-22);for(let i=0;i<6;i++)circ('#4a86b8',-26+i*9,-27,2.6);poly('#b9c2cb',-6,-20,14,-20,30,-6,18,-6);rect('#8b95a0',16,-38,18,8,4);roda(-30,4);roda(8,4)}},
+
+ {id:'chinelo',c:'r',n:'Meia com chinelo',t:'Conforto não se discute.',p:.02,o:{shoe:'#a9713e',shoeL:null,sock:'#fff'}},
+ {id:'florida',c:'r',n:'Camisa florida',t:'Férias em qualquer placar.',p:.06,o:T_('#16a3a3',{flor:'#ffdd57'})},
+ {id:'oculos',c:'r',n:'Óculos de camelô',t:'Proteção UV: nenhuma.',p:.2,o:{shade:1}},
+ {id:'bonedourado',c:'r',n:'Boné mostarda',t:'Combina com a bolinha.',p:.5,o:{cap:'#e0a91c',visor:null}},
+ {id:'moletom',c:'r',n:'Agasalho roxo',t:'Campeão de aquecimento.',p:1.5,o:{...T_('#6b2fb0',{zip:1}),...P_('#6b2fb0','#6b2fb0')}},
+ {id:'corrente',c:'r',n:'Corrente de ouro',t:'Atrapalha o saque. Vale a pena.',p:8,o:{chain:1}},
+ {id:'terno',c:'r',n:'Terno sob medida',t:'Para entrevistas e quadras rápidas.',p:30,o:{...T_('#20262c',{tie:1}),...P_('#20262c','#20262c'),shoe:'#3a2418',shoeL:null,sock:'#20262c'}},
+ {id:'edicao',c:'r',n:'Tênis edição limitada',t:'Só existem dois. Os dois são seus.',p:90,o:{shoe:'#ff4dc4',shoeL:'#3ee0c0',sock:'#fff'}},
+ {id:'relogio',c:'r',n:'Relógio cravejado',t:'Não dá para ver a hora. Nem precisa.',p:600,o:{rel:'#bff3ff'}},
+ {id:'dourado',c:'r',n:'Uniforme de fio de ouro',t:'Não pode lavar na máquina.',p:3000,o:{...T_('#ffd23c',{trim:'#fff3b0'}),...P_('#e0a91c'),sock:'#fff3b0'}},
+ {id:'raqueteouro',c:'r',n:'Raquete de ouro 24k',t:'Pesa quatro quilos. Ótima para fotos.',p:9000,o:{rq:'#ffb800',wrist:'#ffd23c'}},
+ {id:'coroa',c:'r',n:'Coroa cravejada',t:'Discreta, como todo campeão.',p:25000,o:{coroa:1,cap:null,visor:null}},
+
+ {id:'barraca',c:'i',n:'Barraca de camping',t:'Vista para a represa.',p:.1,d(){poly('#ff7a2c',-34,0,0,-40,34,0);poly('#c8551a',0,-40,34,0,12,0);poly('#5a2a10',-9,0,0,-26,9,0)}},
+ {id:'kitnet',c:'i',n:'Kitnet de 18 m²',t:'Da cama já dá para fritar o ovo.',p:2,d(){rect('#e9dcb8',-18,-44,36,44);rect('#cbb98c',10,-44,8,44);rect('#8a5a30',-12,-22,11,22,1);rect('#8fcbe6',2,-36,8,10);rect('#a34a2c',-21,-48,42,6,1);rect('#8fcbe6',-12,-36,10,8)}},
+ {id:'chale',c:'i',n:'Chalé na serra',t:'Lareira, fondue e sinal nenhum.',p:12,d(){rect('#8a5a30',-24,-24,48,24);poly('#5b3a20',-36,-20,0,-60,36,-20);poly('#a9713e',-24,-22,0,-48,24,-22);rect('#ffe08a',-7,-38,14,12,1);rect('#4a2c16',-6,-18,12,18);line('#fff',4,-36,-20,0,-60,36,-20)}},
+ {id:'casa',c:'i',n:'Casa com varanda',t:'E uma parede só para bater bola.',p:40,d(){rect('#fbf3e0',-38,-32,76,32);rect('#d9c9a4',22,-32,16,32);poly('#b5532f',-46,-31,-26,-54,28,-54,46,-31);rect('#8a5a30',-6,-22,13,22);rect('#4a86b8',-31,-24,17,13);rect('#4a86b8',13,-24,15,13);line('#fff',3,-40,-8,-12,-8);line('#fff',2,-34,-8,-34,0);line('#fff',2,-22,-8,-22,0)}},
+ {id:'ape',c:'i',n:'Apê de frente para o parque',t:'O condomínio custa um Challenger.',p:180,d(){predio('#dfe4ea',-20,42,62,6,3);rect('#2f7a45',-44,-10,22,10,5);circ('#46955a',30,-12,11);line('#5b4634',3,30,-4,30,0)}},
+ {id:'quadra',c:'i',n:'Casa com quadra de saibro',t:'Chega de reservar horário.',p:700,d(){rect('#fbf3e0',-46,-36,44,36);rect('#4a86b8',-41,-29,34,12);rect('#8a5a30',-30,-14,11,14);rect('#3a434b',-49,-40,50,5);poly('#cf6236',2,0,10,-16,42,-16,50,0);line('#fff',1.6,6,-4,46,-4);line('#fff',1.6,26,-16,26,0);line('#fff',2,8,-10,44,-10);line(INK,2,8,-18,8,-8);line(INK,2,44,-18,44,-8)}},
+ {id:'cobertura',c:'i',n:'Cobertura triplex',t:'O elevador abre dentro da sala.',p:2500,d(){predio('#2b3a55',-24,46,52,5,3,'#ffe08a');rect('#dfe4ea',-28,-58,54,7);rect('#3fc4e0',-22,-61,22,4,2);rect('#8fcbe6',4,-68,18,11);line('#46955a',4,-26,-58,-26,-66)}},
+ {id:'mansao',c:'i',n:'Mansão em Malibu',t:'O quarto de hóspedes tem hóspedes.',p:9000,d(){rect('#3fc4e0',-50,-5,100,5,2);rect('#fff',-46,-28,92,23);rect('#dfe4ea',20,-28,26,23);rect('#fff',-28,-46,56,18);for(let i=0;i<5;i++)rect('#4a86b8',-41+i*17,-23,12,12);for(let i=0;i<3;i++)rect('#4a86b8',-23+i*17,-42,12,10);rect('#3a434b',-49,-31,98,4);rect('#3a434b',-31,-50,62,4);for(const x of[-50,50]){line('#7a5236',3,x,0,x+2,-40);for(let k=0;k<5;k++)line('#2f8a56',3.5,x+2,-40,x+2+Math.cos(-.2-k*.7)*12,-40+Math.sin(-.2-k*.7)*9+3)}}},
+ {id:'castelo',c:'i',n:'Castelo na França',t:'O fantasma vem incluso.',p:22000,d(){rect('#cfc6b4',-36,-36,72,36);rect('#aca28e',16,-36,20,36);for(const x of[-44,28]){rect('#dcd4c4',x,-52,16,52);poly('#3a4f7a',x-3,-51,x+8,-74,x+19,-51);rect('#ffe08a',x+5,-44,6,9,3)}for(let i=0;i<5;i++)rect('#cfc6b4',-26+i*11,-42,7,7);rect('#5b3a20',-9,-20,18,20,8);line('#8b8f92',1.5,36,-74,36,-84);poly('#c8202c',36,-84,46,-80,36,-77)}},
+ {id:'ilha',c:'i',n:'Ilha particular',t:'População: você e uma tartaruga.',p:80000,d(){g.fillStyle='#4f9fc9';g.beginPath();g.ellipse(0,-5,54,8,0,0,7);g.fill();g.fillStyle='#f0dca0';g.beginPath();g.ellipse(0,-9,42,9,0,0,7);g.fill();rect('#8a5a30',-4,-30,26,18);poly('#c9a24a',-10,-29,9,-46,28,-29);rect('#4a2c16',5,-24,8,12);for(const[x,h]of[[-26,46],[-16,34]]){line('#7a5236',4,x,-12,x+5,-h-8);for(let k=0;k<6;k++)line('#2f8a56',4,x+5,-h-8,x+5+Math.cos(.3-k*.72)*15,-h-8+Math.sin(.3-k*.72)*10+4)}g.fillStyle='#46955a';g.beginPath();g.ellipse(34,-15,6,4,0,0,7);g.fill();circ('#6fb36a',41,-15,2.5)}}
+];
+const LJ={v:'Veículos',r:'Roupas',i:'Imóveis'},peca=id=>LOJA.find(a=>a.id==id);
+
+/* ---------- Colecionáveis dourados: valem para o aparelho inteiro, com qualquer atleta ---------- */
+const O1='#ffd23c',O2='#d99a17',O3='#fff3b0',O4='#9a6508';
+const COL=[
+ {id:'havaianas',n:'Havaianas do Sami',t:'Pisaram em todos os churrascos da sede.',d(){for(const x of[-9,9]){g.save();g.translate(x,0);g.rotate(x*.018);rect(O2,-7,-17,15,36,8);rect(O1,-7,-19,14,36,7);line(O4,3,-5,2,0,-9,5,2);g.restore()}}},
+ {id:'machado',n:'Machado do Thor do Pedrão',t:'Só ele consegue levantar. E só na segunda-feira.',d(){g.save();g.rotate(.5);line(O4,5,0,20,0,-16);line(O3,1.5,-1,18,-1,-8);poly(O1,-2,-20,-20,-24,-22,-2,-2,-8);poly(O3,-20,-24,-22,-2,-17,-4,-16,-21);poly(O2,2,-19,13,-21,13,-8,2,-9);rect(O2,-4,-22,8,16,2);g.restore()}},
+ {id:'bigode',n:'Bigode do Marley',t:'Tem vida própria e chega antes dele.',d(){g.fillStyle=O1;g.beginPath();g.moveTo(0,-5);g.bezierCurveTo(-8,-13,-20,-8,-25,-9);g.bezierCurveTo(-24,6,-9,10,0,2);g.bezierCurveTo(9,10,24,6,25,-9);g.bezierCurveTo(20,-8,8,-13,0,-5);g.fill();line(O3,2,-18,-3,-8,-5);line(O3,2,18,-3,8,-5)}},
+ {id:'mosquito',n:'Mata-mosquito do Marco',t:'O melhor voleio da liga também serve para pernilongo.',d(){g.save();g.rotate(.45);line(O4,7,0,22,0,8);line(O2,4,0,8,0,2);g.strokeStyle=O1;g.lineWidth=4;g.fillStyle=O3+'80';g.beginPath();g.ellipse(0,-11,12,14,0,0,7);g.fill();g.stroke();g.strokeStyle=O2;g.lineWidth=1;g.beginPath();for(let i=-8;i<=8;i+=4){g.moveTo(i,-22);g.lineTo(i,0);g.moveTo(-10,-11+i);g.lineTo(10,-11+i)}g.stroke();poly('#fff',2,-20,-5,-10,0,-10,-3,-2,6,-13,1,-13);g.restore()}},
+ {id:'cardigan',n:'Cardigan Loro Piana do Paulo',t:'Cashmere. Não encoste com a mão de saibro.',d(){poly(O2,-11,-19,-24,-10,-22,15,-14,15,-12,-4);poly(O2,11,-19,24,-10,22,15,14,15,12,-4);rect(O1,-13,-19,26,38,4);poly(O3,-6,-19,6,-19,0,0);line(O4,2,0,0,0,19);for(let i=0;i<3;i++)circ(O4,4,4+i*6,1.7);rect(O2,-13,15,26,4,2)}},
+ {id:'cavalo',n:'Cavalo da Malu',t:'Cavalinho estratégico. Não aceita montaria de Liga A.',d(){for(const x of[-13,-8,6,11])line(O2,4,x,4,x+(x>0?2:-1),21);g.fillStyle=O1;g.beginPath();g.ellipse(-1,0,16,9,0,0,7);g.fill();poly(O1,6,-4,13,-20,23,-15,16,2);poly(O1,11,-21,24,-16,27,-9,21,-8,12,-14);poly(O2,12,-25,16,-19,11,-19);line(O4,5,10,-20,5,-4);line(O4,4.5,-16,-3,-22,10);circ(INK,18,-16,1.4)}},
+ {id:'kiton',n:'Kit da On do Marquinhos',t:'Limpinho, passado e invicto.',d(){poly(O1,-12,-22,-24,-14,-19,-6,-14,-9,-14,8,10,8,10,-9,15,-6,20,-14,8,-22,-2,-18);poly(O2,4,-20,8,-22,20,-14,15,-6,10,-9,10,8,4,8);poly(O3,-6,11,-4,10,4,14,16,15,19,20,-7,20);for(let i=0;i<4;i++)circ(O4,-3+i*6,21,2.4)}},
+ {id:'taco',n:'Taco de golfe do JP7',t:'Na dúvida, ele joga os dois esportes.',d(){line(O2,3.5,-14,-22,8,16);line(O4,5,-15,-23,-9,-13);g.save();g.translate(12,17);g.rotate(-.2);rect(O1,-6,-5,17,9,4);g.restore();circ(O3,-12,16,5)}},
+ {id:'wick',n:'Óculos do John Wick',t:'Com eles, ninguém vê de onde vem o slice.',d(){rect(O1,-23,-9,20,15,6);rect(O1,3,-9,20,15,6);rect(O4,-20,-6,14,9,4);rect(O4,6,-6,14,9,4);line(O1,4,-4,-5,4,-5);line(O3,2,-17,1,-12,-4);line(O3,2,9,1,14,-4)}},
+ {id:'cristal',n:'Bola de cristal do Pablito',t:'Acerta 87% dos palpites. Os outros 13% são charme.',d(){poly(O4,-14,20,14,20,9,11,-9,11);circ(O1,0,-4,18);circ(O3,-5,-9,8);circ('#fff',-7,-12,3);circ(O2,6,3,4)}},
+ {id:'relogio',n:'Cronômetro do Bere',t:'Maratonista não corre atrás da bola. Ele passeia.',d(){rect(O2,-4,-24,8,7,2);line(O2,4,13,-16,17,-20);circ(O1,0,1,19);circ(O3,0,1,14);line(O4,3,0,1,0,-9);line(O4,2.5,0,1,7,4);circ(O4,0,1,2.5)}},
+ {id:'prancheta',n:'Prancheta do Coach Carter',t:'Presença: 100%. W.O.: nem sabe o que é.',d(){rect(O2,-16,-19,32,40,4);rect(O3,-12,-13,24,30,2);rect(O4,-7,-23,14,8,3);for(let i=0;i<4;i++){line(O2,2,-3,-7+i*7,8,-7+i*7);line(O4,2,-9,-7+i*7,-7.5,-5+i*7,-5,-10+i*7)}}},
+ {id:'coroa',n:'Coroa da Bibiga',t:'A primeira dona da Taça Marley não empresta.',d(){poly(O1,-21,-12,-10,-1,0,-20,10,-1,21,-12,17,14,-17,14);rect(O2,-17,10,34,7,2);for(const[x,z]of[[-21,-13],[0,-21],[21,-13]])circ(O3,x,z,3.5);circ('#c8202c',0,13.5,2.5);circ('#2f79c4',-10,13.5,2);circ('#2f79c4',10,13.5,2)}},
+ {id:'filu',n:'Bola do saque do Filu',t:'Ainda está quente.',d(){for(const[z,l]of[[-8,16],[0,22],[8,14]])line(O2,3,-26,z,-26+l,z);circ(O1,7,0,15);g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(-5,-4,12,-.6,1.3);g.stroke();g.beginPath();g.arc(21,5,13,2.4,4.3);g.stroke()}},
+ {id:'caneca',n:'Caneca da Terezinha',t:'O chocolate não acaba. Ninguém sabe como.',d(){at(-3,17,()=>{rect(O1,-14,-27,28,27,5);rect(O2,6,-27,8,27,4);g.strokeStyle=O1;g.lineWidth=5;g.beginPath();g.arc(17,-14,7,-1.5,1.5);g.stroke();rect(O4,-11,-27,20,5,2);circ(O3,-5,-29,5);circ(O3,4,-29,5);line(O3,2,-4,-37,0,-42)})}},
+ {id:'van',n:'Van do Macaco em miniatura',t:'Até pequena ela faz desvio de rota.',d(){rect(O1,-25,-15,50,28,7);rect(O2,-25,0,50,13,4);for(let i=0;i<3;i++)rect(O3,-20+i*14,-11,11,9,2);circ(O3,-22,5,3);circ(O4,-13,14,6);circ(O4,13,14,6);circ(O3,-13,14,2.5);circ(O3,13,14,2.5)}},
+ {id:'vara',n:'Vara de pescar do Lorenzo',t:'O peixe era deste tamanho. Ele jura.',d(){line(O4,5,-20,20,-12,11);line(O1,3,-12,11,16,-22);circ(O2,-9,13,4.5);line(O3,1.5,16,-22,18,4);g.fillStyle=O1;g.beginPath();g.ellipse(18,11,5,8,0,0,7);g.fill();poly(O2,14,22,18,17,22,22);circ(INK,17,7,1.3)}},
+ {id:'lanterna',n:'Lanterna do Messias',t:'Ilumina o clube há mais tempo que o sol.',d(){g.save();g.rotate(-.5);poly(O3+'90',12,-9,32,-18,32,18,12,9);rect(O2,-22,-6,24,12,3);poly(O1,0,-6,12,-11,12,11,0,6);rect(O4,-14,-8,6,3,1);rect(O3,11,-10,3,20,1);g.restore()}}
+];
+let acervo=ler('colecao')||{},seco=0;
+const sorteia=()=>{const f=COL.filter(c=>!acervo[c.id]&&!segs.some(s=>s.items.some(b=>b.id==c.id&&b.on)));if(!f.length)return;if(Object.keys(acervo).length&&seco<2&&Math.random()<.5){seco++;return}seco=0;return f[Math.random()*f.length|0].id};
+const pOuro=id=>COL.find(c=>c.id==id);
+const raios=(r,n,c,q=0)=>{for(let i=0;i<n;i++){const a=q+i*6.2832/n,b=a+3.1416/n;poly(c,0,0,Math.cos(a)*r,Math.sin(a)*r,Math.cos(b)*r,Math.sin(b)*r)}};
+const brilho=(x,z,r,c='#fff')=>poly(c,x,z-r,x+r*.25,z-r*.25,x+r,z,x+r*.25,z+r*.25,x,z+r,x-r*.25,z+r*.25,x-r,z,x-r*.25,z-r*.25);
+function ouro(id,escuro){raios(38,10,escuro?'#ffd23c30':'#fff3b070',clock*.8);if(!escuro)circ('#16202bd0',0,0,29);pOuro(id).d();for(let i=0;i<3;i++){const q=(clock*.9+i/3)%1;brilho([-20,18,4][i],[-16,-8,20][i],7*Math.sin(q*3.14))}}
+/* ---------- Visual: patrocínios e roupas se somam na ordem em que foram vestidos ---------- */
+const acha=i=>{const n=i.slice(2);if(i[0]=='r')return(peca(n)||{}).o;for(const k in PATRO){const p=PATRO[k].find(x=>x[0]==n);if(p)return p[3]}};
+function vestido(c,a=quem(c&&c.at)||At){
+  const o={...a.o};if(!c)return o;
+  for(const u of c.usa||[])Object.assign(o,u.o||acha(u.i)||{});
+  o.pat=(c.conq||[]).filter(q=>q.k=='s').length;return o;
 }
-const TIPO={p:'Prêmio da sede',s:'Patrocínio',m:'Mensagem'};
-function item(c){const e=document.createElement('li');e.className=c.k;e.innerHTML='<small></small><b></b><span></span>';e.children[0].textContent=TIPO[c.k]+(c.v?`, ${money(c.v)}`:'');e.children[1].textContent=c.a;e.children[2].textContent=c.k=='m'?`“${c.b}”`:c.b;return e}
-let premio=null;
-function verPremio(){
-  const q=premio;premio=null;const p=q.find(c=>c.k=='p'),r=q.filter(c=>c.k!='p');
-  $('pC').replaceChildren(...(p?[cena(q.i)]:[]));$('pC').hidden=!p;
-  $('pH').textContent=p?p.a:'A fama está chegando';$('pT').textContent=p?p.b:'O título trouxe novidades.';
-  $('pL').replaceChildren(...r.map(item));
-  $('pU').hidden=!q.lib;if(q.lib)$('pU').replaceChildren(...ATL.filter(a=>a.lock).map(retrato),Object.assign(document.createElement('span'),{textContent:'Pedrão e Vieirinha liberados! Estão na escolha de atletas.'}));
-  trava($('pB'));mode='premio';show('pre');tone([523,659,784,1047],.1);
+const veste=(i,o)=>{C.usa=(C.usa||[]).filter(u=>u.i!=i);C.usa.push(o?{i,o}:{i})};
+const comRaquete=o=>({...o,prop:(x,z,q)=>racket(x,z,1+q*.15,o.rq||'#ffdd57')});
+/* Pontos do corpo que mudaram entre dois visuais */
+const PONTO={shoe:[7,-4],shoeL:[7,-4],sock:[6,-11],sh:[0,-26],legg:[3,-18],top:[0,-41],av:[3,-34],cap:[3,-82],band:[3,-75],wrist:[14,-39],rel:[14,-39],luva:[15,-38],rq:[17,-64],chain:[3,-52],shade:[9,-68],glasses:[9,-68],coroa:[2,-90]};
+/* Atleta grande girando no palco; troca de visual na primeira virada de lado */
+function palco(cv,a,b,t,z=1.92,fundo){
+  const was=g,w=cv.width/2,h=cv.height/2;g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0);
+  if(fundo)fundo(w,h);else{rect('#16202b',0,0,w,h);at(w/2,h*.5,()=>raios(w,14,'#ffdd571c',t*.25));g.fillStyle='#ffdd57';g.beginPath();g.ellipse(w/2,h-13,66,9,0,0,7);g.fill();g.fillStyle='#c79f1d';g.beginPath();g.ellipse(w/2,h-9,66,9,0,0,Math.PI);g.fill()}
+  /* uma volta rápida, pausa de frente, outra volta; o visual troca no meio da primeira */
+  const ciclo=t%3.4,v=Math.min(1,Math.max(0,(ciclo-(t<3.4?.7:2.1))/1.3)),e=v*v*(3-2*v),k=calm?1:Math.cos(e*6.2832),novo=calm||t>=3.4||e>.25,f=(k<0?-1:1)*Math.max(.1,Math.abs(k)),o=novo?b:a;
+  at(w/2,h-12,()=>person(comRaquete(o),.5+(calm?0:Math.sin(t*2)*.12),0),f*z,z);
+  if(novo&&t<9)for(const s of Object.keys(PONTO))if((a[s]||0)!=(b[s]||0)&&b[s]!=null){const[x,y]=PONTO[s],r=(t*1.3+x)%1;g.globalAlpha=1-r;g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(w/2+x*f*z,h-12+y*z,8+r*16,0,7);g.stroke();g.globalAlpha=1;for(let i=0;i<3;i++){const v=(t*.9+i/3)%1;brilho(w/2+x*f*z+Math.cos(i*2.1+x)*16,h-12+y*z+Math.sin(i*2.1+x)*13,6*Math.sin(v*3.14),'#fff3b0')}}
+  g=was;
 }
-function saiPremio(){if(mode!='premio'||$('pB').disabled)return;wake();$('pB').blur();if(after)close(after);else go()}
-function conquistas(){const l=(C&&C.conq)||[];$('qL').replaceChildren(...l.slice().reverse().map(item));$('qT').textContent=l.length?`${curto(At)} já tem ${l.length} ${l.length>1?'conquistas':'conquista'}.`:'Nenhuma ainda. O primeiro título vale um chocolate quente.';show('conq')}
+/* Cartão-postal do torneio */
+function postal(t,o){
+  const c=document.createElement('canvas'),was=g;c.width=960;c.height=432;g=c.getContext('2d');g.scale(3,3);
+  const G=g.createLinearGradient(0,0,0,110);G.addColorStop(0,t.sky[0]);G.addColorStop(1,t.sky[1]);g.fillStyle=G;g.fillRect(0,0,320,144);
+  const a=t.night?shade(t.fc,1.45):shade(t.fc,.8);g.fillStyle=t.fc;g.beginPath();g.moveTo(0,112);for(let x=0;x<=320;x+=10)g.lineTo(x,84-Math.sin(x/48)*12-Math.sin(x/21)*4);g.lineTo(320,112);g.fill();
+  at(214,112,()=>MARK[t.mk](a,shade(a,.8)),.31);
+  const f=SURF[t.s];rect(f.a,0,112,320,32);rect('#00000022',0,112,320,3);rect('#ffffffd0',0,132,320,3);
+  at(72,139,()=>person(comRaquete(o),0),1.18);g=was;return c;
+}
+/* ---------- O que cada torneio rende ---------- */
+function ganha(win,s){
+  C.conq=C.conq||[];const tr=C.tour,t=s.t,L=LEMB[t.n],q={win,i:s.i,t,cash:0,cols:s.cols||[],antes:vestido(C)},tem=(k,a)=>C.conq.find(c=>c.k==k&&c.a==a);
+  const poe=(k,a,b,x={})=>{const c={k,a,b,...x},v=tem(k,a);if(v){c.x=(v.x||1)+1;C.conq.splice(C.conq.indexOf(v),1)}C.conq.push(c);return c},sorte=a=>a[Math.random()*a.length|0];
+  /* lembrança do lugar */
+  const l=win?(tr=='g'?PREMIO[s.i]:L[0]):L[1].find(x=>!tem('p',x[0]))||sorte(L[1]);q.p=poe('p',l[0],l[1]);q.cena=win&&tr=='g';
+  /* patrocínio: um novo ou, quando acabam, coleção nova de quem já patrocina */
+  const P=PATRO[tr],n=P.find(x=>!tem('s',x[0]));
+  if(n){q.s=poe('s',n[0],n[1],{v:n[2]});q.cash=n[2];q.mudou=n[4];veste('s:'+n[0])}
+  else{const x=sorte(P),cor=sorte(['#2459b8','#ff7a2c','#1f9e5a','#6b2fb0','#c8202c','#16a3a3','#f4f4f2','#f0588f'].filter(c=>c!=q.antes.top)),o={...T_(cor,{trim:sorte(['#ffdd57','#fff','#23242a'])}),shoe:sorte(['#fff','#e2f04a','#ff4d6d','#3ec6e0'].filter(c=>c!=q.antes.shoe)),shoeL:null};q.s=poe('s',x[0],'Renovou o contrato e mandou a coleção nova.');q.mudou='Camisa e tênis da nova coleção';q.ren=1;veste('s:'+x[0],o)}
+  C.money+=q.cash;q.depois=vestido(C);
+  /* mensagem */
+  const R=(tr=='a'?RECADO.a[At.f?'f':'m'].map((m,j)=>[m,RECADO.a.t[j]]):RECADO[tr]).map(x=>x.map(tx)),m=R.find(x=>!tem('m',x[0]));
+  if(m)q.m=poe('m',...m);else{const x=sorte(R),v=tem('m',x[0]);q.m=poe('m',x[0],sorte(RECADO.de_novo.filter(y=>y!=v.b)))}
+  if(win&&tr=='g'&&s.i==3){q.lib=!aberto;aberto=true;salva('titanium','1')}
+  return q;
+}
+/* Leva o que o torneio rendeu para um ponto salvo antes dele */
+const junta=txt=>{const a=JSON.parse(txt);a.conq=C.conq;a.usa=C.usa;a.money+=premio.cash;return JSON.stringify(a)};
+const guarda=()=>{ini=JSON.stringify(C);grava()};
+const TIPO={p:'Lembrança',s:'Patrocínio',m:'Mensagem'};
+function item(c){const e=document.createElement('li');e.className=c.k;e.innerHTML='<small></small><b></b><span></span>';e.children[0].textContent=TIPO[c.k]+(c.v?`, ${money(c.v)}`:'');e.children[1].textContent=c.a+(c.x>1?` (${c.x}×)`:'');e.children[2].textContent=c.k=='m'?`“${c.b}”`:c.b;return e}
+const quadro=(f,k=2)=>pic(()=>at(30,28,f,.98),k);
+let premio=null,etapa=0,segue=null,t0=0,vis=null;
+const segueJogo=()=>{after?close(after):go()};
+/* Primeiro o atleta girando com o visual novo; depois a lembrança e a mensagem */
+function verPremio(n=1){
+  const q=premio;etapa=n;$('toast').classList.remove('on');$('pG').hidden=n!=1;$('pC').hidden=n!=2;$('pU').hidden=!(n==2&&q.lib);$('pO').hidden=!(n==2&&q.cols.length);$('pV').hidden=n!=2;
+  if(n==1){t0=clock;vis=[q.antes,q.depois];
+    $('pK').textContent=q.ren?'Contrato renovado':'Novo patrocínio';$('pH').textContent=q.s.a;$('pT').textContent=q.s.b;
+    $('pL').replaceChildren(...[['Visual novo',q.mudou],q.cash?['Entrou no bolso',money(q.cash)]:null].filter(Boolean).map(([a,b])=>{const e=document.createElement('li');e.innerHTML=`<small>${a}</small><b>${b}</b>`;return e}));$('pL').className='cq par';
+  }else{
+    $('pK').textContent=q.cena?'Prêmio da sede':q.win?'Prêmio do título':'Lembrança da viagem';$('pH').textContent=q.p.a;$('pT').textContent=q.p.b;
+    $('pC').replaceChildren(q.cena?cena(q.i):postal(q.t,q.depois));
+    if(q.lib)$('pU').replaceChildren(...ATL.filter(a=>a.lock).map(retrato),Object.assign(document.createElement('span'),{textContent:'Pedrão e Vieirinha liberados! Estão na escolha de atletas.'}));
+    if(q.cols.length)$('pO').replaceChildren(...q.cols.map(id=>quadro(()=>ouro(id,1))),Object.assign(document.createElement('span'),{textContent:q.cols.map(id=>pOuro(id).n).join(' e ')+(q.cols.length>1?' foram para a coleção.':' foi para a coleção.')}));
+    $('pL').replaceChildren(item(q.m));$('pL').className='cq';$('pV').textContent=C.money?`Gastar ${money(C.money)}`:'Ver a loja';trava($('pV'));
+  }
+  trava($('pB'));mode='premio';held=false;buf=0;show('pre');$('pre').querySelector('.news').scrollTop=0;tone(n==1?[392,523,659,784]:[523,659,784,1047],.1);
+}
+function saiPremio(){if(mode!='premio'||$('pB').disabled)return;wake();$('pB').blur();if(etapa==1)verPremio(2);else{premio=null;segue()}}
+/* ---------- Loja ---------- */
+let aba='v',lt0=0,ult=null;
+const tenho=id=>(C.bens||[]).includes(id),uso=id=>(C.usa||[]).some(u=>u.i=='r:'+id),melhor=(c,k)=>{const l=LOJA.filter(a=>a.c==k&&(c.bens||[]).includes(a.id));return l[l.length-1]};
+const figLoja=a=>a.c=='r'?pic(()=>at(28,54,()=>person(comRaquete({...vestido(C),...a.o}),0),.56),2):pic(()=>at(30,47,()=>a.d(),.56),2);
+const vida=c=>(w,h)=>{const G=g.createLinearGradient(0,0,0,h);G.addColorStop(0,'#8ccbea');G.addColorStop(1,'#f3f6d8');g.fillStyle=G;g.fillRect(0,0,w,h);rect('#7fb07a',0,h-34,w,34);rect('#5b6068',0,h-20,w,20);for(let i=0;i<8;i++)rect('#ffdd57',8+i*46,h-9,24,2.5);
+  const i=melhor(c,'i'),v=melhor(c,'v');if(i)at(w-70,h-22,()=>i.d(),1.15);if(v)at(68,h-7,()=>v.d(),1.05)};
+const rola=()=>{const l=LOJA.filter(a=>a.c==aba),n=l.reduce((m,a,i)=>!tenho(a.id)&&a.p<=C.money?i:m,0),e=$('lL').children[n];$('lL').scrollTop=e?Math.max(0,e.offsetTop-$('lL').offsetTop-90):0};
+function loja(k){
+  if(k)aba=k;mode='loja';ult=ult||vestido(C);vis=[ult,vestido(C)];ult=null;
+  $('lG').textContent=money(C.money);for(const b of $('lT').children)b.setAttribute('aria-pressed',b.dataset.k==aba);
+  $('lL').replaceChildren(...LOJA.filter(a=>a.c==aba).map(a=>{
+    const e=document.createElement('li'),b=document.createElement('button'),t=tenho(a.id),f=a.p-C.money;e.append(figLoja(a));e.insertAdjacentHTML('beforeend',`<div><b>${a.n}</b><span>${a.t}</span></div>`);
+    b.className='go';if(t){e.className='meu';if(a.c=='r'){b.textContent=uso(a.id)?'Tirar':'Vestir';b.classList.add('alt');b.onclick=()=>{ult=vestido(C);if(uso(a.id))C.usa=C.usa.filter(u=>u.i!='r:'+a.id);else veste('r:'+a.id);guarda();lt0=clock;loja();tone([520,660],.06)}}else{b.textContent='É seu';b.disabled=true}}
+    else{b.textContent=money(a.p);b.disabled=f>1e-9;if(!b.disabled)b.onclick=()=>compra(a)}
+    e.append(b);return e}));
+  show('loja');
+}
+function compra(a){
+  if(mode!='loja'||tenho(a.id)||a.p-C.money>1e-9)return;wake();ult=vestido(C);C.money=Math.max(0,C.money-a.p);C.gasto=(C.gasto||0)+a.p;C.bens=[...(C.bens||[]),a.id];if(a.c=='r')veste('r:'+a.id);guarda();
+  const y=$('lL').scrollTop;lt0=clock;loja();$('lL').scrollTop=y;$('lN').textContent=`${a.n}: ${a.c=='r'?'já está vestindo':'é seu'}!`;tone([784,988,1175,1568],.08);
+}
+function abreLoja(){if(mode!='premio'||$('pV').disabled)return;wake();premio=null;lt0=clock-9;$('lN').textContent='';loja();rola();trava($('lB'))}
+function saiLoja(){if(mode!='loja'||$('lB').disabled)return;wake();$('lB').blur();segue()}
+/* ---------- Coleção, bens e conquistas ---------- */
+let abaQ='c',voltaQ='stop';
+function conquistas(k){
+  if(k)abaQ=k;const c=mode=='intro'?carreira(At)||{}:C,n=Object.keys(acervo).length,l=c.conq||[],b=LOJA.filter(a=>(c.bens||[]).includes(a.id)),nome=curto(mode=='intro'?At:quem(c.at)||At);voltaQ=mode=='intro'?'intro':'stop';
+  for(const x of $('qA').children)x.setAttribute('aria-pressed',x.dataset.k==abaQ);
+  $('qL').className=abaQ=='c'?'ouros':'cq';
+  if(abaQ=='c'){$('qT').textContent=n==COL.length?'Coleção completa. A liga inteira bate palma.':`${n} de ${COL.length} colecionáveis. Pegue os itens dourados durante os torneios.`;
+    $('qL').replaceChildren(...COL.slice().sort((x,y)=>!!acervo[y.id]-!!acervo[x.id]).map(x=>{const e=document.createElement('li'),t=acervo[x.id];e.className=t?'':'falta';e.append(quadro(()=>t?ouro(x.id,1):x.d()));e.insertAdjacentHTML('beforeend',t?`<b>${x.n}</b><span>${x.t}</span>`:'<b>Falta achar</b>');return e}))}
+  else if(abaQ=='b'){$('qT').textContent=b.length?`${nome} tem ${b.length} ${b.length>1?'bens':'bem'} e ${money(c.money)} no bolso.`:`${nome} ainda não comprou nada. A loja abre no fim de cada torneio.`;
+    $('qL').replaceChildren(...b.reverse().map(a=>{const e=document.createElement('li');e.className='bem';e.append(a.c=='r'?pic(()=>at(28,54,()=>person(comRaquete({...vestido(c),...a.o}),0),.56),2):pic(()=>at(30,47,()=>a.d(),.56),2));e.insertAdjacentHTML('beforeend',`<div><b>${a.n}</b><span>${a.t}</span></div>`);return e}))}
+  else{$('qT').textContent=l.length?`${nome} já tem ${l.length} ${l.length>1?'conquistas':'conquista'}.`:'Nenhuma ainda. Termine um torneio para ganhar a primeira.';$('qL').replaceChildren(...l.slice().reverse().map(item))}
+  $('qL').scrollTop=0;show('conq');
+}
 /* Aviso a cada item que acerta o atleta; o jogo espera o Continuar */
 const figura=o=>o.type=='boss'?pic(()=>at(34,54,()=>person({...o.o.look},0),-.6,.6),2):icon(o.type,2);
+let folga=0;
 function aviso(ob,efeito){
-  $('aI').replaceChildren(figura(ob));$('aH').textContent=tx(ob.o.t);$('aT').textContent=tx(ob.o.d);$('aE').textContent=efeito;
-  $('toast').classList.remove('on');trava($('aB'));mode='pop';held=false;buf=0;show('aviso');
+  $('aviso').classList.remove('ouro');$('aK').hidden=true;$('aI').replaceChildren(figura(ob));$('aH').textContent=tx(ob.o.t);$('aT').textContent=tx(ob.o.d);$('aE').textContent=efeito;paraAviso();
 }
-function saiAviso(){if(mode!='pop'||$('aB').disabled)return;wake();$('aB').blur();mode='run';show()}
+function paraAviso(){$('toast').classList.remove('on');trava($('aB'));mode='pop';held=false;buf=0;show('aviso')}
+function achou(id){
+  acervo[id]=1;salva('colecao',JSON.stringify(acervo));const c=pOuro(id),n=Object.keys(acervo).length;
+  $('aviso').classList.add('ouro');$('aK').hidden=false;$('aI').replaceChildren(quadro(()=>ouro(id,1)));$('aH').textContent=c.n;$('aT').textContent=c.t;$('aE').textContent=n==COL.length?'Coleção completa!':`Coleção: ${n} de ${COL.length}`;
+  tone([784,988,1175,1568,2093],.08);folga=1.8;paraAviso();
+}
+function saiAviso(){if(mode!='pop'||$('aB').disabled)return;wake();$('aB').blur();mode='run';if(folga){inv=Math.max(inv,folga);folga=0}show()}
+/* Telas animadas */
+function anima(){if(mode=='premio'&&etapa==1)palco($('pG'),...vis,clock-t0);else if(mode=='loja')palco($('lC'),...vis,clock-lt0,1.02,vida(C))}
 /* Escolha do atleta */
+const rosto=c=>pic(()=>at(29,97,()=>person({...vestido(c),prop:null},.9),1.03));
 const retrato=a=>pic(()=>at(29,97,()=>person({...a.o,prop:null},.9),1.03));
 function ficha(){
   const c=carreira(At);
-  $('fP').replaceChildren(pic(()=>at(25,54,()=>person({...At.o,prop:(x,z,s)=>racket(x,z,.9,At.o.rq||'#ffdd57')},.9),.6),2));
+  $('fP').replaceChildren(pic(()=>at(25,54,()=>person(comRaquete(vestido(c)),.9),.6),2));
   $('fA').textContent=At.ap;$('fN').textContent=At.nome+(At.liga?`, Liga ${At.liga}`:'');$('fH').textContent=At.h;
   $('joga').textContent=c?`Continuar: ${onde(c)}`:`Jogar com ${curto(At)}`;$('zera').hidden=!c;
   for(const b of $('grade').children)b.setAttribute('aria-pressed',b.dataset.id==At.id);
@@ -844,14 +1078,15 @@ function die(ob){
   mode='dead';killer=ob;deadT=0;vy=ob.o.hole?-40:560;shake=calm?0:10;held=false;$('toast').classList.remove('on');tone([330,247,165,110],.14,'sawtooth',.07);
 }
 function finish(){
-  mode='over';
-  const r=C.max,nr=r.v>(best.v??-1)||(r.v==best.v&&C.money>best.money);
+  mode='over';premio=ganha(false,cur);const din=C.money+(C.gasto||0);
+  const r=C.max,nr=r.v>(best.v??-1)||(r.v==best.v&&din>best.money);
   $('eW').textContent=`${cur.t.n}, ${C.year}`;
   $('eI').replaceChildren(figura(killer));$('eH').textContent=tx(killer.o.t);$('eT').textContent=tx(killer.o.d);
-  lista('eS',[['Chegou até',r.txt],['Prêmios',C.money?money(C.money):'US$ 0'],['Títulos',C.titles],['Perigos superados',num(C.all)]]);
-  if(nr){best={v:r.v,txt:r.txt,nome:curto(At),money:C.money};salva('recorde',JSON.stringify(best));$('rec').textContent='É o recorde deste aparelho.'}
+  lista('eS',[['Chegou até',r.txt],['Dinheiro ganho',money(din)],['Títulos',C.titles],['Perigos superados',num(C.all)]]);
+  if(nr){best={v:r.v,txt:r.txt,nome:curto(At),money:din};salva('recorde',JSON.stringify(best));$('rec').textContent='É o recorde deste aparelho.'}
   else $('rec').textContent=`Recorde deste aparelho: ${best.nome}, ${best.txt}.`;
   if(C.re)$('rec').textContent+=` Recomeços: ${C.re}.`;
+  C=JSON.parse(ini=junta(ini));grava();segue=()=>voltar(ini);trava($('eB'));trava($('volta'));
   show('end');icons();
 }
 function boom(){if(calm)return;for(let i=0;i<46;i++)fx.push({x:HX+rnd(-20,60),y:GY-80,vx:rnd(-190,260),vy:rnd(-520,-160),l:rnd(.8,1.6),c:[BALL,'#fff','#ff6b4a','#3ec6e0'][i%4],s:rnd(5,10),g:900})}
@@ -894,7 +1129,8 @@ function step(dt){
     if(s.got==s.n-1&&pega(s.tro)){s.tro.on=false;s.got=s.n;tone([523,659,784,1047],.09);pops.push({x:s.tro.x,y:s.tro.y,l:1,t:'Campeão!'});boom();hud()}
     for(const b of s.items)if(pega(b)){
       b.on=false;
-      if(b.k=='nt'){const v=NOTA[s.t.c];s.nt++;s.cash+=v;C.money+=v;tone([1180,1560],.035,'square',.04);$('mo').textContent=money(C.money)}
+      if(b.k=='col'){if(!acervo[b.id]){s.cols.push(b.id);achou(b.id);return}}
+      else if(b.k=='nt'){const v=NOTA[s.t.c];s.nt++;s.cash+=v;C.money+=v;tone([1180,1560],.035,'square',.04);$('mo').textContent=money(C.money)}
       else{s.rk++;C.sea.rk++;C.rk++;let t=`Raquete ${C.rk}/3`;if(C.rk>2){C.rk=0;C.wild=Math.min(2,C.wild+1);t='Wild card!'}tone([660,880,1100],.07);pops.push({x:b.x,y:b.y,l:1,t});hud()}
     }
   }
@@ -1044,13 +1280,15 @@ function person(o,p,air){
   g.save();g.translate(0,bob);if(o.lx)g.scale(o.lx,1);
   const arm=q=>[q*11-1,-34+Math.abs(q)*-3];
   const bA=arm(-s);line(sk2,6.5,-3,-46,-8+bA[0]*.4,-39,bA[0],bA[1]);
-  leg(-s,shade(o.legg||sk,.84),shade(o.shoe||'#ffffff',.8),shade(meia,.86));leg(s,o.legg||sk,o.shoe||'#fff',meia);
+  leg(-s,shade(o.legg||sk,.84),shade(o.shoe||'#ffffff',.8),shade(meia,.86));leg(s,o.legg||sk,o.shoeL||o.shoe||'#fff',meia);
   /* calção ou saia */
   if(o.skirt){poly(shade(o.sh,.82),-11,-34,0,-34,-3,-19,-16+s*2,-21);poly(o.sh,-6,-34,11,-34,16+s*2,-20,-5,-18)}
   else{rect(o.sh,-11,-33,22,13,4);rect(shade(o.sh,.82),-11,-33,7,13,3)}
   /* tronco */
   rect(o.top,-12,-53,24,24,7);g.save();g.beginPath();g.roundRect(-12,-53,24,24,7);g.clip();rect(shade(o.top,.82),-12,-53,8,24);if(o.trim){rect(o.trim,-12,-41,24,4)}if(o.flor)for(let i=0;i<7;i++)circ(o.flor,-9+hash(i)*20,-50+hash(i+3)*20,2.6);if(o.tie){poly('#fff',2,-53,12,-53,8,-40);line('#c8303a',3,8,-51,8,-38)}if(o.chain){g.strokeStyle='#ffd24a';g.lineWidth=2.5;g.beginPath();g.arc(3,-54,8,.2,2.9);g.stroke()}
   if(o.tank)poly(sk,0,-54,12,-54,7,-47);
+  if(o.av){line(o.av,2,0,-53,1,-45);line(o.av,2,11,-53,11,-45);rect(o.av,-5,-46,18,21,3);rect(shade(o.av,.86),0,-37,9,6,1)}
+  for(let i=0;i<Math.min(5,o.pat||0);i++)rect(['#ffdd57','#e2574c','#3ec6e0','#fff','#9bd13a'][(i+o.pat)%5],[4,-3,4,-3,4][i],[-41,-38,-36,-33,-31.5][i],5.5,3.4,1);
   if(o.zip){line('#ffffffc0',1.6,8,-53,8,-40);line('#ffdd57',1.6,1,-53,6,-45,9,-53);circ('#ffdd57',6,-43,2.2)}
   if(o.logo){g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(-2,-43,4.3,0,7);g.stroke();circ('#ffdd57',-2,-43,2.2)}
   g.restore();
@@ -1082,6 +1320,7 @@ function person(o,p,air){
   else if(pelo=='goatee'){rect(hc,6,-59,8,5,2);rect(hc,6,-64,9,2.6,1)}
   else if(pelo){g.fillStyle=hc;g.beginPath();g.arc(3,-63,11,.1,2.4);g.fill()}
   if(o.stache)poly(hc,3,-60,10,-65,17,-60,10,-62);
+  if(o.coroa){poly('#ffd23c',-13,-80,-15,-95,-6,-87,2,-98,10,-87,19,-95,17,-80);rect('#d99a17',-13,-82,30,4,1);circ('#c8202c',2,-80,1.8);circ('#fff3b0',2,-98,2.4)}
   if(o.shade){rect(INK,1,-71,16,7,3);line(INK,2,-10,-70,2,-69)}
   else{circ('#fff',9,-68,3.6);circ(INK,10.3,-68,2);if(o.mad)line(INK,2.5,4,-75,13,-71);else if(!o.cap||o.capB)line(shade(hc=='#eceae4'||hc=='#f0e6c0'?'#a9a59a':hc,.8),2,5,-74,12,-75);
     if(o.glasses){g.strokeStyle=INK;g.lineWidth=1.8;g.beginPath();g.arc(9.5,-68,5,0,7);g.stroke();line(INK,1.6,-9,-69,4,-68)}}
@@ -1095,6 +1334,8 @@ function person(o,p,air){
   if(o.tattoo){line('#3a434b90',2,5,-45,8,-41);line('#3a434b90',2,8,-44,10,-39);line('#3a434b90',2,co[0],co[1]-1,(co[0]+fA[0])/2,(co[1]+fA[1])/2)}
   if(!o.tank)line(shade(o.top,.92),8,4,-48,8,-44);
   if(o.wrist)line(o.wrist,7.5,co[0]+(fA[0]-co[0])*.55,co[1]+(fA[1]-co[1])*.55,co[0]+(fA[0]-co[0])*.75,co[1]+(fA[1]-co[1])*.75);
+  if(o.luva)circ(o.luva,fA[0],fA[1],5.5);
+  if(o.rel){const x=co[0]+(fA[0]-co[0])*.6,z=co[1]+(fA[1]-co[1])*.6;line(shade(o.rel,.8),8,x-.6,z-.6,x+.6,z+.6);circ('#fff',x,z,2.6);circ(o.rel,x,z,1.4)}
   g.restore();
 }
 /* Nome do gigante, acima da cabeça */
@@ -1160,7 +1401,7 @@ function draw(){
   g.setTransform(S,0,0,S,0,0);
   if(shake)g.translate(rnd(-shake,shake),rnd(-shake,shake)*.6);
   const sx=x=>x-d+HX;
-  const HERO={...At.o,prop:(x,z,q)=>racket(x,z,1+q*.15,At.o.rq||'#ffdd57')};
+  const HERO=comRaquete(vestido(C));
   const vis=segs.filter(s=>sx(s.x1)>-300&&sx(s.x0)<W+200);
   vis.forEach(s=>{const a=Math.max(-20,sx(s.x0)),b=Math.min(W+20,sx(s.x1));if(b<=a)return;g.save();g.beginPath();g.rect(a,-20,b-a+1,H+40);g.clip();scene(s);g.restore()});
   if(mode!='intro')vis.forEach(s=>{for(const o of s.obs)if(o.o.hole&&!(s.wo&&o.x>d+40)){const x=sx(o.x);if(x>-o.w-90&&x<W+o.w)buraco(x,o.w)}});
@@ -1171,7 +1412,7 @@ function draw(){
       if(o.o.boss&&!o.hit)placa(o.o.n,x,Math.max(26,GY-o.o.h*1.13-18));
       if(o.o.say&&!o.mute&&!o.hit&&x>HX-10)bubble(o.o.say,Math.min(x,Math.max(x-30,W-90)),GY-94)}
     for(const b of s.balls)if(b.on){const x=sx(b.x);if(x>-30&&x<W+30)ballAt(x,GY-b.y+Math.sin(clock*4+b.x)*3)}
-    for(const b of s.items)if(b.on){const x=sx(b.x);if(x<-30||x>W+30)continue;const z=GY-b.y+Math.sin(clock*4+b.x)*2;b.k=='nt'?at(x,z,()=>{g.rotate(Math.sin(clock*3+b.x)*.12);nota()}):at(x,z,()=>{circ('#ffffff50',0,0,25);g.rotate(Math.sin(clock*3)*.2+.5);racket(0,24,0,'#f2c21c')})}
+    for(const b of s.items)if(b.on){const x=sx(b.x);if(x<-30||x>W+30)continue;const z=GY-b.y+Math.sin(clock*4+b.x)*2;b.k=='col'?at(x,z,()=>{circ('#ffd23c60',0,0,44+Math.sin(clock*6)*4);ouro(b.id)},1.05):b.k=='nt'?at(x,z,()=>{g.rotate(Math.sin(clock*3+b.x)*.12);nota()}):at(x,z,()=>{circ('#ffffff50',0,0,25);g.rotate(Math.sin(clock*3)*.2+.5);racket(0,24,0,'#f2c21c')})}
     const w=s.tro;if(w&&w.on&&s===cur){const x=sx(w.x),ok=s.got==s.n-1;if(x>-40&&x<W+40){if(ok)circ('#fff3b070',x,GY-w.y,36+Math.sin(clock*7)*3);g.globalAlpha=ok?1:.3;at(x,GY-w.y+26,()=>trofeu(),1.15);g.globalAlpha=1}}
   });
   const dead=mode=='dead'||mode=='over';
@@ -1208,11 +1449,11 @@ addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{
   if(!$('abre').hidden){fecha();return}
   if(e.target.closest&&e.target.closest('button')&&(e.code=='Space'||e.code=='Enter'))return;
-  if(['Space','ArrowUp','KeyW','Enter'].includes(e.code)){e.preventDefault();if(e.repeat)return;if($('sel').classList.contains('on'))retomar();else if(mode=='intro')$('segue').hidden?escolher():retomar();else if(mode=='over')voltar(ini);else if(mode=='pause')resume();else if(mode=='season')nextYear();else if(mode=='card')nextT();else if(mode=='pop')saiAviso();else if(mode=='premio')saiPremio();else press()}
+  if(['Space','ArrowUp','KeyW','Enter'].includes(e.code)){e.preventDefault();if(e.repeat)return;if($('sel').classList.contains('on'))retomar();else if(mode=='intro')$('segue').hidden?escolher():retomar();else if(mode=='over')$('eB').click();else if(mode=='loja')saiLoja();else if(mode=='pause')resume();else if(mode=='season')nextYear();else if(mode=='card')nextT();else if(mode=='pop')saiAviso();else if(mode=='premio')saiPremio();else press()}
   if(e.code=='KeyP'||e.code=='Escape')mode=='pause'?resume():pause();
 });
 addEventListener('keyup',()=>held=false);
-$('play').onclick=escolher;$('again').onclick=escolher;$('troca').onclick=escolher;$('joga').onclick=retomar;$('zera').onclick=()=>confirma($('zera'),'Começar do zero');$('segue').onclick=retomar;$('volta').onclick=()=>voltar(ini);$('refaz').onclick=()=>{if(mode=='card'&&!$('refaz').disabled)voltar(antes)};$('cont').onclick=resume;$('aB').onclick=saiAviso;$('pB').onclick=saiPremio;$('vconq').onclick=conquistas;$('qB').onclick=()=>show('stop');$('next').onclick=nextYear;$('nextT').onclick=nextT;
+$('play').onclick=escolher;$('again').onclick=escolher;$('troca').onclick=escolher;$('joga').onclick=retomar;$('zera').onclick=()=>confirma($('zera'),'Começar do zero');$('segue').onclick=retomar;$('volta').onclick=()=>voltar(ini);$('refaz').onclick=()=>{if(mode=='card'&&!$('refaz').disabled){C=JSON.parse(antes);ini=antes;segue=()=>voltar(ini);premio?verPremio():segue()}};$('cont').onclick=resume;$('aB').onclick=saiAviso;$('pB').onclick=saiPremio;$('vconq').onclick=()=>conquistas('c');$('vcol').onclick=()=>conquistas('c');$('qB').onclick=()=>show(voltaQ);$('pV').onclick=abreLoja;$('lB').onclick=saiLoja;$('eB').onclick=()=>{if(mode=='over'&&premio&&!$('eB').disabled){wake();verPremio()}};for(const b of $('lT').children)b.onclick=()=>{$('lN').textContent='';loja(b.dataset.k);rola()};for(const b of $('qA').children)b.onclick=()=>conquistas(b.dataset.k);$('next').onclick=nextYear;$('nextT').onclick=nextT;
 $('pau').onclick=()=>{mode=='pause'?resume():pause();$('pau').blur()};
 $('snd').onclick=()=>{sound=!sound;wake();icons();$('snd').blur()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(ac)ac.suspend().catch(()=>{})}else if(ac)ac.resume().catch(()=>{})});
@@ -1220,7 +1461,7 @@ let lt=0;
 function loop(t){
   let dt=Math.min(.05,(t-lt)/1000||0);lt=t;
   while(dt>0){const q=Math.min(dt,1/90);step(q);dt-=q}
-  draw();if(mode=='run'){const e=$('cal').querySelector('.cur');if(e)e.style.setProperty('--p',Math.max(0,Math.min(100,(d-cur.x0)/(cur.x1-cur.x0)*100)).toFixed(1)+'%')}
+  draw();anima();if(mode=='run'){const e=$('cal').querySelector('.cur');if(e)e.style.setProperty('--p',Math.max(0,Math.min(100,(d-cur.x0)/(cur.x1-cur.x0)*100)).toFixed(1)+'%')}
   requestAnimationFrame(loop);
 }
 /* Abertura: some sozinha ou com um toque */
