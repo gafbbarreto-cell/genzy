@@ -872,16 +872,16 @@ setInterval(()=>{
 function show(id){for(const k of['intro','stop','end','sea','tor','sel','aviso','pre','conq','loja','ten','dm','nome','rank','filme'])$(k).classList.toggle('on',k==id)}
 function setup(saved){
   C=saved?migra(saved):newC();if(!C.usa)C.usa=(C.conq||[]).filter(q=>q.k=='s').map(q=>({i:'s:'+q.a}));At=quem(C.at)||At;$('av').replaceChildren(rosto(C));T=TOUR[C.tour];if(pro(C.tour))C.best=Math.min(C.best,rankOf(pts()));C.sea={...newSea(),...C.sea};after=null;cut=null;premio=null;C.all=C.all||0;segs=[];cur=null;d=0;y=vy=0;fx=[];pops=[];bag=[];inv=0;dizzy=0;killer=null;
-  addSeg();enter(segs[0]);
+  armando=true;try{addSeg();enter(segs[0])}finally{armando=false}
 }
-function play(){cheg=clock;wake();setup();grava();toast('Taça Marley','Vença para subir: Prata, Ouro e Titanium',3400);mode='run';show();icons()}
+function play(){if(itens[At.id]){delete itens[At.id];salva('item',JSON.stringify(itens))}cheg=clock;wake();setup();grava();toast('Taça Marley','Vença para subir: Prata, Ouro e Titanium',3400);mode='run';show();icons()}
 /* Volta ao começo de um torneio, com tudo o que a carreira tinha naquele momento */
 function voltar(txt){const re=((C&&C.re)||0)+1,c=JSON.parse(txt);c.re=re;cheg=clock;wake();setup(c);grava();mode='run';show();icons();toast(cur.t.n,'Nova tentativa, do começo',1800)}
 /* Cada atleta guarda a própria carreira */
 const carreira=a=>{const c=ler('c-'+a.id);return c&&c.tour&&TOUR[c.tour]?migra(c):null};
 const onde=c=>c.tour=='f'?FOUR[c.i].n:c.tour=='g'?GZ[c.i].n:c.tour=='i'?'Interclubes':'nº '+rankOf(c.slots.reduce((a,b)=>a+b,0));
 function retomar(){cheg=clock;const c=carreira(At);if(!c)return play();wake();setup(c);mode='run';show();icons();toast(cur.t.n,`${curto(At)}, ${C.year}`,1800)}
-function confirma(b,txt){if(b.dataset.ok){delete b.dataset.ok;b.textContent=txt;play();return}b.dataset.ok=1;b.textContent='Apagar esta carreira? Toque de novo';setTimeout(()=>{delete b.dataset.ok;b.textContent=txt},3000)}
+function confirma(b,txt){if(b.dataset.ok){delete b.dataset.ok;b.textContent=txt;play();return}b.dataset.ok=1;b.textContent='Apaga carreira e coleção. Toque de novo';setTimeout(()=>{delete b.dataset.ok;b.textContent=txt},3000)}
 const PREMIO=[
  ['Chocolate quente na Terezinha','A Terezinha da sede já separou a caneca. Capricha no chantilly e não aceita não como resposta.'],
  ['Passeio de van com o Macaco','O alemão mais querido da sede liga o som, abre a porta da van e só conta o destino na volta.'],
@@ -1054,10 +1054,12 @@ const PODER={
  vara:'Fisga notas de dinheiro de mais longe',lanterna:'Ilumina a quadra no apagão',rolex:'Depois de um tropeço, você fica 4 segundos protegido',anel:'Começa cada torneio com 1 bolinha e espanta pretendentes',taqueira:'Aparecem mais raquetes pelo caminho',baixo:'Cada nota de dinheiro vale o dobro'
 };
 let itens=ler('item')||{};
-const emUso=a=>{const i=itens[(a||At).id];return acervo[i]?i:null},usa=id=>emUso()==id;
+/* A coleção é de cada atleta, em cada carreira: fica em C.col e some se a carreira recomeça */
+let armando=false;
+const jornada=()=>mode=='intro'&&!armando?carreira(At)||{}:C,colDe=c=>c&&c.col||{},emUso=(a,c)=>{const i=itens[(a||At).id];return colDe(c||jornada())[i]?i:null},usa=id=>emUso()==id;
 const equipa=id=>{itens[At.id]=usa(id)?null:id;salva('item',JSON.stringify(itens));$('av').replaceChildren(rosto(C&&C.at==At.id?C:carreira(At)))};
-let acervo=ler('colecao')||{},seco=0;
-const sorteia=()=>{const f=COL.filter(c=>!acervo[c.id]&&!segs.some(s=>s.items.some(b=>b.id==c.id&&b.on)));if(!f.length)return;if(Object.keys(acervo).length&&seco<2&&Math.random()<.5){seco++;return}seco=0;return f[Math.random()*f.length|0].id};
+let seco=0;
+const sorteia=()=>{const f=COL.filter(c=>!colDe(C)[c.id]&&!segs.some(s=>s.items.some(b=>b.id==c.id&&b.on)));if(!f.length)return;if(Object.keys(colDe(C)).length&&seco<2&&Math.random()<.5){seco++;return}seco=0;return f[Math.random()*f.length|0].id};
 const pOuro=id=>COL.find(c=>c.id==id);
 const raios=(r,n,c,q=0)=>{for(let i=0;i<n;i++){const a=q+i*6.2832/n,b=a+3.1416/n;poly(c,0,0,Math.cos(a)*r,Math.sin(a)*r,Math.cos(b)*r,Math.sin(b)*r)}};
 const brilho=(x,z,r,c='#fff')=>poly(c,x,z-r,x+r*.25,z-r*.25,x+r,z,x+r*.25,z+r*.25,x,z+r,x-r*.25,z+r*.25,x-r,z,x-r*.25,z-r*.25);
@@ -1066,7 +1068,7 @@ function ouro(id,escuro){raios(38,10,escuro?'#ffd23c30':'#fff3b070',clock*.8);if
 const acha=i=>{const n=i.slice(2);if(i[0]=='r')return(peca(n)||{}).o;for(const k in PATRO){const p=PATRO[k].find(x=>x[0]==n);if(p)return p[3]}};
 const NOCORPO={rolex:{rel:'#ffd23c',rlx:1},anel:{anel:1},havaianas:{shoe:'#ffd23c',shoeL:null},bigode:{bgd:1},wick:{shade:1,arm:1},coroa:{coroa:1},cardigan:T_('#ffd23c',{zip:1,collar:'#fff'}),kiton:{...T_('#ffd23c',{trim:'#fff3b0'}),shoe:'#fff3b0',shoeL:null}};
 function vestido(c,a=quem(c&&c.at)||At){
-  const o={...a.o},it=emUso(a),poe=()=>{if(it)Object.assign(o,NOCORPO[it]||{},{col:it});return o};if(!c)return poe();
+  const o={...a.o},it=emUso(a,c||{}),poe=()=>{if(it)Object.assign(o,NOCORPO[it]||{},{col:it});return o};if(!c)return poe();
   for(const u of c.usa||[])Object.assign(o,u.o||acha(u.i)||{});
   if(c.nv>=22)o.halo=1;o.pat=(c.conq||[]).filter(q=>q.k=='s').length;return poe();
 }
@@ -1141,7 +1143,7 @@ function sobe1(win,s,tr){
   if(win){const p={g:0,f:10,i:20,c:40,a:1000}[tr]+s.cat.p[s.n]+s.i/20;if(!C.mt||p>=C.mt[1])C.mt=[s.t.n,p]}
 }
 /* Leva o que o torneio rendeu para um ponto salvo antes dele */
-const junta=txt=>{const a=JSON.parse(txt);a.conq=C.conq;a.usa=C.usa;a.nv=C.nv;a.med=C.med;a.money+=premio.cash;return JSON.stringify(a)};
+const junta=txt=>{const a=JSON.parse(txt);a.conq=C.conq;a.usa=C.usa;a.nv=C.nv;a.med=C.med;a.col=C.col;a.money+=premio.cash;return JSON.stringify(a)};
 const guarda=()=>{ini=JSON.stringify(C);grava()};
 const MED=[['Medalha de participação','#a9713e'],['Medalha de bronze','#c98a45'],['Medalha de prata','#cfd8dd'],['Medalha de ouro','#ffd23c']];
 const VAN=[['A Diretora Vanessa aplaudiu de pé. Pela coragem.','A Diretora Vanessa disse que o importante é vir ao clube.'],['A Diretora Vanessa garante: bronze é tendência.'],['A Diretora Vanessa acha que prata combina com você.']],VANO={Outono:'A Diretora Vanessa sacudiu as folhas antes de pôr no seu pescoço.',Inverno:'A Diretora Vanessa esquentou a medalha na mão antes de entregar.',Primavera:'A Diretora Vanessa entregou com uma flor do jardim do clube.','Verão':'A Diretora Vanessa entregou de óculos escuros e pediu bis.'};
@@ -1241,7 +1243,7 @@ const vitrine=c=>(w,h)=>{
   for(let i=0;i<22;i++)circ('#ffffffb0',hash(i)*w,hash(i+7)*h*.5,1);
   rect('#2b4a55',0,h-50,w,50);rect('#20262c',0,h-26,w,26);
   const i=destaqueDe(c,'i'),v=destaqueDe(c,'v');if(i)at(w-82,h-30,()=>i.d(),1.5);if(v)at(66,h-6,()=>v.d(),1.2);
-  const k=Object.keys(acervo).slice(-5);k.forEach((id,j)=>at(w/2+(j-(k.length-1)/2)*56,29,()=>{rect('#111111a0',-25,-25,50,50,9);ouro(id,1)},.92));
+  const k=Object.keys(colDe(c)).slice(-5);k.forEach((id,j)=>at(w/2+(j-(k.length-1)/2)*56,29,()=>{rect('#111111a0',-25,-25,50,50,9);ouro(id,1)},.92));
   for(let j=0;j<Math.min(6,c.titles||0);j++)at(w/2-(j%2?-1:1)*(46+(j>>1)*17),h-9+(j>>1)*2,()=>trofeu(),.42);
   g.fillStyle='#ffdd57';g.beginPath();g.ellipse(w/2,h-13,44,7,0,0,7);g.fill();
 };
@@ -1249,17 +1251,17 @@ const destaque=(k,b,t)=>{const e=document.createElement('li');e.innerHTML='<smal
 function perfil(c,a){
   const l=c.conq||[],E=document.createElement('li');E.className='palco';E.innerHTML='<canvas id="qC" width="640" height="560" aria-label="Atleta com seus bens e colecionáveis"></canvas>';
   cq=c;vq=[vestido(c,a),vestido(c,a)];if(c.med)vq.forEach(o=>o.med=MED[c.med-1][1]);tq=clock-3.4;
-  const s=l.filter(x=>x.k=='s').sort((x,y)=>(y.v||0)-(x.v||0))[0],b=LOJA.filter(x=>(c.bens||[]).includes(x.id)).sort((x,y)=>y.p-x.p)[0],m=l.filter(x=>x.k=='m').pop(),p=l.filter(x=>x.k=='p').pop(),u=Object.keys(acervo).pop();
-  return[E,barra(c.tour?grau(c):0),c.mt?destaque('Maior título',c.mt[0],`${c.titles} ${c.titles>1?'títulos':'título'} na carreira`):c.titles?destaque('Títulos',c.titles,'na carreira'):null,b&&destaque('Bem mais caro',b.n,money(b.p)),s&&destaque('Maior patrocínio',s.a,money(s.v||0)),emUso(a)&&destaque('Colecionável em uso',pOuro(emUso(a)).n,PODER[emUso(a)]),u&&u!=emUso(a)&&destaque('Último colecionável',pOuro(u).n,pOuro(u).t),c.des&&destaque('Desafios 1x1',`${c.des.v} de ${c.des.n}`,c.des.v>1?'vencidos':'vencido'),p&&destaque('Última lembrança',p.a,p.b),m&&destaque('Última mensagem',m.a,`“${m.b}”`)].filter(Boolean);
+  const s=l.filter(x=>x.k=='s').sort((x,y)=>(y.v||0)-(x.v||0))[0],b=LOJA.filter(x=>(c.bens||[]).includes(x.id)).sort((x,y)=>y.p-x.p)[0],m=l.filter(x=>x.k=='m').pop(),p=l.filter(x=>x.k=='p').pop(),u=Object.keys(colDe(c)).pop(),e=emUso(a,c);
+  return[E,barra(c.tour?grau(c):0),c.mt?destaque('Maior título',c.mt[0],`${c.titles} ${c.titles>1?'títulos':'título'} na carreira`):c.titles?destaque('Títulos',c.titles,'na carreira'):null,b&&destaque('Bem mais caro',b.n,money(b.p)),s&&destaque('Maior patrocínio',s.a,money(s.v||0)),e&&destaque('Colecionável em uso',pOuro(e).n,PODER[e]),u&&u!=e&&destaque('Último colecionável',pOuro(u).n,pOuro(u).t),c.des&&destaque('Desafios 1x1',`${c.des.v} de ${c.des.n}`,c.des.v>1?'vencidos':'vencido'),p&&destaque('Última lembrança',p.a,p.b),m&&destaque('Última mensagem',m.a,`“${m.b}”`)].filter(Boolean);
 }
 function conquistas(k){
-  if(k)abaQ=k;if(!noHub){const o=document.querySelector('.ov.on');voltaQ=o?o.id:'stop';noHub=true}const c=mode=='intro'?carreira(At)||{}:C,n=Object.keys(acervo).length,l=c.conq||[],b=LOJA.filter(a=>(c.bens||[]).includes(a.id)),nome=curto(mode=='intro'?At:quem(c.at)||At);
+  if(k)abaQ=k;if(!noHub){const o=document.querySelector('.ov.on');voltaQ=o?o.id:'stop';noHub=true}const c=mode=='intro'?carreira(At)||{}:C,ac=colDe(c),us=emUso(At,c),n=Object.keys(ac).length,l=c.conq||[],b=LOJA.filter(a=>(c.bens||[]).includes(a.id)),nome=curto(mode=='intro'?At:quem(c.at)||At);
   for(const x of $('qA').children)x.setAttribute('aria-pressed',x.dataset.k==abaQ);
   $('qL').className=abaQ=='c'?'ouros':'cq';
   $('qT').hidden=abaQ=='a';
   if(abaQ=='a'){$('qL').className='cq perfil';$('qL').replaceChildren(...perfil(c,quem(c.at)||At))}
-  else if(abaQ=='c'){$('qT').textContent=n==COL.length?'Coleção completa. A liga inteira bate palma.':`${n} de ${COL.length} colecionáveis. Use um por vez: toque para escolher.`;if(!n)$('qT').textContent=`Nenhum dos ${COL.length} ainda. Pegue os itens dourados durante os torneios.`;
-    $('qL').replaceChildren(...COL.slice().sort((x,y)=>(usa(y.id)?2:acervo[y.id]||0)-(usa(x.id)?2:acervo[x.id]||0)).map(x=>{const e=document.createElement('li'),t=acervo[x.id];e.className=t?'':'falta';e.append(quadro(()=>t?ouro(x.id,1):x.d()));e.insertAdjacentHTML('beforeend',t?`<b>${x.n}</b><span>${PODER[x.id]}</span>`:'<b>Falta achar</b>');if(t){const b=document.createElement('button');b.textContent=usa(x.id)?'Em uso':'Usar';b.setAttribute('aria-pressed',usa(x.id));if(usa(x.id))e.className='uso';b.onclick=()=>{const y=$('qL').scrollTop;equipa(x.id);conquistas();$('qL').scrollTop=usa(x.id)?0:y;tone([660,880],.06)};e.append(b)}return e}))}
+  else if(abaQ=='c'){$('qT').textContent=n==COL.length?`${nome} completou a coleção. A liga inteira bate palma.`:`${nome} tem ${n} de ${COL.length} colecionáveis. Use um por vez.`;if(!n)$('qT').textContent=`${nome} ainda não achou nenhum dos ${COL.length}. Cada atleta faz a própria coleção, pegando os itens dourados.`;
+    $('qL').replaceChildren(...COL.slice().sort((x,y)=>(us==y.id?2:ac[y.id]||0)-(us==x.id?2:ac[x.id]||0)).map(x=>{const e=document.createElement('li'),t=ac[x.id];e.className=t?'':'falta';e.append(quadro(()=>t?ouro(x.id,1):x.d()));e.insertAdjacentHTML('beforeend',t?`<b>${x.n}</b><span>${PODER[x.id]}</span>`:'<b>Falta achar</b>');if(t){const b=document.createElement('button');b.textContent=us==x.id?'Em uso':'Usar';b.setAttribute('aria-pressed',us==x.id);if(us==x.id)e.className='uso';b.onclick=()=>{const y=$('qL').scrollTop;equipa(x.id);conquistas();$('qL').scrollTop=us==x.id?y:0;tone([660,880],.06)};e.append(b)}return e}))}
   else if(abaQ=='b'){$('qT').textContent=b.length?`${nome} tem ${b.length} ${b.length>1?'bens':'bem'} e ${money(c.money)} no bolso.`:`${nome} ainda não comprou nada. A loja abre no fim de cada torneio.`;
     $('qL').replaceChildren(...b.reverse().map(a=>{const e=document.createElement('li');e.className='bem';e.append(a.c=='r'?pic(()=>at(28,54,()=>person(comRaquete({...vestido(c),...a.o}),0),.56/(vestido(c).ly||1)),2):pic(()=>at(30,47,()=>a.d(),.56),2));e.insertAdjacentHTML('beforeend',`<div><b>${a.n}</b><span>${a.t}</span></div>`);if(a.c!='r'){const t=document.createElement('button'),d=destaqueDe(c,a.c)==a;t.className='go alt';t.textContent=d?'Em destaque':'Destacar';t.disabled=d;if(d)e.classList.add('sim');t.onclick=()=>{const y=$('qL').scrollTop;destaca(a);conquistas();$('qL').scrollTop=y};e.append(t)}return e}))}
   else{$('qT').textContent=l.length?`${nome} já tem ${l.length} ${l.length>1?'conquistas':'conquista'}.`:'Nenhuma ainda. Termine um torneio para ganhar a primeira.';$('qL').replaceChildren(...l.slice().reverse().map(item))}
@@ -1273,8 +1275,10 @@ function aviso(ob,efeito){
 }
 function paraAviso(){$('toast').classList.remove('on');trava($('aB'));mode='pop';held=false;buf=0;show('aviso')}
 function achou(id){
-  acervo[id]=1;salva('colecao',JSON.stringify(acervo));const c=pOuro(id),n=Object.keys(acervo).length;
-  $('aviso').classList.add('ouro');$('aK').hidden=false;$('aI').replaceChildren(quadro(()=>ouro(id,1)));$('aH').textContent=c.n;$('aT').textContent=`${c.t} ${PODER[id]}.`;$('aU').hidden=false;$('aU').textContent=emUso()?`Usar no lugar de ${pOuro(emUso()).n}`:'Usar agora';trava($('aU'));$('aU').onclick=()=>{if($('aU').disabled||$('aB').disabled)return;equipa(id);saiAviso()};$('aE').textContent=n==COL.length?'Coleção completa!':`Coleção: ${n} de ${COL.length}`;
+  /* vale já, mesmo que o torneio termine mal: entra também no ponto de volta */
+  C.col={...C.col,[id]:1};{const p=t=>{try{const x=JSON.parse(t);if(x.at==C.at)x.col=C.col;return JSON.stringify(x)}catch(e){return t}};ini=p(ini);if(antes)antes=p(antes);grava()}
+  const c=pOuro(id),n=Object.keys(C.col).length;
+  $('aviso').classList.add('ouro');$('aK').hidden=false;$('aI').replaceChildren(quadro(()=>ouro(id,1)));$('aH').textContent=c.n;$('aT').textContent=`${c.t} ${PODER[id]}.`;$('aU').hidden=false;$('aU').textContent=emUso()?`Usar no lugar de ${pOuro(emUso()).n}`:'Usar agora';trava($('aU'));$('aU').onclick=()=>{if($('aU').disabled||$('aB').disabled)return;equipa(id);saiAviso()};$('aE').textContent=n==COL.length?'Coleção completa!':`Coleção de ${curto(At)}: ${n} de ${COL.length}`;
   tone([784,988,1175,1568,2093],.08);folga=1.8;paraAviso();
 }
 function saiAviso(){if(mode!='pop'||$('aB').disabled)return;wake();$('aB').blur();mode='run';if(folga){inv=Math.max(inv,folga);folga=0}show()}
@@ -1412,12 +1416,12 @@ let eu=ler('eu'),toque=0,enviado=0,depois=null;
 const diaBR=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date()),guardaEu=()=>salva('eu',JSON.stringify(eu));
 /* Melhor carreira do aparelho; fica guardada mesmo que alguém recomece do zero */
 function marca(){
-  const ordem=(a,b)=>b.nv-a.nv||b.slams-a.slams||b.tit-a.tit||(a.rk||99999)-(b.rk||99999),l=ATL.map(a=>[a,C&&C.at==a.id&&mode!='intro'?C:carreira(a)]).filter(x=>x[1]).map(([a,c])=>({at:a.id,nv:grau(c),tit:c.titles||0,slams:c.slams||0,rk:c.best<999||pro(c.tour)?c.best:0,des:c.des?c.des.v:0}));
+  const ordem=(a,b)=>b.nv-a.nv||b.slams-a.slams||b.tit-a.tit||(a.rk||99999)-(b.rk||99999),l=ATL.map(a=>[a,C&&C.at==a.id&&mode!='intro'?C:carreira(a)]).filter(x=>x[1]).map(([a,c])=>({at:a.id,nv:grau(c),tit:c.titles||0,slams:c.slams||0,rk:c.best<999||pro(c.tour)?c.best:0,des:c.des?c.des.v:0,col:Object.keys(colDe(c)).length}));
   if(eu.b)l.push(eu.b);l.sort(ordem);if(l[0])eu.b=l[0];
 }
 function envia(saindo){
   if(!REDE||!eu)return;marca();guardaEu();enviado=Date.now();const b=eu.b||{at:'',nv:0,tit:0,slams:0,rk:0,des:0},q=quem(b.at);
-  const f=new URLSearchParams({acao:'jogo',cod:eu.id,nome:eu.n||'',atleta:b.at,nv:b.nv,nivel:q?NIVEL[b.nv][0]:'',tit:b.tit,slams:b.slams,rk:b.rk||'',des:b.des,col:Object.keys(acervo).length,seg:Math.round(eu.t),dia:eu.d||'',hoje:Math.round(eu.h||0)});
+  const f=new URLSearchParams({acao:'jogo',cod:eu.id,nome:eu.n||'',atleta:b.at,nv:b.nv,nivel:q?NIVEL[b.nv][0]:'',tit:b.tit,slams:b.slams,rk:b.rk||'',des:b.des,col:b.col||0,seg:Math.round(eu.t),dia:eu.d||'',hoje:Math.round(eu.h||0)});
   try{if(saindo&&navigator.sendBeacon)navigator.sendBeacon(PLAN,f);else fetch(PLAN,{method:'POST',mode:'no-cors',body:f,keepalive:true}).catch(()=>{})}catch(e){}
 }
 /* Conta só o tempo em que alguém está de fato jogando: tela aberta e toque no último minuto */
@@ -1643,7 +1647,7 @@ function step(dt){
     for(const b of s.items)if(pega(b)){
       b.on=false;
       if(b.k=='des'){desafio(s);return}
-      if(b.k=='col'){if(!acervo[b.id]){s.cols.push(b.id);achou(b.id);return}}
+      if(b.k=='col'){if(!colDe(C)[b.id]){s.cols.push(b.id);achou(b.id);return}}
       else if(b.k=='ou'){const v=NOTA[s.t.c]*15;s.cash+=v;C.money+=v;s.ou=(s.ou||0)+1;tone([1047,1319,1568,2093],.07,'triangle',.13);pops.push({x:b.x,y:b.y,l:1.5,t:'Ouro! +'+money(v)});if(!calm)for(let i=0;i<14;i++)fx.push({x:HX+20,y:GY-b.y,vx:rnd(-160,160),vy:rnd(-240,60),l:rnd(.4,.8),c:['#ffd23c','#fff3b0'][i%2],s:rnd(4,8),g:500});hud()}
       else if(b.k=='nt'){const v=NOTA[s.t.c]*(usa('baixo')?2:1);s.nt++;s.cash+=v;C.money+=v;tone([1180,1560],.035,'square',.04);$('mo').textContent=money(C.money)}
       else{s.rk++;C.sea.rk++;C.rk++;let t=`Raquete ${C.rk}/${usa('van')?2:3}`;if(C.rk>(usa('van')?1:2)){C.rk=0;C.wild=Math.min(2,C.wild+1);t='Wild card!'}tone([660,880,1100],.07);pops.push({x:b.x,y:b.y,l:1,t});hud()}
@@ -2021,6 +2025,8 @@ $('abre').onclick=()=>fecha();setTimeout(()=>fecha(),3700);
 function boot(s){
   if(s&&s.C&&s.C.at&&TOUR[s.C.tour]){fecha(1);setup(s.C);mode='pause';show('stop')}else{
     const u=quem(ler('last'));if(u)At=u;
+    /* coleção antiga, do aparelho inteiro: fica com o último atleta usado */
+    const v=ler('colecao');if(v&&u){const c=carreira(u);if(c){c.col={...v,...c.col};salva('c-'+u.id,JSON.stringify(c));salva('colecao','null')}}
     const c=u&&carreira(u);setup();
     if(c){$('segue').hidden=false;$('segue').textContent=`Continuar com ${curto(u)}`;$('play').classList.add('alt')}
   }
