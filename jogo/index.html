@@ -412,7 +412,7 @@ const BOSS={
  lobato:{n:'Gabriel Lobato',k:.5,r:.55,av:'Ele vem correndo: pule logo!',d:'Quando você viu, ele já tinha passado. Pule assim que o nome aparecer.',o:{skin:PELE[1],hc:'#33231a',hair:'short',lx:.9,smile:1,band:'#ffdd57',top:'#e2574c',trim:'#ffdd57',sh:PRETO,sock:'#fff',shoe:'#e2f04a',rq:'#e2574c'}},
  tso:{n:'Leopoldo Tso',k:.58,o:{skin:PELE[0],hc:'#1f1712',hair:'short',cap:'#1d3a63',top:'#f4f4f2',collar:'#1d3a63',trim:'#8fb4c9',sh:'#1d3a63',sock:'#fff',shoe:'#fff',rq:'#8fb4c9'}},
  osborn:{n:'George Osborn',k:.63,o:{skin:PELE[0],hc:'#8a5f3c',hair:'wavy',top:'#2f7a45',collar:'#fff',sh:'#fff',wrist:'#f08fb0',sock:'#fff',shoe:'#fff',rq:'#f08fb0'}},
- jacques:{n:'Jacques Ardies',k:.52,sw:1,av:'Cuidado com a raquete: pule antes e bem alto!',d:'A raquete dele chega muito antes dele. Pule cedo e segure até o alto.',o:{skin:PELE[1],hc:'#5a3b26',hair:'short',beard:'goatee',visor:'#fff',top:'#2459b8',trim:'#fff',sh:'#fff',sock:'#fff',shoe:'#fff',rq:'#ffb800'}},
+ jacques:{n:'Jacques Ardies',k:.52,sw:1,d:'A raquete dele chega muito antes dele. Pule cedo e segure até o alto.',o:{skin:PELE[1],hc:'#5a3b26',hair:'short',beard:'goatee',visor:'#fff',top:'#2459b8',trim:'#fff',sh:'#fff',sock:'#fff',shoe:'#fff',rq:'#ffb800'}},
  paulao:{n:'Paulão',k:.52,d:'Ele ocupa a quadra inteira e ainda pede passagem. Segure o pulo até o alto.',o:{skin:'#7a4a2e',hc:'#1f1712',hair:'short',gordo:1,smile:1,top:'#ffc93a',trim:'#1f9e5a',sh:'#1d3a63',sock:'#fff',shoe:'#fff',rq:'#1f9e5a'}},
  tomate:{n:'Tomate',k:.6,d:'Fino de lado e alto de frente. Segure o pulo um pouco antes.',o:{skin:'#f7d9bd',hc:'#d9541e',hair:'curl',lx:.84,top:'#e2382c',collar:'#fff',sh:'#fff',sock:'#1f9e5a',shoe:'#fff',rq:'#e2382c'}},
  macaco:{n:'Macaco',k:.6,d:'Estacionou a van no meio da quadra e desceu. Segure o pulo até o alto.',o:{skin:PELE[0],hc:'#ecd27a',hair:'short',stache:1,gordo:1,lx:1.08,smile:1,top:'#2f7a45',collar:'#fff',sh:'#c9b48a',sock:'#fff',shoe:'#5b4634',rq:'#ecd27a'}},
@@ -442,7 +442,7 @@ function rodizio(i,n){
 function gigante(id,bn,k){
   const a=quem(id),b=BOSS[id]||{n:CHAMA[id]||curto(a),k:id=='filu'?k+.06:k,o:{...a.o,ly:null,lx:a.o.ly?.84:a.o.lx}};
   const o=bn?{...b.o,top:['#c8202c','#2459b8','#1f9e5a','#ff7a2c','#f4f4f2','#6b2fb0','#16a3a3'][bn.length%7]}:b.o,nm=bn||b.n,h=Math.round(A*b.k);
-  return{w:30*h/80,h,r:b.r||.02,sw:b.sw,av:b.av,boss:1,n:nm,look:{...o,prop:(x,z,s)=>racket(x-3,z,2.8+s*.12,o.rq||'#ffdd57')},t:`${nm} passa por cima de Johnny`,d:b.d||'Gigante se vence pelo alto: segure o pulo por mais tempo, e um pouco antes.'};
+  return{w:30*h/80,h,r:b.r||.02,sw:b.sw,boss:1,n:nm,look:{...o,prop:(x,z,s)=>racket(x-3,z,2.8+s*.12,o.rq||'#ffdd57')},t:`${nm} passa por cima de Johnny`,d:b.d||'Gigante se vence pelo alto: segure o pulo por mais tempo, e um pouco antes.'};
 }
 
 /* ---------- Calendário ---------- */
@@ -1644,7 +1644,7 @@ function step(dt){
     if(sobe&&jt>.1&&!calm&&Math.random()<.3)fx.push({x:HX-6,y:GY-y,vx:rnd(-90,-30),vy:rnd(20,90),l:.3,c:'#ffffffc0',s:rnd(3,6),g:0});
     if(y<=0){y=0;vy=0;dust(4);if(buf>0)jump()}
   }
-  for(const o of cur.obs)if(o.o.boss&&!o.av&&!o.hit&&o.x-d<cur.sp*1.9){o.av=1;toast(o.o.n,o.o.av||'Gigante à frente: segure o pulo!',o.o.av?1900:1300);tone([196,196,262],.09,'square',.06)}
+  for(const o of cur.obs)if(o.o.boss&&!o.av&&!o.hit&&o.x-d<cur.sp*1.9){o.av=1;tone([196,196,262],.09,'square',.06)}
   while(segs[segs.length-1].x1<d+W+200)addSeg();
   if(d>=cur.x1){enter(segs[segs.indexOf(cur)+1]);return}
   while(segs[0]!==cur&&segs[0].x1<d-HX-300)segs.shift();
