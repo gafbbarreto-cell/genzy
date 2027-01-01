@@ -250,7 +250,7 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
     <div class="dupla"><button class="go alt" id="pV"></button><button class="go alt" id="pQ">Conquistas</button></div>
   </article>
 </section>
-<section class="ov" id="ten" aria-label="Desafio: partida de tênis">
+<section class="ov" id="ten" aria-label="One Point Slam: partida de um ponto">
   <canvas id="tC" aria-label="Quadra vista de cima. Arraste para mover o atleta."></canvas>
   <div id="tS"><span id="tN"></span><b id="tP">0 × 0</b><span id="tR"></span></div>
   <div id="tF" hidden><article class="news"><div id="tI"></div><h2 id="tH"></h2><p id="tT"></p><button class="go" id="tB">Voltar à corrida</button></article></div>
@@ -1047,9 +1047,9 @@ const COL=[
 /* O que cada colecionável faz quando está em uso. Um por vez, por atleta */
 const PODER={
  havaianas:'Não escorrega: o primeiro tropeço do torneio não conta',machado:'Derruba um gigante por torneio',bigode:'Fareja bolinhas: pega de mais longe',mosquito:'Espanta tudo o que voa: nada no ar faz você tropeçar',
- cardigan:'Impressiona marcas: patrocínio novo paga 50% a mais',cavalo:'No Desafio, você corre 25% mais',kiton:'Aguenta 3 tropeços. O W.O. só vem no quarto',taco:'No Desafio, alcança bolas 30% mais longe',
- wick:'No Desafio, a bola do rival vem mais devagar',cristal:'Desafios aparecem bem mais vezes',relogio:'A corrida fica um pouco mais lenta',prancheta:'Começa o Desafio vencendo por 1 a 0',
- coroa:'Premiação dos torneios 50% maior',filu:'No Desafio, seu saque sai muito mais forte',caneca:'Tropeçar não custa um set',van:'Wild card com 2 raquetes em vez de 3',
+ cardigan:'Impressiona marcas: patrocínio novo paga 50% a mais',cavalo:'No One Point Slam, você corre 25% mais',kiton:'Aguenta 3 tropeços. O W.O. só vem no quarto',taco:'No One Point Slam, alcança bolas 30% mais longe',
+ wick:'No One Point Slam, a bola do rival vem mais devagar',cristal:'O One Point Slam aparece bem mais vezes',relogio:'A corrida fica um pouco mais lenta',prancheta:'Se perder o ponto no One Point Slam, joga de novo uma vez',
+ coroa:'Premiação dos torneios 50% maior',filu:'No One Point Slam, o saque é sempre seu e sai muito mais forte',caneca:'Tropeçar não custa um set',van:'Wild card com 2 raquetes em vez de 3',
  vara:'Fisga notas de dinheiro de mais longe',lanterna:'Ilumina a quadra no apagão',rolex:'Depois de um tropeço, você fica 4 segundos protegido',anel:'Começa cada torneio com 1 bolinha e espanta pretendentes',taqueira:'Aparecem mais raquetes pelo caminho',baixo:'Cada nota de dinheiro vale o dobro'
 };
 let itens=ler('item')||{};
@@ -1251,7 +1251,7 @@ function perfil(c,a){
   const l=c.conq||[],E=document.createElement('li');E.className='palco';E.innerHTML='<canvas id="qC" width="640" height="560" aria-label="Atleta com seus bens e colecionáveis"></canvas>';
   cq=c;vq=[vestido(c,a),vestido(c,a)];if(c.med)vq.forEach(o=>o.med=MED[c.med-1][1]);tq=clock-3.4;
   const s=l.filter(x=>x.k=='s').sort((x,y)=>(y.v||0)-(x.v||0))[0],b=LOJA.filter(x=>(c.bens||[]).includes(x.id)).sort((x,y)=>y.p-x.p)[0],m=l.filter(x=>x.k=='m').pop(),p=l.filter(x=>x.k=='p').pop(),u=Object.keys(colDe(c)).pop(),e=emUso(a,c);
-  return[E,barra(c.tour?grau(c):0),c.mt?destaque('Maior título',c.mt[0],`${c.titles} ${c.titles>1?'títulos':'título'} na carreira`):c.titles?destaque('Títulos',c.titles,'na carreira'):null,b&&destaque('Bem mais caro',b.n,money(b.p)),s&&destaque('Maior patrocínio',s.a,money(s.v||0)),e&&destaque('Colecionável em uso',pOuro(e).n,PODER[e]),u&&u!=e&&destaque('Último colecionável',pOuro(u).n,pOuro(u).t),c.des&&destaque('Desafios 1x1',`${c.des.v} de ${c.des.n}`,c.des.v>1?'vencidos':'vencido'),p&&destaque('Última lembrança',p.a,p.b),m&&destaque('Última mensagem',m.a,`“${m.b}”`)].filter(Boolean);
+  return[E,barra(c.tour?grau(c):0),c.mt?destaque('Maior título',c.mt[0],`${c.titles} ${c.titles>1?'títulos':'título'} na carreira`):c.titles?destaque('Títulos',c.titles,'na carreira'):null,b&&destaque('Bem mais caro',b.n,money(b.p)),s&&destaque('Maior patrocínio',s.a,money(s.v||0)),e&&destaque('Colecionável em uso',pOuro(e).n,PODER[e]),u&&u!=e&&destaque('Último colecionável',pOuro(u).n,pOuro(u).t),c.des&&destaque('One Point Slam',`${c.des.v} de ${c.des.n}`,c.des.v>1?'vencidos':'vencido'),p&&destaque('Última lembrança',p.a,p.b),m&&destaque('Última mensagem',m.a,`“${m.b}”`)].filter(Boolean);
 }
 function conquistas(k){
   if(k)abaQ=k;if(!noHub){const o=document.querySelector('.ov.on');voltaQ=o?o.id:'stop';noHub=true}const c=mode=='intro'?carreira(At)||{}:C,ac=colDe(c),us=emUso(At,c),n=Object.keys(ac).length,l=c.conq||[],b=LOJA.filter(a=>(c.bens||[]).includes(a.id)),nome=curto(mode=='intro'?At:quem(c.at)||At);
@@ -1291,7 +1291,7 @@ function rival(s){
 }
 function desafio(s){
   const r=rival(s),nv=.2+.68*(1-Math.exp(-(s.count+3)/6));
-  J={s,r,nv,pl:[usa('prancheta')?1:0,0],fase:'abre',t:0,saca:1,troca:0,eu:{x:0,y:11,vx:0,sw:0,ph:0,o:vestido(C)},el:{x:0,y:-11,vx:0,sw:0,ph:0,o:r.o,er:0},b:{x:0,y:-11,z:1,vx:0,vy:0,vz:0,q:0,de:1,on:false},rastro:[],msg:'',dedo:null,k:{}};
+  J={s,r,nv,pl:[0,0],fase:'abre',t:0,saca:usa('filu')||Math.random()<.5?0:1,ld:Math.random()<.5?-1:1,troca:0,eu:{x:0,y:11,vx:0,sw:0,ph:0,o:vestido(C)},el:{x:0,y:-11,vx:0,sw:0,ph:0,o:r.o,er:0},b:{x:0,y:-11,z:1,vx:0,vy:0,vz:0,q:0,de:1,on:false},rastro:[],msg:'',dedo:null,k:{}};
   $('tN').textContent=curto(At);$('tR').textContent=r.n;$('tF').hidden=true;placar();
   $('toast').classList.remove('on');mode='tenis';held=false;buf=0;show('ten');
   const c=$('tC'),q=c.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1);c.width=q.width*dp;c.height=q.height*dp;J.w=q.width;J.h=q.height;J.dp=dp;
@@ -1311,15 +1311,15 @@ function espera(){
   return{x:b.x,y:b.y,t,c:c||b};
 }
 function saque(){
-  const de=J.saca,p=de?J.el:J.eu,sg=de?1:-1,lado=(J.pl[0]+J.pl[1])%2?-1:1;
+  const de=J.saca,p=de?J.el:J.eu,sg=de?1:-1,lado=J.ld;
   J.fase='jogo';J.t=0;J.troca=0;J.b.x=p.x;J.b.y=p.y+sg*.4;J.b.z=2.5;p.sw=.3;bate2(-lado*rnd(.6,3),sg*rnd(4.4,5.9),(16+7*J.nv)*(de?1:usa('filu')?1.5:1),de);tone([300,520],.05);J.alvo=espera();J.el.er=rnd(-.5,.5)*(1-J.nv*.5)*(!de&&usa('filu')?4:1);
 }
 function prepara(){
-  const lado=(J.pl[0]+J.pl[1])%2?-1:1;J.fase='saque';J.t=0;J.b.on=false;J.rastro=[];J.msg='';J.alvo=null;
+  const lado=J.ld;J.fase='saque';J.t=0;J.b.on=false;J.rastro=[];J.msg='';J.alvo=null;
   const E=J.saca?J.el:J.eu,R=J.saca?J.eu:J.el,sg=J.saca?-1:1;J.ir={E:[lado*1.2,sg*12.1],R:[-lado*2,-sg*11.6],e:E,r:R};J.eu.tx=null;
 }
 function ponto(eu,txt){
-  if(J.fase!='jogo')return;J.pl[eu?0:1]++;placar();J.fase='ponto';J.t=0;J.msg=txt;J.ganhou=eu;tone(eu?[659,784,988]:[330,262],.09);
+  if(J.fase!='jogo')return;if(!eu&&usa('prancheta')&&!J.bis){J.bis=1;txt='Coach Carter pediu: de novo!'}else{J.pl[eu?0:1]++;placar()}J.fase='ponto';J.t=0;J.msg=txt;J.ganhou=eu;tone(eu?[659,784,988]:[330,262],.09);
 }
 function passoT(dt){
   const q=J,b=q.b,eu=q.eu,el=q.el;q.t+=dt;eu.sw=Math.max(0,eu.sw-dt);el.sw=Math.max(0,el.sw-dt);
@@ -1330,7 +1330,7 @@ function passoT(dt){
   if(q.fase=='abre'){if(q.t>2.3)prepara();return}
   if(q.fase=='saque'){const v=9;anda(q.ir.e,...q.ir.E,v);if(q.ir.r==el||eu.tx==null)anda(q.ir.r,...q.ir.R,v);else if(eu.tx!=null&&q.ir.r==eu)anda(eu,eu.tx,eu.ty,8);if(q.t>.95)saque();return}
   if(eu.tx!=null){eu.tx=Math.max(-6,Math.min(6,eu.tx));eu.ty=Math.max(1,Math.min(14.6,eu.ty));anda(eu,eu.tx,eu.ty,usa('cavalo')?7.5:6)}else anda(eu,eu.x,eu.y,1);
-  if(q.fase=='ponto'){if(b.on){b.x+=b.vx*dt*.6;b.y+=b.vy*dt*.6;b.vz-=GR*dt;b.z=Math.max(0,b.z+b.vz*dt)}if(q.t>1){if(Math.max(...q.pl)>=3)fimT();else{q.saca=1-q.saca;prepara()}}return}
+  if(q.fase=='ponto'){if(b.on){b.x+=b.vx*dt*.6;b.y+=b.vy*dt*.6;b.vz-=GR*dt;b.z=Math.max(0,b.z+b.vz*dt)}if(q.t>1){if(Math.max(...q.pl)>=1)fimT();else{q.ld=-q.ld;prepara()}}return}
   if(q.fase!='jogo')return;
   /* adversário */
   const ve=(4.4+3.1*q.nv)*(q.r.vel||1);
@@ -1374,7 +1374,7 @@ function fimT(){
   C.des=C.des||{v:0,n:0};C.des.n++;if(v){C.des.v++;C.money+=din;q.s.cash+=din}
   const wc=v&&C.wild<2;if(wc)C.wild++;
   $('tH').textContent=v?`Venceu ${q.r.n}!`:`${q.r.n} levou essa`;
-  $('tT').textContent=v?`${q.pl[0]} a ${q.pl[1]}. ${wc?'Ganhou um wild card, que salva de uma queda (menos contra gigante), e':'Ganhou'} ${money(din)}.`:`${q.pl[0]} a ${q.pl[1]}. Ninguém viu. O torneio continua de onde parou.`;
+  $('tT').textContent=v?`O ponto único foi seu. ${wc?'Ganhou um wild card, que salva de uma queda (menos contra gigante), e':'Ganhou'} ${money(din)}.`:`Era um ponto só, e escapou. O torneio continua de onde parou.`;
   $('tI').replaceChildren(v?pic(()=>at(30,54,()=>trofeu(),1.15)):pic(()=>at(26,54,()=>person({...q.r.o,prop:(x,z)=>racket(x,z,1,q.r.o.rq||'#ffdd57'),smile:1,mad:0},0),.56),2));
   $('tF').hidden=false;trava($('tB'));hud();tone(v?[523,659,784,1047,1319]:[392,330,262],.11);
 }
@@ -1398,11 +1398,11 @@ function quadra(){
   jog(q.el,q.b.x<q.el.x?-1:1);if(q.b.y<0)bola();rede();if(q.b.y>=0&&q.b.y<q.eu.y)bola();jog(q.eu,q.b.x<q.eu.x?-1:1);if(q.b.y>=q.eu.y&&q.b.y>=0)bola();
   if(q.fa){q.fa=q.fa.filter(p=>(p.t-=1/60)>0);for(const p of q.fa){p.x+=p.vx/60;p.y+=p.vy/60;brilho(X(p.x),Y(p.y)-p.z*ky*.75,9*p.t/.35,'#fff3b0')}}
   const T=(t,x,y,s,co='#fff')=>{g.font=`400 ${s}px Anton,Impact,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle='#111';g.lineWidth=s*.2;g.strokeText(t,x,y);g.fillStyle=co;g.fillText(t,x,y)};
-  if(q.fase=='ponto')T(q.msg,w/2,h*.42,Math.min(50,w*.12),q.ganhou?'#ffdd57':'#fff');
-  if(q.fase=='saque'){const M=Math.max(...q.pl)==2;T(q.pl[0]==2&&q.pl[1]==2?'Ponto decisivo':M?'Match point':q.saca?`${q.r.n} saca`:'Seu saque',w/2,h*.42,Math.min(34,w*.085))}
-  if(q.fase=='abre'){rect('#111111c0',0,0,w,h);const z=Math.min(1,q.t*5);at(w/2,h*.2,()=>T('DESAFIO',0,0,Math.min(74,w*.19),'#ffdd57'),z);const k=Math.min(1.7,w/240);at(w*.27,h*.52,()=>person(comRaquete(q.eu.o),0),k);at(w*.73,h*.52,()=>person({...q.r.o,prop:(x,z2)=>racket(x,z2,1,q.r.o.rq||'#ffdd57')},0),-k,k);T('×',w/2,h*.43,44);
+  if(q.fase=='ponto')T(q.msg,w/2,h*.42,Math.min(50,w*.12,w*1.9/q.msg.length),q.ganhou?'#ffdd57':'#fff');
+  if(q.fase=='saque')T(q.saca?`${q.r.n} saca`:'Seu saque',w/2,h*.42,Math.min(34,w*.085))
+  if(q.fase=='abre'){rect('#111111c0',0,0,w,h);const z=Math.min(1,q.t*5);at(w/2,h*.2,()=>{T('ONE POINT',0,-Math.min(30,w*.075),Math.min(66,w*.165),'#ffdd57');T('SLAM',0,Math.min(38,w*.1),Math.min(66,w*.165))},z);const k=Math.min(1.7,w/240);at(w*.27,h*.52,()=>person(comRaquete(q.eu.o),0),k);at(w*.73,h*.52,()=>person({...q.r.o,prop:(x,z2)=>racket(x,z2,1,q.r.o.rq||'#ffdd57')},0),-k,k);T('×',w/2,h*.43,44);
     T(curto(At),w*.27,h*.575,Math.min(24,w*.055));T(q.r.n,w*.73,h*.575,Math.min(24,w*.055));
-    g.font="700 17px 'DM Sans',sans-serif";g.fillStyle='#fff';['Arraste o dedo para mover o atleta.','A batida é automática.','Vence quem fizer 3 pontos.'].forEach((t,i)=>g.fillText(t,w/2,h*.67+i*26));at(w/2+Math.sin(clock*3.4)*w*.16,h*.86,()=>{circ('#ffffff40',0,0,24);circ('#fff',0,0,13)});T(String(Math.max(1,3-Math.floor(q.t/.77))),w/2,h*.94,26,'#ffdd57')}
+    g.font="700 17px 'DM Sans',sans-serif";g.fillStyle='#fff';['Arraste o dedo para mover o atleta.','A batida é automática.','Um ponto só. Quem fizer, ganha.'].forEach((t,i)=>g.fillText(t,w/2,h*.67+i*26));at(w/2+Math.sin(clock*3.4)*w*.16,h*.86,()=>{circ('#ffffff40',0,0,24);circ('#fff',0,0,13)});T(String(Math.max(1,3-Math.floor(q.t/.77))),w/2,h*.94,26,'#ffdd57')}
   g=was;
 }
 /* Ícone na corrida */
