@@ -1374,7 +1374,7 @@ function fimT(){
   C.des=C.des||{v:0,n:0};C.des.n++;if(v){C.des.v++;C.money+=din;q.s.cash+=din}
   const wc=v&&C.wild<2;if(wc)C.wild++;
   $('tH').textContent=v?`Venceu ${q.r.n}!`:`${q.r.n} levou essa`;
-  $('tT').textContent=v?`${q.pl[0]} a ${q.pl[1]}. ${wc?'Ganhou um wild card, que salva de uma queda, e':'Ganhou'} ${money(din)}.`:`${q.pl[0]} a ${q.pl[1]}. Ninguém viu. O torneio continua de onde parou.`;
+  $('tT').textContent=v?`${q.pl[0]} a ${q.pl[1]}. ${wc?'Ganhou um wild card, que salva de uma queda (menos contra gigante), e':'Ganhou'} ${money(din)}.`:`${q.pl[0]} a ${q.pl[1]}. Ninguém viu. O torneio continua de onde parou.`;
   $('tI').replaceChildren(v?pic(()=>at(30,54,()=>trofeu(),1.15)):pic(()=>at(26,54,()=>person({...q.r.o,prop:(x,z)=>racket(x,z,1,q.r.o.rq||'#ffdd57'),smile:1,mad:0},0),.56),2));
   $('tF').hidden=false;trava($('tB'));hud();tone(v?[523,659,784,1047,1319]:[392,330,262],.11);
 }
@@ -1609,14 +1609,14 @@ function die(ob){
     s.wo=ob.o.t;cut=s;dizzy=2.6;shake=calm?0:6;tone([392,330,262],.12,'square',.06);hud();aviso(ob,`${lim>3?'Quarto':'Terceiro'} tropeço: W.O. e fim de torneio.`);return;
   }
   if(ob.o.boss&&usa('machado')&&!cur.mc){cur.mc=1;inv=1.7;ob.hit=true;shake=calm?0:10;tone([140,90,420],.1,'square',.08);aviso(ob,'O Machado do Thor do Pedrão derrubou o gigante! Só vale uma vez por torneio.');return}
-  if(C.wild){C.wild--;inv=1.7;ob.hit=true;if(ob.o.hole){y=.1;vy=900*cur.f;jt=9;sobe=false}tone([300,500],.08,'square',.06);hud();aviso(ob,'Era o fim, mas o wild card salvou. Segue o jogo!');return}
+  if(C.wild&&!ob.o.boss){C.wild--;inv=1.7; /* contra gigante o wild card não vale */ob.hit=true;if(ob.o.hole){y=.1;vy=900*cur.f;jt=9;sobe=false}tone([300,500],.08,'square',.06);hud();aviso(ob,'Era o fim, mas o wild card salvou. Segue o jogo!');return}
   mode='dead';killer=ob;deadT=0;vy=ob.o.hole?-40:560;shake=calm?0:10;held=false;$('toast').classList.remove('on');tone([330,247,165,110],.14,'sawtooth',.07);
 }
 function finish(){
   mode='over';premio=ganha(false,cur);{const n=C.nv||0;sobe1(false,cur,C.tour);if(C.nv>n)premio.nivel=C.nv}const din=C.money+(C.gasto||0);
   const r=C.max,nr=r.v>(best.v??-1)||(r.v==best.v&&din>best.money);
   $('eW').textContent=`${cur.t.n}, ${C.year}`;
-  $('eI').replaceChildren(figura(killer));$('eH').textContent=tx(killer.o.t);$('eT').textContent=tx(killer.o.d);
+  $('eI').replaceChildren(figura(killer));$('eH').textContent=tx(killer.o.t);$('eT').textContent=tx(killer.o.d)+(killer.o.boss&&C.wild?' Contra gigante, o wild card não vale.':'');
   lista('eS',[['Chegou até',r.txt],['Dinheiro ganho',money(din)],['Títulos',C.titles],['Perigos superados',num(C.all)]]);
   if(nr){best={v:r.v,txt:r.txt,nome:curto(At),money:din};salva('recorde',JSON.stringify(best));$('rec').textContent='É o recorde deste aparelho.'}
   else $('rec').textContent=`Recorde deste aparelho: ${best.nome}, ${best.txt}.`;
