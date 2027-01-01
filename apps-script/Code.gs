@@ -8,7 +8,7 @@
 //             aba "Resultados (histórico)" guarda todos os envios, para auditoria.
 // Jogo Ride to the Top: aba "Jogo" guarda uma linha por aparelho (nome, nível, títulos e tempo de jogo);
 //             aba "Jogo (por dia)" guarda os minutos de cada aparelho em cada dia.
-//             O ranking público mostra só nome, atleta, nível e títulos: o código do aparelho e o tempo ficam na planilha.
+//             O ranking público mostra nome, atleta, visual, nível, títulos, prize money, colecionáveis e bens em destaque: o código do aparelho e o tempo ficam na planilha.
 
 const ABA = 'Inscrições';
 const CAMPOS = ['nome', 'apelido', 'favorito', 'joga2027', 'liga', 'camiseta', 'voluntario', 'email', 'whatsapp'];
@@ -21,7 +21,7 @@ const CAMPOS_RES = ['id', 'liga', 'rodada', 'j1', 'j2', 'tipo', 'vencedor', 'pla
 const CABECALHO_RES = ['Data', 'Jogo', 'Liga', 'Rodada', 'Atleta 1', 'Atleta 2', 'Tipo', 'Vencedor', 'Placar', 'Lançado por'];
 
 const ABA_JOGO = 'Jogo';
-const CABECALHO_JOGO = ['Código do aparelho', 'Nome', 'Atleta', 'Nível nº', 'Nível', 'Títulos', 'Grand Slams', 'Melhor ranking', 'Desafios vencidos', 'Colecionáveis', 'Minutos jogados', 'Primeira vez', 'Última vez'];
+const CABECALHO_JOGO = ['Código do aparelho', 'Nome', 'Atleta', 'Nível nº', 'Nível', 'Títulos', 'Grand Slams', 'Melhor ranking', 'Desafios vencidos', 'Colecionáveis', 'Minutos jogados', 'Primeira vez', 'Última vez', 'Prize money (US$)', 'Veículo', 'Imóvel', 'Visual'];
 const ABA_JOGO_DIA = 'Jogo (por dia)';
 const CABECALHO_JOGO_DIA = ['Dia', 'Código do aparelho', 'Nome', 'Minutos'];
 const MAX_APARELHOS = 1000; // trava contra envios em massa
@@ -130,10 +130,15 @@ function gravarJogo(p) {
   const alvo = acharLinha(sh, 1, cod);
   if (!alvo && sh.getLastRow() > MAX_APARELHOS) return resposta({ ok: false, erro: 'cheio' });
   const velha = alvo ? sh.getRange(alvo, 1, 1, CABECALHO_JOGO.length).getValues()[0] : null;
+  // Versões antigas do jogo não mandam estes campos: nesse caso fica o que já estava na linha
+  const id = v => String(v || '').replace(/[^a-z0-9]/g, '').slice(0, 20);
+  const vis = String(p.vis || '');
+  const extras = p.din === undefined ? (velha ? velha.slice(13, 17) : ['', '', '', ''])
+    : [inteiro(p.din, 1e12), id(p.vei), id(p.imo), /^\{[\w"#:,.]*\}$/.test(vis) && vis.length < 700 ? vis : ''];
   // O tempo enviado é sempre o total do aparelho; nunca diminui
   const linha = [cod, nome, texto(p.atleta, 30), inteiro(p.nv, 22), texto(p.nivel, 30), inteiro(p.tit, 9999), inteiro(p.slams, 999),
     inteiro(p.rk, 20000) || '', inteiro(p.des, 9999), inteiro(p.col, 99), velha ? Math.max(Number(velha[10]) || 0, minutos) : minutos,
-    velha ? velha[11] : agora, agora];
+    velha ? velha[11] : agora, agora].concat(extras);
   if (alvo) sh.getRange(alvo, 1, 1, linha.length).setValues([linha]);
   else sh.appendRow(linha);
 
@@ -163,7 +168,8 @@ function lerRanking() {
   sh.getRange(2, 1, sh.getLastRow() - 1, CABECALHO_JOGO.length).getValues().forEach(l => {
     const nome = String(l[1]).trim();
     if (!nome) return;
-    const j = { nome: nome, atleta: String(l[2]), nv: Number(l[3]) || 0, tit: Number(l[5]) || 0, slams: Number(l[6]) || 0, rk: Number(l[7]) || 0 };
+    const j = { nome: nome, atleta: String(l[2]), nv: Number(l[3]) || 0, tit: Number(l[5]) || 0, slams: Number(l[6]) || 0, rk: Number(l[7]) || 0,
+      col: Number(l[9]) || 0, din: l[13] === '' ? null : Number(l[13]) || 0, vei: String(l[14]), imo: String(l[15]), vis: String(l[16]) };
     const k = nome.toLowerCase();
     if (!por[k] || melhor(j, por[k]) < 0) por[k] = j;
   });
