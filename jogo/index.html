@@ -685,9 +685,9 @@ function trilha(s,df){
   const cq=sorteia();
   if(V.length>5&&querDes()){const l=V.slice(1,-2).filter(a=>!pega.has(a)&&a.ap>90),j=l[Math.random()*l.length|0];if(j){pega.add(j);s.items.push({...em(j,j.top,56),k:'des'})}}
   if(cq){const l=V.slice(0,-1).filter(a=>!pega.has(a)).sort((a,b)=>b.ap-a.ap),j=l[Math.random()*Math.min(3,l.length)|0];if(j){pega.add(j);s.items.push({...em(j,j.top,56),k:'col',id:cq})}}
-  let rq=Math.random()<.6?1:0;
+  let rq=usa('taqueira')?2:Math.random()<.6?1:0;
   for(const j of mix(V.slice(0,-1).filter(a=>!pega.has(a)))){
-    if(rq){rq=0;s.items.push({...em(j,j.top,55),k:'rk'});continue}
+    if(rq){rq--;s.items.push({...em(j,j.top,55),k:'rk'});continue}
     if(Math.random()<.7)for(let k=0;k<5;k++)s.items.push({...em(j,j.tt*(.18+.16*k),38),k:'nt'});
   }
   /* céu: perigos no alto, fora do caminho do fantasma */
@@ -702,7 +702,7 @@ function trilha(s,df){
 }
 let after=null;
 function enter(s){
-  const old=cur;let n0=0;cur=s;
+  const old=cur;let n0=0;cur=s;if(usa('anel')&&!s.b)s.b=1;
   if(old){
     n0=C.nv||0;
     const q=C.sea,win=old.got==old.n,p=old.cat.p[old.got],m=old.cat.m[old.got]*(usa('coroa')?1.5:1),tr=C.tour,p0=pts(),r0=pro(tr)?rankOf(p0):0;
@@ -958,12 +958,15 @@ const LOJA=[
  {id:'barraca',c:'i',n:'Barraca de camping',t:'Vista para a represa.',p:.1,d(){poly('#ff7a2c',-34,0,0,-40,34,0);poly('#c8551a',0,-40,34,0,12,0);poly('#5a2a10',-9,0,0,-26,9,0)}},
  {id:'kitnet',c:'i',n:'Kitnet de 18 m²',t:'Da cama já dá para fritar o ovo.',p:2,d(){rect('#e9dcb8',-18,-44,36,44);rect('#cbb98c',10,-44,8,44);rect('#8a5a30',-12,-22,11,22,1);rect('#8fcbe6',2,-36,8,10);rect('#a34a2c',-21,-48,42,6,1);rect('#8fcbe6',-12,-36,10,8)}},
  {id:'chale',c:'i',n:'Chalé na serra',t:'Lareira, fondue e sinal nenhum.',p:12,d(){rect('#8a5a30',-24,-24,48,24);poly('#5b3a20',-36,-20,0,-60,36,-20);poly('#a9713e',-24,-22,0,-48,24,-22);rect('#ffe08a',-7,-38,14,12,1);rect('#4a2c16',-6,-18,12,18);line('#fff',4,-36,-20,0,-60,36,-20)}},
+ {id:'ccsp',c:'i',n:'Chalé no CCSP',t:'Da cama para a quadra em 40 segundos.',p:25,d(){rect('#4f9fc9',-50,-6,26,6,2);poly('#fff',-40,-8,-40,-26,-28,-8);line('#5b4634',2,-41,-27,-41,-5);rect('#a9713e',-20,-27,42,27);for(let i=1;i<5;i++)rect('#8a5a30',-20,-27+i*5.4,42,1.2);poly('#1f5f3a',-27,-24,1,-52,29,-24);poly('#2f7a45',-27,-24,1,-52,1,-24);rect('#5b3a20',-4,-18,11,18,1);rect('#ffe08a',-16,-20,9,9,1);rect('#ffe08a',10,-20,9,9,1);rect('#c98a45',-24,-4,50,4);line('#5b4634',4,38,0,38,-20);circ('#2f7a45',38,-28,13);circ('#46955a',34,-32,8);circ('#e2f04a',29,-3,3)}},
  {id:'casa',c:'i',n:'Casa com varanda',t:'E uma parede só para bater bola.',p:40,d(){rect('#fbf3e0',-38,-32,76,32);rect('#d9c9a4',22,-32,16,32);poly('#b5532f',-46,-31,-26,-54,28,-54,46,-31);rect('#8a5a30',-6,-22,13,22);rect('#4a86b8',-31,-24,17,13);rect('#4a86b8',13,-24,15,13);line('#fff',3,-40,-8,-12,-8);line('#fff',2,-34,-8,-34,0);line('#fff',2,-22,-8,-22,0)}},
  {id:'ape',c:'i',n:'Apê de frente para o parque',t:'O condomínio custa um Challenger.',p:180,d(){predio('#dfe4ea',-20,42,62,6,3);rect('#2f7a45',-44,-10,22,10,5);circ('#46955a',30,-12,11);line('#5b4634',3,30,-4,30,0)}},
  {id:'quadra',c:'i',n:'Casa com quadra de saibro',t:'Chega de reservar horário.',p:700,d(){rect('#fbf3e0',-46,-36,44,36);rect('#4a86b8',-41,-29,34,12);rect('#8a5a30',-30,-14,11,14);rect('#3a434b',-49,-40,50,5);poly('#cf6236',2,0,10,-16,42,-16,50,0);line('#fff',1.6,6,-4,46,-4);line('#fff',1.6,26,-16,26,0);line('#fff',2,8,-10,44,-10);line(INK,2,8,-18,8,-8);line(INK,2,44,-18,44,-8)}},
  {id:'cobertura',c:'i',n:'Cobertura triplex',t:'O elevador abre dentro da sala.',p:2500,d(){predio('#2b3a55',-24,46,52,5,3,'#ffe08a');rect('#dfe4ea',-28,-58,54,7);rect('#3fc4e0',-22,-61,22,4,2);rect('#8fcbe6',4,-68,18,11);line('#46955a',4,-26,-58,-26,-66)}},
+ {id:'baroneza',c:'i',n:'Casa do Marley na Baroneza',t:'Ele disse que é só para o fim de semana. Você ficou.',p:4500,d(){rect('#6fb36a',-52,-4,104,4);rect('#e9dcc4',-40,-26,50,23);rect('#8a5a30',-40,-26,15,23);rect('#8fcbe6',-21,-22,27,17);line('#fff',1.5,-8,-22,-8,-5);rect('#f4efe4',-12,-45,44,19);rect('#8fcbe6',-6,-41,15,11);rect('#8fcbe6',13,-41,14,11);rect('#3a2a1c',-46,-30,62,4);rect('#3a2a1c',-16,-49,54,4);rect('#d9c9a4',14,-26,14,23);rect('#3fc4e0',18,-7,32,6,2);rect('#ffffff90',22,-6,10,1.5,1);line('#8b8f92',2,44,-7,44,-16);rect('#ffdd57',37,-18,14,3,1);line('#5b4634',4,-46,-4,-46,-34);circ('#2f7a45',-46,-42,11);circ('#46955a',-50,-46,7)}},
  {id:'mansao',c:'i',n:'Mansão em Malibu',t:'O quarto de hóspedes tem hóspedes.',p:9000,d(){rect('#3fc4e0',-50,-5,100,5,2);rect('#fff',-46,-28,92,23);rect('#dfe4ea',20,-28,26,23);rect('#fff',-28,-46,56,18);for(let i=0;i<5;i++)rect('#4a86b8',-41+i*17,-23,12,12);for(let i=0;i<3;i++)rect('#4a86b8',-23+i*17,-42,12,10);rect('#3a434b',-49,-31,98,4);rect('#3a434b',-31,-50,62,4);for(const x of[-50,50]){line('#7a5236',3,x,0,x+2,-40);for(let k=0;k<5;k++)line('#2f8a56',3.5,x+2,-40,x+2+Math.cos(-.2-k*.7)*12,-40+Math.sin(-.2-k*.7)*9+3)}}},
  {id:'castelo',c:'i',n:'Castelo na França',t:'O fantasma vem incluso.',p:22000,d(){rect('#cfc6b4',-36,-36,72,36);rect('#aca28e',16,-36,20,36);for(const x of[-44,28]){rect('#dcd4c4',x,-52,16,52);poly('#3a4f7a',x-3,-51,x+8,-74,x+19,-51);rect('#ffe08a',x+5,-44,6,9,3)}for(let i=0;i<5;i++)rect('#cfc6b4',-26+i*11,-42,7,7);rect('#5b3a20',-9,-20,18,20,8);line('#8b8f92',1.5,36,-74,36,-84);poly('#c8202c',36,-84,46,-80,36,-77)}},
+ {id:'marleyland',c:'i',n:'Marley Land em Trancoso',t:'Um quadrado inteiro com o nome dele. O pôr do sol é open bar.',p:35000,d(){rect('#4fc0d8',-56,-9,112,5);rect('#f0dca0',-56,-5,112,5);[['#e2574c',-34],['#3fb0c9',-12],['#f0c93a',11]].forEach(([c,x],i)=>{rect(c,x,-25,20,21);rect(shade(c,.82),x+14,-25,6,21);poly('#a34a2c',x-3,-24,x+10,-37,x+23,-24);rect('#fff',x+3,-16,6,12,1);rect('#fff',x+11,-19,6,6,1)});for(const x of[-40,40])line('#7a5236',4,x,-4,x,-62);rect('#111',-44,-70,88,17,4);rect('#ffdd57',-44,-56,88,3);g.font="400 11px Anton,Impact,sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffdd57';g.fillText('MARLEY LAND',0,-62.500);for(let i=0;i<9;i++)circ(['#ffdd57','#e2574c','#9bd13a'][i%3],-36+i*9,-49+Math.sin(i/8*3.14)*5,2);for(const[x,h]of[[-50,40],[50,36]]){line('#7a5236',4,x,-3,x+2,-h);for(let k=0;k<6;k++)line('#2f8a56',3.5,x+2,-h,x+2+Math.cos(.3-k*.72)*13,-h+Math.sin(.3-k*.72)*9+3)}}},
  {id:'ilha',c:'i',n:'Ilha particular',t:'População: você e uma tartaruga.',p:80000,d(){g.fillStyle='#4f9fc9';g.beginPath();g.ellipse(0,-5,54,8,0,0,7);g.fill();g.fillStyle='#f0dca0';g.beginPath();g.ellipse(0,-9,42,9,0,0,7);g.fill();rect('#8a5a30',-4,-30,26,18);poly('#c9a24a',-10,-29,9,-46,28,-29);rect('#4a2c16',5,-24,8,12);for(const[x,h]of[[-26,46],[-16,34]]){line('#7a5236',4,x,-12,x+5,-h-8);for(let k=0;k<6;k++)line('#2f8a56',4,x+5,-h-8,x+5+Math.cos(.3-k*.72)*15,-h-8+Math.sin(.3-k*.72)*10+4)}g.fillStyle='#46955a';g.beginPath();g.ellipse(34,-15,6,4,0,0,7);g.fill();circ('#6fb36a',41,-15,2.5)}}
 ];
 const LJ={v:'Veículos',r:'Roupas',i:'Imóveis'},peca=id=>LOJA.find(a=>a.id==id);
@@ -988,6 +991,9 @@ const COL=[
  {id:'caneca',n:'Caneca da Terezinha',t:'O chocolate não acaba. Ninguém sabe como.',d(){at(-3,17,()=>{rect(O1,-14,-27,28,27,5);rect(O2,6,-27,8,27,4);g.strokeStyle=O1;g.lineWidth=5;g.beginPath();g.arc(17,-14,7,-1.5,1.5);g.stroke();rect(O4,-11,-27,20,5,2);circ(O3,-5,-29,5);circ(O3,4,-29,5);line(O3,2,-4,-37,0,-42)})}},
  {id:'van',n:'Van do Macaco em miniatura',t:'Até pequena ela faz desvio de rota.',d(){rect(O1,-25,-15,50,28,7);rect(O2,-25,0,50,13,4);for(let i=0;i<3;i++)rect(O3,-20+i*14,-11,11,9,2);circ(O3,-22,5,3);circ(O4,-13,14,6);circ(O4,13,14,6);circ(O3,-13,14,2.5);circ(O3,13,14,2.5)}},
  {id:'vara',n:'Vara de pescar do Lorenzo',t:'O peixe era deste tamanho. Ele jura.',d(){line(O4,5,-20,20,-12,11);line(O1,3,-12,11,16,-22);circ(O2,-9,13,4.5);line(O3,1.5,16,-22,18,4);g.fillStyle=O1;g.beginPath();g.ellipse(18,11,5,8,0,0,7);g.fill();poly(O2,14,22,18,17,22,22);circ(INK,17,7,1.3)}},
+ {id:'anel',n:'Anel de noivado',t:'Disseram sim. Só falta escolher o saibro da festa.',d(){g.strokeStyle=O2;g.lineWidth=8;g.beginPath();g.arc(0,8,14,0,7);g.stroke();g.strokeStyle=O1;g.lineWidth=5;g.beginPath();g.arc(0,7.500,14,0,7);g.stroke();poly('#bfeeff',-11,-16,-6,-23,6,-23,11,-16,0,-4);poly('#fff',-6,-23,0,-16,-11,-16);poly('#8fd8f2',0,-4,-4,-16,4,-16);poly('#e6faff',6,-23,0,-16,4,-16,11,-16);brilho(9,-22,6)}},
+ {id:'taqueira',n:'Taqueira do Macicas',t:'Catorze tacos, nenhum deles culpado.',d(){g.save();g.rotate(.22);for(const[x,z,c]of[[-7,-25,O3],[0,-29,O1],[7,-24,O3]]){line(O4,2.6,x*.6,-8,x,z+4);g.fillStyle=c;g.beginPath();g.ellipse(x-2,z,6,3.4,-.5,0,7);g.fill()}rect(O2,-11,-12,22,35,5);rect(O1,-11,-12,14,35,5);rect(O4,-12,-14,24,6,3);rect(O3,-7,4,11,12,2);rect(O4,-11,18,22,5,2);g.strokeStyle=O4;g.lineWidth=3.5;g.beginPath();g.arc(12,1,10,-1.3,1.3);g.stroke();g.restore()}},
+ {id:'baixo',n:'Baixo do Bere',t:'Quatro cordas e nenhuma desculpa para sair do ritmo.',d(){g.save();g.rotate(.62);rect(O4,-2.5,-27,5,32,1);rect(O2,-4,-33,8,9,2);for(const z of[-31,-27])for(const x of[-6,6])circ(O3,x,z,1.8);g.fillStyle=O1;g.beginPath();g.moveTo(-3,0);g.bezierCurveTo(-13,-8,-13,4,-9,8);g.bezierCurveTo(-16,14,-12,25,0,25);g.bezierCurveTo(12,25,16,14,9,8);g.bezierCurveTo(13,2,13,-4,3,0);g.fill();rect(O4,-5,8,10,3,1);rect(O4,-5,14,10,3,1);rect(O2,-4,20,8,2.5,1);g.strokeStyle=O3;g.lineWidth=.7;g.beginPath();for(const x of[-1.5,-.5,.5,1.5]){g.moveTo(x,-27);g.lineTo(x,21)}g.stroke();g.restore()}},
  {id:'lanterna',n:'Lanterna do Messias',t:'Ilumina o clube há mais tempo que o sol.',d(){g.save();g.rotate(-.5);poly(O3+'90',12,-9,32,-18,32,18,12,9);rect(O2,-22,-6,24,12,3);poly(O1,0,-6,12,-11,12,11,0,6);rect(O4,-14,-8,6,3,1);rect(O3,11,-10,3,20,1);g.restore()}}
 ];
 /* O que cada colecionável faz quando está em uso. Um por vez, por atleta */
@@ -996,7 +1002,7 @@ const PODER={
  cardigan:'Impressiona marcas: patrocínio novo paga 50% a mais',cavalo:'No Desafio, você corre 25% mais',kiton:'Aguenta 3 tropeços. O W.O. só vem no quarto',taco:'No Desafio, alcança bolas 30% mais longe',
  wick:'No Desafio, a bola do rival vem mais devagar',cristal:'Desafios aparecem bem mais vezes',relogio:'A corrida fica um pouco mais lenta',prancheta:'Começa o Desafio vencendo por 1 a 0',
  coroa:'Premiação dos torneios 50% maior',filu:'No Desafio, seu saque sai muito mais forte',caneca:'Tropeçar não custa um set',van:'Wild card com 2 raquetes em vez de 3',
- vara:'Fisga notas de dinheiro de mais longe',lanterna:'Ilumina a quadra no apagão'
+ vara:'Fisga notas de dinheiro de mais longe',lanterna:'Ilumina a quadra no apagão',anel:'Começa cada torneio com 1 bolinha e espanta pretendentes',taqueira:'Aparecem mais raquetes pelo caminho',baixo:'Cada nota de dinheiro vale o dobro'
 };
 let itens=ler('item')||{};
 const emUso=a=>{const i=itens[(a||At).id];return acervo[i]?i:null},usa=id=>emUso()==id;
@@ -1009,7 +1015,7 @@ const brilho=(x,z,r,c='#fff')=>poly(c,x,z-r,x+r*.25,z-r*.25,x+r,z,x+r*.25,z+r*.2
 function ouro(id,escuro){raios(38,10,escuro?'#ffd23c30':'#fff3b070',clock*.8);if(!escuro)circ('#16202bd0',0,0,29);pOuro(id).d();for(let i=0;i<3;i++){const q=(clock*.9+i/3)%1;brilho([-20,18,4][i],[-16,-8,20][i],7*Math.sin(q*3.14))}}
 /* ---------- Visual: patrocínios e roupas se somam na ordem em que foram vestidos ---------- */
 const acha=i=>{const n=i.slice(2);if(i[0]=='r')return(peca(n)||{}).o;for(const k in PATRO){const p=PATRO[k].find(x=>x[0]==n);if(p)return p[3]}};
-const NOCORPO={havaianas:{shoe:'#ffd23c',shoeL:null},bigode:{bgd:1},wick:{shade:1,arm:1},coroa:{coroa:1},cardigan:T_('#ffd23c',{zip:1,collar:'#fff'}),kiton:{...T_('#ffd23c',{trim:'#fff3b0'}),shoe:'#fff3b0',shoeL:null}};
+const NOCORPO={anel:{anel:1},havaianas:{shoe:'#ffd23c',shoeL:null},bigode:{bgd:1},wick:{shade:1,arm:1},coroa:{coroa:1},cardigan:T_('#ffd23c',{zip:1,collar:'#fff'}),kiton:{...T_('#ffd23c',{trim:'#fff3b0'}),shoe:'#fff3b0',shoeL:null}};
 function vestido(c,a=quem(c&&c.at)||At){
   const o={...a.o},it=emUso(a),poe=()=>{if(it)Object.assign(o,NOCORPO[it]||{},{col:it});return o};if(!c)return poe();
   for(const u of c.usa||[])Object.assign(o,u.o||acha(u.i)||{});
@@ -1078,6 +1084,7 @@ function ganha(win,s){
   /* mensagem */
   const R=(tr=='a'?RECADO.a[At.f?'f':'m'].map((m,j)=>[m,RECADO.a.t[j]]):RECADO[tr]).map(x=>x.map(tx)),m=R.find(x=>!tem('m',x[0]));
   if(m)q.m=poe('m',...m);else{const x=sorte(R),v=tem('m',x[0]);q.m=poe('m',x[0],sorte(RECADO.de_novo.filter(y=>y!=v.b)))}
+  if(usa('anel'))q.m.b=sorte(['Vi o anel. Retiro o que eu disse. Felicidades!','Esse anel é de noivado? Então era engano. Abraço.','Parabéns pelo noivado! Apaguei as outras mensagens.'])
   if(win&&tr=='g'&&s.i==3){q.lib=!aberto;aberto=true;salva('titanium','1')}
   return q;
 }
@@ -1438,7 +1445,7 @@ function step(dt){
       b.on=false;
       if(b.k=='des'){desafio(s);return}
       if(b.k=='col'){if(!acervo[b.id]){s.cols.push(b.id);achou(b.id);return}}
-      else if(b.k=='nt'){const v=NOTA[s.t.c];s.nt++;s.cash+=v;C.money+=v;tone([1180,1560],.035,'square',.04);$('mo').textContent=money(C.money)}
+      else if(b.k=='nt'){const v=NOTA[s.t.c]*(usa('baixo')?2:1);s.nt++;s.cash+=v;C.money+=v;tone([1180,1560],.035,'square',.04);$('mo').textContent=money(C.money)}
       else{s.rk++;C.sea.rk++;C.rk++;let t=`Raquete ${C.rk}/${usa('van')?2:3}`;if(C.rk>(usa('van')?1:2)){C.rk=0;C.wild=Math.min(2,C.wild+1);t='Wild card!'}tone([660,880,1100],.07);pops.push({x:b.x,y:b.y,l:1,t});hud()}
     }
   }
@@ -1653,6 +1660,7 @@ function person(o,p,air){
   if(o.tattoo){line('#3a434b90',2,5,-45,8,-41);line('#3a434b90',2,8,-44,10,-39);line('#3a434b90',2,co[0],co[1]-1,(co[0]+fA[0])/2,(co[1]+fA[1])/2)}
   if(!o.tank)line(shade(o.top,.92),8,4,-48,8,-44);
   if(o.wrist)line(o.wrist,7.5,co[0]+(fA[0]-co[0])*.55,co[1]+(fA[1]-co[1])*.55,co[0]+(fA[0]-co[0])*.75,co[1]+(fA[1]-co[1])*.75);
+  if(o.anel){g.strokeStyle='#ffd23c';g.lineWidth=2;g.beginPath();g.arc(fA[0]+1,fA[1]-1,3.6,0,7);g.stroke();brilho(fA[0]+3,fA[1]-6,6.5+Math.sin(clock*5)*1.5,'#e6faff')}
   if(o.luva)circ(o.luva,fA[0],fA[1],5.5);
   if(o.rel){const x=co[0]+(fA[0]-co[0])*.6,z=co[1]+(fA[1]-co[1])*.6;line(shade(o.rel,.8),8,x-.6,z-.6,x+.6,z+.6);circ('#fff',x,z,2.6);circ(o.rel,x,z,1.4)}
   g.restore();
