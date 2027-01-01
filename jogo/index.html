@@ -404,7 +404,7 @@ const ATL=[
 const quem=id=>ATL.find(a=>a.id==id),curto=a=>a.cu||a.ap;
 let At=quem('gawrinka');
 /* Nome e gênero do atleta escolhido entram nos textos: Johnny vira o apelido, [o|a] escolhe a forma */
-const tx=s=>(At.id=='filu'?s.replace('Smash do Filu','O próprio smash voltou'):s).replace(/Johnny/g,curto(At)).replace(/\[([^|\]]*)\|([^\]]*)\]/g,(_,m,f)=>At.f?f:m);
+const tx=s=>(At.id=='filu'?s.replace('Smash do Filu','O próprio smash voltou'):s).replace(/Johnny(?! Fonseck)/g,curto(At)).replace(/\[([^|\]]*)\|([^\]]*)\]/g,(_,m,f)=>At.f?f:m);
 
 /* ---------- Gigantes: só se vencem com o pulo alto. k = altura em relação ao pulo máximo ---------- */
 const BOSS={
@@ -417,6 +417,8 @@ const BOSS={
  tomate:{n:'Tomate',k:.6,d:'Fino de lado e alto de frente. Segure o pulo um pouco antes.',o:{skin:'#f7d9bd',hc:'#d9541e',hair:'curl',lx:.84,top:'#e2382c',collar:'#fff',sh:'#fff',sock:'#1f9e5a',shoe:'#fff',rq:'#e2382c'}},
  macaco:{n:'Macaco',k:.6,d:'Estacionou a van no meio da quadra e desceu. Segure o pulo até o alto.',o:{skin:PELE[0],hc:'#ecd27a',hair:'short',stache:1,gordo:1,lx:1.08,smile:1,top:'#2f7a45',collar:'#fff',sh:'#c9b48a',sock:'#fff',shoe:'#5b4634',rq:'#ecd27a'}},
  messias:{n:'Messias',k:.54,d:'Aos 90 anos, ninguém passa sem se identificar. Segure o pulo um pouco antes.',o:{skin:'#7a4a2e',hc:'#f1eee6',cap:'#1b3350',stache:1,lx:.86,top:'#3a5a86',collar:'#fff',sh:'#1b3350',legg:'#1b3350',sock:'#1b3350',shoe:'#20262c',rq:'#ffdd57'}},
+ /* Joia brasileira do circuito: fecha o Rio Open e o ATP Finals */
+ fonseck:{n:'Johnny Fonseck',k:.76,d:'A torcida inteira veio com ele, com bandeira e tudo. Pule cedo e segure até o alto.',o:{skin:PELE[1],hc:'#3a271c',hair:'curl',band:'#1f9e5a',smile:1,top:'#ffd23c',collar:'#1f9e5a',trim:'#1f9e5a',sh:'#2459b8',wrist:'#1f9e5a',sock:'#fff',shoe:'#1f9e5a',rq:'#1f9e5a'}},
  osvaldo:{n:'Seu Osvaldo',k:.5,o:{skin:PELE[1],hc:'#d9d6cc',cap:'#fff',stache:1,top:'#f4f4f2',trim:'#2b6e37',sh:'#fff',sock:'#fff',rq:'#9a6a3a'}},
  marlene:{n:'Dona Marlene',k:.52,o:{skin:PELE[2],hc:'#eceae4',hair:'bun',visor:'#fff',glasses:1,top:'#f08fb0',tank:1,sh:'#fff',skirt:1,sock:'#fff',rq:'#5b3a86'}},
  plinio:{n:'Doutor Plínio',k:.55,o:{skin:PELE[0],hc:'#8d7a68',hair:'bald',glasses:1,top:'#2459b8',collar:'#fff',sh:'#fff',sock:'#fff',rq:'#2459b8'}},
@@ -510,7 +512,7 @@ const ROOTS=[
 for(const t of ROOTS)t.roots=1;
 const ATP=[
  {n:'Australian Open',bn:'Jannik Sineta',b:'gelo',em:'em Melbourne',w:'MELBOURNE',c:'gs',s:'dura',sky:['#3fa9e0','#d5f1f7'],far:'city',fc:'#8fbfd4',mk:'spire'},
- {n:'Rio Open',bn:'Francisco Ceroula',b:'toro',em:'no Rio',w:'RIO DE JANEIRO',c:'q',s:'saibro',sky:['#f08a5b','#ffe0a3'],far:'hills',fc:'#8c7f8f',mk:'sugar',palm:1},
+ {n:'Rio Open',b:'fonseck',b2:'toro',bn2:'Francisco Ceroula',em:'no Rio',w:'RIO DE JANEIRO',c:'q',s:'saibro',sky:['#f08a5b','#ffe0a3'],far:'hills',fc:'#8c7f8f',mk:'sugar',palm:1},
  {n:'Indian Wells',bn:'Carlitos Alcatraz',b:'topspin',em:'em Indian Wells',w:'INDIAN WELLS',c:'m',s:'dura',sky:['#6fb7dd','#ffe3c2'],far:'sierra',fc:'#c79a8a',mk:'mesa',palm:1},
  {n:'Miami Open',bn:'Taylor Frito',b:'ace',em:'em Miami',w:'MIAMI',c:'m',s:'dura',sky:['#28b3c9','#ffd9d0'],far:'city',fc:'#7fc4c9',mk:'deco',palm:1},
  {n:'Monte Carlo',bn:'Casper Rodízio',b:'toro',em:'em Monte Carlo',w:'MONTE CARLO',c:'m',s:'saibro',sky:['#4aa3df','#e6f5ef'],far:'sierra',fc:'#93b3b8',mk:'yacht'},
@@ -521,7 +523,7 @@ const ATP=[
  {n:'US Open',bn:'Novak Djokoringa',b:'ace',em:'em Nova York',w:'NEW YORK',c:'gs',s:'dura',sky:['#241c4d','#a2558a'],far:'city',fc:'#40336e',mk:'empire',night:1},
  {n:'Xangai',bn:'Sascha Zé Verev',b:'topspin',em:'em Xangai',w:'SHANGHAI',c:'m',s:'dura',sky:['#3a2160','#ee7f7a'],far:'city',fc:'#67407c',mk:'pearl',night:1},
  {n:'Paris Masters',bn:'Holger Runido',b:'gelo',em:'em Paris',w:'PARIS',c:'m',s:'indoor',sky:['#1b1840','#5b4a94'],far:'city',fc:'#38306b',mk:'eiffel',night:1},
- {n:'ATP Finals',bn:'Rafa Rodar',b:'topspin',em:'em Turim',w:'TORINO',c:'f',s:'indoor',sky:['#17234f','#6a86c4'],far:'sierra',fc:'#42558f',mk:'mole',night:1}
+ {n:'ATP Finals',b:'fonseck',b2:'topspin',bn2:'Rafa Rodar',em:'em Turim',w:'TORINO',c:'f',s:'indoor',sky:['#17234f','#6a86c4'],far:'sierra',fc:'#42558f',mk:'mole',night:1}
 ];
 const TOUR={g:GZ,f:FOUR,i:INTER,c:ROOTS,a:ATP},CORTE=200;let T=GZ;
 const RK=[[0,900],[100,480],[200,340],[300,255],[400,200],[600,150],[900,105],[1500,72],[2500,46],[4000,28],[6000,17],[8000,10],[10000,7],[12000,4],[13500,3],[14500,2],[15500,1]];
@@ -653,7 +655,7 @@ function addSeg(novo){
     let type=fim||enc.includes(k)?'boss':!last&&!k?(C.tour=='g'?'sagui':'caramelo'):lk.includes(k)&&loc?loc:null;
     if(!type&&k&&count>-3&&!furo&&Math.random()<.1+.2*df)type='buraco';
     if(!type)type=pull();
-    const o=type=='boss'?fila?gigante(fila[gi++],null,ALTURA[i]):C.tour=='f'&&!fim?gigante(['paulao','tomate','macaco','messias'][(i+year+1)%4]):gigante(t.b,t.bn):OB[type],two=!o.air&&!o.hole&&!o.boss&&o.w<=36&&count>1&&Math.random()<.15+.4*df,tri=two&&count>9&&Math.random()<.4,m=tri?2:two?1:0;
+    const o=type=='boss'?fila?gigante(fila[gi++],null,ALTURA[i]):C.tour=='f'&&!fim?gigante(['paulao','tomate','macaco','messias'][(i+year+1)%4]):t.b2&&!fim?gigante(t.b2,t.bn2):gigante(t.b,t.bn):OB[type],two=!o.air&&!o.hole&&!o.boss&&o.w<=36&&count>1&&Math.random()<.15+.4*df,tri=two&&count>9&&Math.random()<.4,m=tri?2:two?1:0;
     furo=type=='buraco';if(o.boss)x+=v*gs*.8;
     const w=furo?Math.max(64,v/f*rnd(.17,.2+.12*df)):0,e=furo?w/2-9:o.w/2+11;
     s.obs.push({type,o,x,w,y:o.y||0,hit:false,seed:Math.random()*9,L:x-e-(o.sw?o.h*.62:0),R:x+m*z+e});
@@ -1290,7 +1292,7 @@ function rival(s){
   const q=gigante(s.t.b,s.t.bn);return{n:q.n,o:q.look,vel:q.r>.1?1.25:1,alc:q.sw?1.7:1};
 }
 function desafio(s){
-  const r=rival(s),nv={g:.32+.07*s.i,f:.56+.03*s.i,i:.67+.03*s.i,c:.77+.01*s.i,a:.9+({q:0,m:.03,gs:.07,f:.1}[s.t.c]||0)+Math.min(.09,.03*C.ap)}[C.tour];
+  const r=rival(s),nv={g:.32+.07*s.i,f:.56+.03*s.i,i:.67+.03*s.i,c:.77+.01*s.i,a:.9+({q:0,m:.03,gs:.07,f:.1}[s.t.c]||0)+Math.min(.09,.03*C.ap)+(s.t.b=='fonseck'?.06:0)}[C.tour];
   J={s,r,nv,pl:[0,0],fase:'abre',t:0,saca:usa('filu')||Math.random()<.5?0:1,ld:Math.random()<.5?-1:1,troca:0,eu:{x:0,y:11,vx:0,sw:0,ph:0,o:vestido(C)},el:{x:0,y:-11,vx:0,sw:0,ph:0,o:r.o,er:0},b:{x:0,y:-11,z:1,vx:0,vy:0,vz:0,q:0,de:1,on:false},rastro:[],msg:'',dedo:null,k:{}};
   $('tN').textContent=curto(At);$('tR').textContent=r.n;$('tF').hidden=true;placar();
   $('toast').classList.remove('on');mode='tenis';held=false;buf=0;show('ten');
