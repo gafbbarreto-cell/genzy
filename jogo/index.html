@@ -1290,7 +1290,7 @@ function rival(s){
   const q=gigante(s.t.b,s.t.bn);return{n:q.n,o:q.look,vel:q.r>.1?1.25:1,alc:q.sw?1.7:1};
 }
 function desafio(s){
-  const r=rival(s),nv=.2+.68*(1-Math.exp(-(s.count+3)/6));
+  const r=rival(s),nv={g:.32+.07*s.i,f:.56+.03*s.i,i:.67+.03*s.i,c:.77+.01*s.i,a:.9+({q:0,m:.03,gs:.07,f:.1}[s.t.c]||0)+Math.min(.09,.03*C.ap)}[C.tour];
   J={s,r,nv,pl:[0,0],fase:'abre',t:0,saca:usa('filu')||Math.random()<.5?0:1,ld:Math.random()<.5?-1:1,troca:0,eu:{x:0,y:11,vx:0,sw:0,ph:0,o:vestido(C)},el:{x:0,y:-11,vx:0,sw:0,ph:0,o:r.o,er:0},b:{x:0,y:-11,z:1,vx:0,vy:0,vz:0,q:0,de:1,on:false},rastro:[],msg:'',dedo:null,k:{}};
   $('tN').textContent=curto(At);$('tR').textContent=r.n;$('tF').hidden=true;placar();
   $('toast').classList.remove('on');mode='tenis';held=false;buf=0;show('ten');
@@ -1346,7 +1346,7 @@ function passoT(dt){
   }
   if(q.marca&&(q.marca.t-=dt)<0)q.marca=null;
   q.rastro.push([b.x,b.y,b.z]);if(q.rastro.length>16)q.rastro.shift();
-  const ritmo=1+Math.min(.5,q.troca*.05);
+  const ritmo=1+Math.min(.5,q.troca*.05)+Math.max(0,Math.min(.45,(q.troca-8)*.06))*Math.max(0,q.nv-.5)*2; /* ponto longo contra rival forte acelera cada vez mais */
   if(b.de){ /* vem para nós: batida automática quando a bola entra no alcance */
     const l=Math.hypot(b.x-eu.x,b.y-eu.y),AL=ALC*(usa('taco')?1.3:1);
     if(l<AL&&b.z<2.6&&(b.q||q.troca)&&(b.y>eu.y-.45||l>(q.l0||9))){
@@ -1359,9 +1359,9 @@ function passoT(dt){
   }else if(b.q){
     const l=Math.hypot(b.x-el.x,b.y-el.y),R=ALC*(q.r.alc||1);
     if(l<R&&b.z<2.5&&(b.y<el.y+.45||l>(q.l1||9))){
-      const ap=l/R,erra=Math.random()<.09+.06*q.troca*(1-.35*q.nv)+ap*.2*(1-.6*q.nv),longe2=Math.random()<.5+.45*q.nv;
+      const ap=l/R,erra=Math.random()<Math.max(.015,.1-.075*q.nv)+Math.max(0,q.troca-2*q.nv)*.05*Math.max(.12,1-.8*q.nv)+ap*.2*Math.max(.15,1-.75*q.nv),longe2=Math.random()<.5+.45*q.nv;
       el.sw=.3;el.lado=b.x<el.x?-1:1;b.z=Math.max(.7,b.z);
-      let x=longe2?(eu.x>0?-1:1)*rnd(2.2+q.nv,3.75+.2*q.nv):rnd(-3,3),y=rnd(6.2,10.6);if(Math.random()<.1*q.nv&&eu.y>11)y=rnd(3.4,4.6);
+      let x=longe2?(eu.x>0?-1:1)*rnd(Math.min(3.3,2.2+q.nv),Math.min(3.95,3.75+.2*q.nv)):rnd(-3,3),y=rnd(6.2,10.6);if(Math.random()<.1*q.nv&&eu.y>11)y=rnd(3.4,4.6);
       const rede=erra&&Math.random()<.5;if(erra&&!rede)Math.random()<.5?x=Math.sign(x||1)*rnd(4.7,5.6):y=rnd(12.6,13.8);
       bate2(x,y,(15+11*q.nv)*(1.05-ap*.2)*ritmo*(usa('wick')?.82:1),1,rede);q.troca++;q.l1=null;q.alvo=espera();tone([440,260],.04,'triangle',.11);return;
     }
