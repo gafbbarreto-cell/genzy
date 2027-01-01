@@ -780,11 +780,14 @@ function cena(n){
 }
 const xic=(x,z,k=1)=>at(x,z,()=>{rect('#fff',-7,-12,14,13,3);g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(8,-6,4,-1.5,1.5);g.stroke();rect('#6b3a20',-5,-12,10,3,1);circ('#fff6e6',-2,-13,3);circ('#fff6e6',3,-13,3);g.strokeStyle='#ffffffc0';g.lineWidth=1.6;for(const q of[-3,3]){g.beginPath();g.moveTo(q,-18);g.quadraticCurveTo(q+4,-22,q,-27);g.stroke()}},k);
 /* Secretos: liberados por quem já venceu a Titanium neste aparelho */
-const livre=a=>!a.lock||!!ler('titanium')||ATL.some(b=>{const c=carreira(b);return c&&c.tour!='g'});
+/* A liberação fica gravada à parte: recomeçar uma carreira não a desfaz. Vale também para quem passou da Titanium antes de os secretos existirem (recorde 10+ = Interclubes ou além) */
+const passou=()=>!!ler('titanium')||best.v>=10||ATL.some(b=>{const c=carreira(b);return c&&c.tour!='g'});
+let aberto=passou();if(aberto)salva('titanium','1');
+const livre=a=>!a.lock||aberto;
 /* Sorteia o que o título trouxe e guarda na carreira */
 function ganha(tr,i){
   C.conq=C.conq||[];const novo=[],tem=(k,a)=>C.conq.some(c=>c.k==k&&c.a==a),add=(k,a,b,v)=>{const c={k,a,b};if(v){c.v=v;C.money+=v}C.conq.push(c);novo.push(c)};
-  if(tr=='g'){if(!tem('p',PREMIO[i][0]))add('p',...PREMIO[i]);if(i==3&&!ATL.every(livre)){salva('titanium','1');novo.lib=true}}
+  if(tr=='g'){if(!tem('p',PREMIO[i][0]))add('p',...PREMIO[i]);if(i==3){novo.lib=!aberto;aberto=true;salva('titanium','1')}}
   const s=PATRO[tr].find(x=>!tem('s',x[0]));if(s)add('s',...s);
   const R=tr=='a'?RECADO.a[At.f?'f':'m'].map((q,j)=>[q,RECADO.a.t[j]]):RECADO[tr],m=R.map(x=>x.map(tx)).find(x=>!tem('m',x[0]));if(m)add('m',...m);
   return novo.length||novo.lib?Object.assign(novo,{i}):null;
