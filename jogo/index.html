@@ -76,6 +76,11 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
 .site{background:none;border:0;box-shadow:none;border-radius:6px;color:#fff;font:400 18px/1 var(--f);padding:2px 0 0;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none}
 #stop{justify-content:center;background:#111111b0;gap:14px}
 #end,#sea,#tor{position:fixed;z-index:5;justify-content:center;background:var(--ink)}
+#qV{background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 8px;flex:none}#qV h3{font:400 20px/1.15 var(--f);margin:0 0 7px;color:var(--y)}#qV p{font-size:13.500px;line-height:1.3;margin:7px 0 0!important;color:#dfe4ea}
+.vagas{display:flex;flex-wrap:wrap;gap:6px}.vagas>*{all:unset;box-sizing:border-box;width:46px;height:46px;border-radius:9px;display:grid;place-items:center;text-align:center;font:400 12px/1.05 var(--f);flex:none}.vagas button{background:#2b3a4d;cursor:pointer}.vagas button:focus-visible{outline:3px solid #fff}.vagas canvas{position:static!important;width:42px!important;height:39px!important;background:none!important;margin:0!important}.vagas .livre{border:2.500px dashed var(--y);color:var(--y)}.vagas .presa{background:#ffffff1c;color:#aab3bd}.vagas svg{width:20px;height:20px;fill:currentColor}
+#qV .mini>*{width:36px;height:36px;font-size:10px;border-width:2px}#qV .mini canvas{width:33px!important;height:31px!important}
+#vI .vagas{background:var(--ink);border-radius:10px;padding:16px;justify-content:center;gap:8px;margin-bottom:8px}#vI .vagas>*{width:54px;height:54px}
+[data-n]{position:relative}[data-n]::after{content:attr(data-n);position:absolute;top:-9px;right:-7px;min-width:25px;height:25px;box-sizing:border-box;padding:0 6px;border-radius:13px;background:#7a1fd0;color:#fff;font:700 14px/25px 'DM Sans',sans-serif;text-align:center}.abas [data-n]::after{top:-7px;right:-3px}
 #conv{position:fixed;z-index:5;justify-content:center;background:#7a1fd0}#vI canvas{position:static;display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px}#vA{font:400 30px/1.1 var(--f);color:#7a1fd0;margin:6px 0 2px!important}#vA:empty{display:none}#vS{margin-top:14px}#pre,#conq{position:fixed;z-index:5;justify-content:center;background:var(--y)}#conq{background:var(--ink)}
 #aviso{justify-content:center;background:#111111a0;z-index:4}#aviso .news{width:min(100%,340px);text-align:center}
 #aI{background:#8fcbe6;border-radius:10px}#aI canvas{position:static;display:block;width:150px;height:140px;margin:0 auto}#aE{margin:10px 0 12px!important}
@@ -309,7 +314,7 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
 <section class="ov" id="conq" aria-label="Coleção e conquistas">
   <article class="news">
     <div id="qA" class="abas quatro"><button data-k="a">Atleta</button><button data-k="c">Coleção</button><button data-k="b">Bens</button><button data-k="q">Conquistas</button></div>
-    <p id="qT"></p>
+    <p id="qT"></p><div id="qV" hidden></div>
     <ul id="qL" class="cq"></ul>
     <button class="go" id="qB">Voltar</button>
   </article>
@@ -877,7 +882,7 @@ setInterval(()=>{
   }
 },60);
 /* ---------- Fluxo ---------- */
-function show(id){for(const k of['intro','stop','end','sea','tor','sel','aviso','conv','pre','conq','loja','ten','dm','nome','rank','filme'])$(k).classList.toggle('on',k==id);if(id=='intro')document.body.classList.add('home')}
+function show(id){for(const k of['intro','stop','end','sea','tor','sel','aviso','conv','pre','conq','loja','ten','dm','nome','rank','filme'])$(k).classList.toggle('on',k==id);if(id=='intro')document.body.classList.add('home');selos()}
 /* Sai da home antes de montar o torneio: a altura do pulo depende do tamanho da quadra */
 const semHome=()=>{document.body.classList.remove('home');size()};
 function setup(saved){
@@ -1085,6 +1090,18 @@ let itens=ler('item')||{};
 /* A coleção é de cada atleta, em cada carreira: fica em C.col e some se a carreira recomeça */
 let armando=false;
 const jornada=()=>mode=='intro'&&!armando?carreira(At)||{}:C,colDe=c=>c&&c.col||{},vagas=c=>Math.min(COL.length,1+2*(c.ap||0)+(c.tour=='a'&&c.i>=7?1:0)),emUsos=(a,c)=>{c=c||jornada();return[].concat(itens[(a||At).id]||[]).filter(i=>colDe(c)[i]).slice(-vagas(c))},usa=id=>emUsos().includes(id);
+/* Espaços para colecionáveis: quantos estão livres com item parado na coleção, e quando abre o próximo */
+const sobra=(a,c)=>c&&c.tour?Math.max(0,Math.min(vagas(c),Object.keys(colDe(c)).length)-emUsos(a,c).length):0,
+ abreEm=c=>vagas(c)>=COL.length?'':c.tour!='a'?'quando você completar meia temporada na ATP':c.i<7?'depois de Roland Garros':'no fim desta temporada da ATP';
+function faixa(a,c,toca){
+  const E=document.createElement('div'),us=emUsos(a,c),vg=vagas(c);E.className='vagas'+(vg>7?' mini':'');
+  for(const id of us){const b=document.createElement(toca?'button':'div');b.append(quadro(()=>ouro(id,1)));if(toca){b.setAttribute('aria-label',`Tirar ${pOuro(id).n}`);b.onclick=()=>toca(id)}E.append(b)}
+  for(let i=us.length;i<vg;i++){const b=document.createElement('div');b.className='livre';b.textContent='Livre';E.append(b)}
+  if(vg<COL.length){const b=document.createElement('div');b.className='presa';b.innerHTML='<svg viewBox="0 0 24 24" aria-label="Espaço fechado"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z"/></svg>';E.append(b)}
+  return E;
+}
+/* Número roxo nos botões que levam à coleção */
+function selos(){const c=jornada(),n=c.tour?sobra(mode=='intro'?At:quem(c.at)||At,c):0;for(const k of['vcol','vconq','kQ','eQ','pQ','sQ']){const b=$(k);if(b)n?b.dataset.n=n:delete b.dataset.n}const t=$('qA').querySelector('[data-k=c]');n?t.dataset.n=n:delete t.dataset.n}
 const equipa=id=>{const l=emUsos();itens[At.id]=l.includes(id)?l.filter(i=>i!=id):[...l,id].slice(-vagas(jornada()));salva('item',JSON.stringify(itens));$('av').replaceChildren(rosto(C&&C.at==At.id?C:carreira(At)))};
 let seco=0;
 const sorteia=()=>{const f=COL.filter(c=>!colDe(C)[c.id]&&!segs.some(s=>s.items.some(b=>b.id==c.id&&b.on)));if(!f.length)return;if(Object.keys(colDe(C)).length&&seco<2&&Math.random()<.5){seco++;return}seco=0;return f[Math.random()*f.length|0].id};
@@ -1195,7 +1212,18 @@ const TIPO={p:'Lembrança',s:'Patrocínio',m:'Mensagem'};
 function item(c){const e=document.createElement('li');e.className=c.k;e.innerHTML='<small></small><b></b><span></span>';e.children[0].textContent=TIPO[c.k]+(c.v?`, ${money(c.v)}`:'');e.children[1].textContent=c.a+(c.x>1?` (${c.x}×)`:'');e.children[2].textContent=c.k=='m'?`“${c.b}”`:c.b;return e}
 const quadro=(f,k=2)=>pic(()=>at(30,28,f,.98),k);
 let premio=null,etapa=0,segue=null,t0=0,vis=null;
-const segueJogo=()=>{if((C.cv||[]).length)abreConvite(C.cv[0]);else after?close(after):go()};
+/* Espaço novo: para o jogo e avisa, uma vez por espaço, assim que houver item para pôr nele */
+function abreVaga(){
+  const vg=vagas(C),a=quem(C.at)||At,novo=vg-(C.vv||1);mode='convite';held=false;buf=0;$('toast').classList.remove('on');
+  const pinta=()=>{const q=sobra(a,C);$('vK').textContent='Colecionáveis';$('vH').textContent=`Agora você usa ${vg} ao mesmo tempo!`;$('vI').replaceChildren(faixa(a,C));
+    $('vT').textContent=q?`${novo>1?`Abriram ${novo} espaços`:'Abriu mais um espaço'} e os poderes se somam. Cabe${q>1?'m':''} mais ${q} da sua coleção.`:'Tudo em uso e os poderes somados. Pode voltar para a quadra.';
+    $('vA').textContent='';$('vS').textContent=q?'Escolher agora':'Continuar';$('vN').textContent='Depois';$('vN').hidden=!q};
+  const vai=()=>{$('vN').textContent='Recusar';depoisHub=null;C.vv=vg;guarda();segueJogo()};
+  pinta();trava($('vS'));trava($('vN'));show('conv');tone([523,784,1047,1319],.09);
+  $('vS').onclick=()=>{if(mode!='convite'||$('vS').disabled)return;wake();$('vS').blur();if(sobra(a,C)){depoisHub=pinta;conquistas('c')}else vai()};$('vN').onclick=()=>{if(mode!='convite'||$('vN').disabled)return;$('vN').blur();vai()};
+}
+let depoisHub=null;
+const segueJogo=()=>{if((C.cv||[]).length)abreConvite(C.cv[0]);else if(vagas(C)>(C.vv||1)&&sobra(quem(C.at)||At,C))abreVaga();else after?close(after):go()};
 /* ---------- Convites depois dos títulos: aceitar rende aura; recusar, não. C.cv guarda os que ainda não foram respondidos ---------- */
 const atrasados=tr=>tr=='g'?['nautico','golfe','central'].slice(0,Math.max(0,C.i-1)):['nautico','golfe','central','dupla','saque','romero'];
 const CONV={
@@ -1363,10 +1391,14 @@ function conquistas(k){
   if(k)abaQ=k;if(!noHub){const o=document.querySelector('.ov.on');voltaQ=o?o.id:'stop';noHub=true}const c=mode=='intro'?carreira(At)||{}:C,ac=colDe(c),us=emUsos(At,c),vg=c.tour?vagas(c):1,n=Object.keys(ac).length,l=c.conq||[],b=LOJA.filter(a=>(c.bens||[]).includes(a.id)),nome=curto(mode=='intro'?At:quem(c.at)||At);
   for(const x of $('qA').children)x.setAttribute('aria-pressed',x.dataset.k==abaQ);
   $('qL').className=abaQ=='c'?'ouros':'cq';
-  $('qT').hidden=abaQ=='a';
+  $('qT').hidden=abaQ=='a';$('qV').hidden=abaQ!='c'||!n||!c.tour;selos();
+  if(!$('qV').hidden){const q=vg-us.length,pa=sobra(At,c),h=document.createElement('h3'),p=document.createElement('p'),ab=abreEm(c);
+    h.textContent=vg==1?us.length?'1 espaço, em uso':'1 espaço livre: escolha um':pa?`Você pode usar mais ${pa} agora`:q?`Até ${vg} ao mesmo tempo. Falta achar mais itens`:`Todos os ${vg} espaços em uso`;
+    p.textContent=(pa?'Toque em Usar nos itens abaixo. ':us.length>=vg&&n>us.length?'Para trocar, toque em Trocar: sai o que está há mais tempo. ':'')+(ab?`O próximo espaço abre ${ab}.`:'');
+    $('qV').replaceChildren(h,faixa(At,c,id=>{equipa(id);conquistas();tone([440],.06)}),p)}
   if(abaQ=='a'){$('qL').className='cq perfil';$('qL').replaceChildren(...perfil(c,quem(c.at)||At))}
-  else if(abaQ=='c'){$('qT').textContent=n==COL.length?`${nome} completou a coleção. A liga inteira bate palma.`:`${nome} tem ${n} de ${COL.length} colecionáveis. ${vg>1?`Use até ${vg} ao mesmo tempo (${us.length} em uso).`:'Use um por vez.'} ${vg<COL.length?'Cada meia temporada na ATP libera mais um.':''}`;if(!n)$('qT').textContent=`${nome} ainda não achou nenhum dos ${COL.length}. Cada atleta faz a própria coleção, pegando os itens dourados.`;
-    $('qL').replaceChildren(...COL.slice().sort((x,y)=>(us.includes(y.id)?2:ac[y.id]||0)-(us.includes(x.id)?2:ac[x.id]||0)).map(x=>{const e=document.createElement('li'),t=ac[x.id];e.className=t?'':'falta';e.append(quadro(()=>t?ouro(x.id,1):x.d()));e.insertAdjacentHTML('beforeend',t?`<b>${x.n}</b><span>${PODER[x.id]}</span>`:'<b>Falta achar</b>');if(t){const b=document.createElement('button');const ja=us.includes(x.id);b.textContent=ja?'Em uso':'Usar';b.setAttribute('aria-pressed',ja);if(ja)e.className='uso';b.onclick=()=>{const y=$('qL').scrollTop;equipa(x.id);conquistas();$('qL').scrollTop=ja||vg>1?y:0;tone([660,880],.06)};e.append(b)}return e}))}
+  else if(abaQ=='c'){$('qT').textContent=n==COL.length?`${nome} completou a coleção. A liga inteira bate palma.`:`${nome} tem ${n} de ${COL.length} colecionáveis. `;if(!n)$('qT').textContent=`${nome} ainda não achou nenhum dos ${COL.length}. Cada atleta faz a própria coleção, pegando os itens dourados.`;
+    $('qL').replaceChildren(...COL.slice().sort((x,y)=>(us.includes(y.id)?2:ac[y.id]||0)-(us.includes(x.id)?2:ac[x.id]||0)).map(x=>{const e=document.createElement('li'),t=ac[x.id];e.className=t?'':'falta';e.append(quadro(()=>t?ouro(x.id,1):x.d()));e.insertAdjacentHTML('beforeend',t?`<b>${x.n}</b><span>${PODER[x.id]}</span>`:'<b>Falta achar</b>');if(t){const b=document.createElement('button');const ja=us.includes(x.id);b.textContent=ja?'Em uso':us.length<vg?'Usar':'Trocar';b.setAttribute('aria-pressed',ja);if(ja)e.className='uso';b.onclick=()=>{const y=$('qL').scrollTop;equipa(x.id);conquistas();$('qL').scrollTop=ja||vg>1?y:0;tone([660,880],.06)};e.append(b)}return e}))}
   else if(abaQ=='b'){$('qT').textContent=b.length?`${nome} tem ${b.length} ${b.length>1?'bens':'bem'} e ${money(c.money)} no bolso.`:`${nome} ainda não comprou nada. A loja abre no fim de cada torneio.`;
     $('qL').replaceChildren(...b.reverse().map(a=>{const e=document.createElement('li');e.className='bem';e.append(a.c=='r'?pic(()=>at(28,54,()=>person(comRaquete({...vestido(c),...a.o}),0),.56/(vestido(c).ly||1)),2):pic(()=>at(30,47,()=>a.d(),.56),2));e.insertAdjacentHTML('beforeend',`<div><b>${a.n}</b><span>${a.t}</span></div>`);if(a.c!='r'){const t=document.createElement('button'),d=destaqueDe(c,a.c)==a;t.className='go alt';t.textContent=d?'Em destaque':'Destacar';t.disabled=d;if(d)e.classList.add('sim');t.onclick=()=>{const y=$('qL').scrollTop;destaca(a);conquistas();$('qL').scrollTop=y};e.append(t)}return e}))}
   else{$('qT').textContent=l.length?`${nome} já tem ${l.length} ${l.length>1?'conquistas':'conquista'}.`:'Nenhuma ainda. Termine um torneio para ganhar a primeira.';$('qL').replaceChildren(...l.slice().reverse().map(item))}
@@ -1383,7 +1415,7 @@ function achou(id){
   /* vale já, mesmo que o torneio termine mal: entra também no ponto de volta */
   C.col={...C.col,[id]:1};{const p=t=>{try{const x=JSON.parse(t);if(x.at==C.at)x.col=C.col;return JSON.stringify(x)}catch(e){return t}};ini=p(ini);if(antes)antes=p(antes);grava()}
   const c=pOuro(id),n=Object.keys(C.col).length;
-  $('aviso').classList.add('ouro');$('aK').hidden=false;$('aI').replaceChildren(quadro(()=>ouro(id,1)));$('aH').textContent=c.n;$('aT').textContent=`${c.t} ${PODER[id]}.`;$('aU').hidden=false;$('aU').textContent=(l=>l.length<vagas(C)?l.length?'Usar também':'Usar agora':`Usar no lugar de ${pOuro(l[0]).n}`)(emUsos());trava($('aU'));$('aU').onclick=()=>{if($('aU').disabled||$('aB').disabled)return;equipa(id);saiAviso()};$('aE').textContent=n==COL.length?'Coleção completa!':`+150 aura. Coleção de ${curto(At)}: ${n} de ${COL.length}`;
+  $('aviso').classList.add('ouro');$('aK').hidden=false;$('aI').replaceChildren(quadro(()=>ouro(id,1)));$('aH').textContent=c.n;$('aT').textContent=`${c.t} ${PODER[id]}.`;$('aU').hidden=false;$('aU').textContent=(l=>l.length<vagas(C)?l.length?'Usar também':'Usar agora':`Usar no lugar de ${pOuro(l[0]).n}`)(emUsos());trava($('aU'));$('aU').onclick=()=>{if($('aU').disabled||$('aB').disabled)return;equipa(id);saiAviso()};$('aE').textContent=n==COL.length?'Coleção completa!':`+150 aura. Em uso: ${emUsos().length} de ${vagas(C)} ${vagas(C)>1?'espaços':'espaço'}`;
   tone([784,988,1175,1568,2093],.08);folga=1.8;paraAviso();
 }
 function saiAviso(){if(mode!='pop'||$('aB').disabled)return;wake();$('aB').blur();mode='run';if(folga){inv=Math.max(inv,folga);folga=0}show()}
@@ -2213,7 +2245,7 @@ addEventListener('keydown',e=>{
   if(e.code=='KeyP'||e.code=='Escape')if(noHub)$('qB').click();else mode=='pause'?resume():pause();
 });
 addEventListener('keyup',()=>held=false);
-$('play').onclick=()=>comNome(escolher);$('again').onclick=escolher;$('troca').onclick=escolher;$('joga').onclick=retomar;$('zera').onclick=()=>confirma($('zera'),'Começar do zero');$('segue').onclick=()=>comNome(retomar);if(REDE)$('vrk').hidden=$('vrk2').hidden=false;$('vrk').onclick=$('vrk2').onclick=verRank;$('rB').onclick=()=>show(vemR);$('rN').onclick=()=>{depois=null;abreNome()};$('nS').onclick=()=>fechaNome(1);$('nX').onclick=()=>eu?verRank():fechaNome(0);$('nI').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')fechaNome(1)};addEventListener('pointerdown',()=>toque=Date.now(),true);addEventListener('keydown',()=>toque=Date.now(),true);$('volta').onclick=()=>voltar(ini);$('refaz').onclick=()=>{if(mode=='card'&&!$('refaz').disabled){C=JSON.parse(antes);ini=antes;segue=()=>voltar(ini);premio?verPremio():segue()}};$('cont').onclick=resume;$('aB').onclick=saiAviso;$('pB').onclick=saiPremio;$('dC').onclick=saiPremio;$('dX').onclick=saiPremio;$('dB').onclick=amei;$('vconq').onclick=()=>conquistas('a');$('vcol').onclick=()=>conquistas('a');$('qB').onclick=()=>{noHub=false;show(voltaQ)};for(const k of['kQ','eQ','pQ','sQ'])$(k).onclick=()=>{wake();conquistas('a')};$('pV').onclick=abreLoja;$('lB').onclick=saiLoja;$('xB').onclick=saiCena;$('xC').onclick=pulaX;$('eB').onclick=()=>{if(mode=='over'&&premio&&!$('eB').disabled){wake();verPremio()}};for(const b of $('lT').children)b.onclick=()=>{$('lN').textContent='';loja(b.dataset.k);rola()};for(const b of $('qA').children)b.onclick=()=>conquistas(b.dataset.k);$('next').onclick=nextYear;$('nextT').onclick=nextT;
+$('play').onclick=()=>comNome(escolher);$('again').onclick=escolher;$('troca').onclick=escolher;$('joga').onclick=retomar;$('zera').onclick=()=>confirma($('zera'),'Começar do zero');$('segue').onclick=()=>comNome(retomar);if(REDE)$('vrk').hidden=$('vrk2').hidden=false;$('vrk').onclick=$('vrk2').onclick=verRank;$('rB').onclick=()=>show(vemR);$('rN').onclick=()=>{depois=null;abreNome()};$('nS').onclick=()=>fechaNome(1);$('nX').onclick=()=>eu?verRank():fechaNome(0);$('nI').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')fechaNome(1)};addEventListener('pointerdown',()=>toque=Date.now(),true);addEventListener('keydown',()=>toque=Date.now(),true);$('volta').onclick=()=>voltar(ini);$('refaz').onclick=()=>{if(mode=='card'&&!$('refaz').disabled){C=JSON.parse(antes);ini=antes;segue=()=>voltar(ini);premio?verPremio():segue()}};$('cont').onclick=resume;$('aB').onclick=saiAviso;$('pB').onclick=saiPremio;$('dC').onclick=saiPremio;$('dX').onclick=saiPremio;$('dB').onclick=amei;const hub=()=>{const c=jornada();conquistas(c.tour&&sobra(mode=='intro'?At:quem(c.at)||At,c)?'c':'a')};$('vconq').onclick=hub;$('vcol').onclick=hub;$('qB').onclick=()=>{noHub=false;if(depoisHub)depoisHub();show(voltaQ)};for(const k of['kQ','eQ','pQ','sQ'])$(k).onclick=()=>{wake();hub()};$('pV').onclick=abreLoja;$('lB').onclick=saiLoja;$('xB').onclick=saiCena;$('xC').onclick=pulaX;$('eB').onclick=()=>{if(mode=='over'&&premio&&!$('eB').disabled){wake();verPremio()}};for(const b of $('lT').children)b.onclick=()=>{$('lN').textContent='';loja(b.dataset.k);rola()};for(const b of $('qA').children)b.onclick=()=>conquistas(b.dataset.k);$('next').onclick=nextYear;$('nextT').onclick=nextT;
 $('pau').onclick=()=>{noHub=false;mode=='pause'?resume():pause();$('pau').blur()};
 $('snd').onclick=()=>{sound=!sound;wake();icons();$('snd').blur()};
 if(eu&&eu.n)setTimeout(()=>{if(mode=='intro')envia()},2500);
