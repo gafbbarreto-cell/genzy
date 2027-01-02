@@ -1554,11 +1554,26 @@ const visual=(c,a)=>{const v=vestido(c,a),d={};for(const k in v)if(v[k]!==a.o[k]
 const leVisual=t=>{const d={};try{const v=JSON.parse(t);for(const k in v){const x=v[k];if(!/^[a-zA-Z]{1,8}$/.test(k)||['ly','lx','h','prop','look'].includes(k))continue;if(k=='col'){const l=String(x).split('.').filter(pOuro);if(l.length)d.col=l.join('.')}else if(x===null||typeof x=='number'&&x>=0&&x<=60||typeof x=='string'&&/^#?[a-zA-Z0-9]{1,12}$/.test(x))d[k]=x}}catch(e){}return d};
 function marca(){
   const ordem=(a,b)=>auraR(b)-auraR(a)||b.nv-a.nv||b.slams-a.slams||b.tit-a.tit||(a.rk||99999)-(b.rk||99999),l=ATL.map(a=>[a,C&&C.at==a.id&&mode!='intro'?C:carreira(a)]).filter(x=>x[1]).map(([a,c])=>({at:a.id,nv:grau(c),tit:c.titles||0,slams:c.slams||0,rk:c.best<999||pro(c.tour)?c.best:0,des:c.des?c.des.v:0,col:Object.keys(colDe(c)).length,din:Math.round((c.money+(c.gasto||0))*1000),vei:(destaqueDe(c,'v')||{}).id||'',imo:(destaqueDe(c,'i')||{}).id||'',vis:JSON.stringify({...JSON.parse(visual(c,a)),aura:aura(c)})}));
-  if(eu.b)l.push(eu.b);l.sort(ordem);if(l[0])eu.b=l[0];
+  l.push(...(eu.top||[]),...(eu.b?[eu.b]:[]));l.sort(ordem);eu.top=l.filter((x,i)=>l.findIndex(y=>y.at==x.at)==i).slice(0,3);if(eu.top[0])eu.b=eu.top[0];
 }
+/* O 2º e o 3º atleta da pessoa viajam dentro do visual do 1º (j2 e j3), em texto curto: a planilha continua com uma linha por aparelho */
+const CAMPOS=['at','nv','tit','slams','rk','des','col','din','vei','imo'];
+function embala(x,look){let v={};try{v=JSON.parse(x.vis)}catch(e){}const au=auraR(x);delete v.aura;return[...CAMPOS.map(k=>String(x[k]??'').replace(/-/g,'.')),au,look?Object.entries(v).filter(([k])=>look>1||k!='col').map(([k,y])=>k+':'+(y??'')).join():''].join(':')}
+function desembala(t,nome){
+  const p=String(t).split(':'),n=i=>Math.max(0,Math.floor(Number(p[i]))||0),at=(p[0]||'').replace(/\./g,'-');if(!quem(at)||p.length<12)return null;
+  const v={};for(const q of p.slice(11).join(':').split(',')){const i=q.indexOf(':');if(i>0){const y=q.slice(i+1);v[q.slice(0,i)]=y===''?null:/^\d+(\.\d+)?$/.test(y)?Number(y):y}}
+  return{nome,atleta:at,nv:n(1),tit:n(2),slams:n(3),rk:n(4),des:n(5),col:n(6),din:p[7]===''?null:n(7),vei:p[8],imo:p[9],vis:JSON.stringify({...v,aura:n(10)})};
+}
+function visTodos(b,outros){
+  let o={};try{o=JSON.parse(b.vis)}catch(e){}
+  for(const[q,w]of[[2,2],[2,1],[1,1],[1,0],[0,0],[0,-1]]){const t=JSON.stringify({...o,...(outros[0]?{j2:embala(outros[0],q)}:{}),...(outros[1]&&w>=0?{j3:embala(outros[1],w)}:{})});if(t.length<700)return t}
+  return b.vis;
+}
+/* Cada linha da planilha vira até três cartões, um por atleta */
+function abre(x){let v={};try{v=JSON.parse(x.vis)}catch(e){}return[x,...[v.j2,v.j3].filter(Boolean).map(t=>desembala(t,x.nome)).filter(Boolean)]}
 function envia(saindo){
-  if(!REDE||!eu)return;marca();guardaEu();enviado=Date.now();const b=eu.b||{at:'',nv:0,tit:0,slams:0,rk:0,des:0},q=quem(b.at);
-  const f=new URLSearchParams({acao:'jogo',cod:eu.id,nome:eu.n||'',atleta:b.at,nv:b.nv,nivel:q?NIVEL[b.nv][0]:'',tit:b.tit,slams:b.slams,rk:b.rk||'',des:b.des,col:b.col||0,din:b.din||0,vei:b.vei||'',imo:b.imo||'',vis:b.vis||'',seg:Math.round(eu.t),dia:eu.d||'',hoje:Math.round(eu.h||0)});
+  if(!REDE||!eu)return;marca();guardaEu();enviado=Date.now();const tp=eu.top||[],b=tp.find(x=>x.din!=null)||tp[0]||{at:'',nv:0,tit:0,slams:0,rk:0,des:0},q=quem(b.at);
+  const f=new URLSearchParams({acao:'jogo',cod:eu.id,nome:eu.n||'',atleta:b.at,nv:b.nv,nivel:q?NIVEL[b.nv][0]:'',tit:b.tit,slams:b.slams,rk:b.rk||'',des:b.des,col:b.col||0,din:b.din||0,vei:b.vei||'',imo:b.imo||'',vis:b.vis?visTodos(b,tp.filter(x=>x!=b)):'',seg:Math.round(eu.t),dia:eu.d||'',hoje:Math.round(eu.h||0)});
   if(b.din==null)['din','vei','imo','vis'].forEach(k=>f.delete(k)); /* recorde de antes desta versão, de carreira já apagada */
   try{if(saindo&&navigator.sendBeacon)navigator.sendBeacon(PLAN,f);else fetch(PLAN,{method:'POST',mode:'no-cors',body:f,keepalive:true}).catch(()=>{})}catch(e){}
 }
@@ -1588,11 +1603,11 @@ function cartao(a,o,v,m){
   g.save();try{veste(d)}catch(e){g.restore();g.save();veste(a.o)}g.restore();g=was;return k;
 }
 function pintaRank(aviso){
-  const meu=x=>eu&&eu.n&&x.nome.toLowerCase()==eu.n.toLowerCase(),l=(listaR||[]).map(x=>{const b=eu&&eu.b;if(meu(x)&&b&&b.at==x.atleta&&b.din!=null&&b.nv>=x.nv&&b.tit>=x.tit)x={...x,...b};return{...x,aura:auraR(x)}}).sort((a,b)=>b.aura-a.aura),eumesmo=l.findIndex(meu);
-  $('rT').textContent=aviso||(eumesmo>=0?`${eu.n}, você está em ${eumesmo+1}º de ${l.length}.`:l.length?eu&&eu.n?'Seu nome entra quando você terminar um torneio.':'Coloque seu nome para entrar na disputa.':'Ninguém por aqui ainda. O 1º lugar está livre.');
+  const meu=x=>eu&&eu.n&&x.nome.toLowerCase()==eu.n.toLowerCase(),l=(listaR||[]).flatMap(x=>{const tp=eu&&eu.top||[],b=tp.find(y=>y.at==x.atleta);return meu(x)&&b&&b.din!=null&&b.nv>=x.nv&&b.tit>=x.tit?tp.map(y=>({...x,din:null,vei:'',imo:'',vis:'',...y,atleta:y.at})):abre(x)}).map(x=>({...x,aura:auraR(x)})).sort((a,b)=>b.aura-a.aura),meus=l.flatMap((x,i)=>meu(x)?[i+1]:[]),eumesmo=meus.length?meus[0]-1:-1;
+  $('rT').textContent=aviso||(eumesmo>=0?meus.length>1?`${eu.n}, seus atletas estão em ${meus.map(n=>n+'º').join(', ').replace(/, ([^,]*)$/,' e $1')} de ${l.length}.`:`${eu.n}, você está em ${meus[0]}º de ${l.length}.`:l.length?eu&&eu.n?'Seu nome entra quando você terminar um torneio.':'Coloque seu nome para entrar na disputa.':'Ninguém por aqui ainda. O 1º lugar está livre.');
   $('rL').replaceChildren(...l.map((x,i)=>{
     const a=quem(x.atleta);
-    const e=document.createElement('li'),n=NIVEL[Math.min(x.nv,NIVEL.length-1)][0],v=LOJA.find(y=>y.c=='v'&&y.id==x.vei),m=LOJA.find(y=>y.c=='i'&&y.id==x.imo);if(i==eumesmo)e.className='eu';
+    const e=document.createElement('li'),n=NIVEL[Math.min(x.nv,NIVEL.length-1)][0],v=LOJA.find(y=>y.c=='v'&&y.id==x.vei),m=LOJA.find(y=>y.c=='i'&&y.id==x.imo);if(meu(x))e.className='eu';
     e.innerHTML='<i></i><div><b></b><span></span></div><em></em>';e.children[0].textContent=i+1;e.querySelector('b').textContent=x.nome;e.querySelector('span').textContent=n+(a?`, com ${curto(a)}`:'');e.children[2].innerHTML=`<b>${num(x.aura)}</b>aura`;
     if(a)e.append(cartao(a,leVisual(x.vis),v,m));
     const d=document.createElement('dl'),L=[['Melhor ranking',x.rk?`${num(x.rk)}º do mundo`:'Ainda sem ranking'],['Títulos',`${num(x.tit)}${x.slams?`, com ${x.slams} Grand Slam${x.slams>1?'s':''}`:''}`]];
