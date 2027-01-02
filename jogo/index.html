@@ -734,7 +734,7 @@ function trilha(s,df){
   if(V.length>5&&querDes()){const l=V.slice(1,-2).filter(a=>!pega.has(a)&&a.ap>90),j=l[Math.random()*l.length|0];if(j){pega.add(j);s.items.push({...em(j,j.top,56),k:'des'})}}
   if(cq){const l=V.slice(0,-1).filter(a=>!pega.has(a)).sort((a,b)=>b.ap-a.ap),j=l[Math.random()*Math.min(3,l.length)|0];if(j){pega.add(j);s.items.push({...em(j,j.top,56),k:'col',id:cq})}}
   /* poder: raro, sempre na primeira parte do torneio para dar tempo de aproveitar */
-  if(V.length>6&&querPoder()){const l=V.slice(1,Math.ceil(V.length*.62)).filter(a=>!pega.has(a)&&a.ap>70),j=l[Math.random()*l.length|0];if(j){pega.add(j);semPw=0;ultPw=mix(Object.keys(PWR).filter(k=>k!=ultPw))[0];s.items.push({...em(j,j.top,56),k:'pw',id:ultPw})}}
+  if(V.length>2&&querPoder()){const l=V.slice(V.length>6?1:0,Math.ceil(V.length*.7)).filter(a=>!pega.has(a)&&a.ap>45),j=l[Math.random()*l.length|0],c0=V.slice(0,Math.max(1,Math.ceil(V.length*.7))),r=c0[Math.random()*c0.length|0];if(j||r){if(j)pega.add(j);semPw=0;ultPw=mix(Object.keys(PWR).filter(k=>k!=ultPw))[0];s.items.push({...(j?em(j,j.top,56):em(r,.03,34)),k:'pw',id:ultPw})}}
   /* barra de ouro: em um a cada três torneios, no alto de um pulo grande */
   if(Math.random()<.34){const l=V.slice(0,-1).filter(a=>!pega.has(a)).sort((a,b)=>b.ap-a.ap),j=l[Math.random()*Math.min(3,l.length)|0];if(j){pega.add(j);s.items.push({...em(j,j.top,58),k:'ou'})}}
   let rq=usa('taqueira')?2:Math.random()<.6?1:0;
@@ -1809,7 +1809,7 @@ function pause(){if(mode=='run'){mode='pause';held=false;show('stop');icons()}}
 function resume(){if(mode=='pause'){wake();mode='run';show();icons();$('cont').blur()}}
 /* ---------- Poderes: estrela (imbatível), raio (tudo mini) e laser ---------- */
 const PWR={estrela:{n:'Estrela dourada',t:'Imbatível! Atropele tudo e ganhe aura.',b:'IMBATÍVEL',c:'#ffd23c',d:7},raio:{n:'Raio encolhedor',t:'Tudo ficou mini, até os gigantes.',b:'TUDO MINI',c:'#3ec6e0',d:9},laser:{n:'Arminha de laser',t:'Atira sozinha. Só cuide dos buracos.',b:'LASER',c:'#4dff6a',d:7}};
-function querPoder(){semPw++;return Math.random()<.1+.05*semPw}
+function querPoder(){semPw++;return Math.random()<.08+.1*semPw}
 const mini=()=>PW&&PW.k=='raio';
 function ganhaPoder(id){const p=PWR[id];PW={k:id,t:p.d,d:p.d,x:0,q:0};tiros=[];toast(p.n,p.t,1900);tone(id=='estrela'?[523,659,784,1047,1319,1568]:id=='raio'?[1568,1175,784,523,262]:[220,440,880,1760],.07,'square',.07);if(!calm)for(let i=0;i<26;i++)fx.push({x:HX+rnd(-10,20),y:GY-y-40,vx:rnd(-260,260),vy:rnd(-320,120),l:rnd(.4,.9),c:[p.c,'#fff'][i%2],s:rnd(4,9),g:400})}
 /* Some com o obstáculo. Só a estrela rende aura */
