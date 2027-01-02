@@ -81,6 +81,7 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
 #qV .mini>*{width:36px;height:36px;font-size:10px;border-width:2px}#qV .mini canvas{width:33px!important;height:31px!important}
 #vI .vagas{background:var(--ink);border-radius:10px;padding:16px;justify-content:center;gap:8px;margin-bottom:8px}#vI .vagas>*{width:54px;height:54px}
 [data-n]{position:relative}[data-n]::after{content:attr(data-n);position:absolute;top:-9px;right:-7px;min-width:25px;height:25px;box-sizing:border-box;padding:0 6px;border-radius:13px;background:#7a1fd0;color:#fff;font:700 14px/25px 'DM Sans',sans-serif;text-align:center}.abas [data-n]::after{top:-7px;right:-3px}
+#kB.esp>b,#kB.esp>span{display:none}
 #conv{position:fixed;z-index:5;justify-content:center;background:#7a1fd0}#vI canvas{position:static;display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px}#vA{font:400 30px/1.1 var(--f);color:#7a1fd0;margin:6px 0 2px!important}#vA:empty{display:none}#vS{margin-top:14px}#pre,#conq{position:fixed;z-index:5;justify-content:center;background:var(--y)}#conq{background:var(--ink)}
 #aviso{justify-content:center;background:#111111a0;z-index:4}#aviso .news{width:min(100%,340px);text-align:center}
 #aI{background:#8fcbe6;border-radius:10px}#aI canvas{position:static;display:block;width:150px;height:140px;margin:0 auto}#aE{margin:10px 0 12px!important}
@@ -324,7 +325,7 @@ h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:.03em .16em
     <p class="where" id="kW"></p>
     <div id="kTop"><h2 id="kH"></h2><div id="kI"></div></div>
     <p id="kP" class="tag" hidden></p>
-    <p id="kB"><b></b> pontos<em id="kA"></em></p>
+    <p id="kB"><b></b> <span>pontos</span><em id="kA"></em></p>
     <ul id="kF"></ul>
     <ul id="kO"></ul>
     <p id="kT"></p>
@@ -439,6 +440,12 @@ const BOSS={
  gelo:{n:'Homem de Gelo',k:.66,o:{skin:PELE[0],hc:'#f0e6c0',hair:'short',shade:1,top:'#a9dcef',sh:'#fff',sock:'#fff',shoe:'#a9dcef',rq:'#dff5fd'}},
  lorde:{n:'Lorde Voleio',k:.66,o:{skin:PELE[0],hc:'#6b4a34',hair:'wavy',stache:1,top:'#fff',collar:'#5b3a86',zip:1,sh:'#fff',sock:'#fff',shoe:'#fff',rq:'#9a6a3a'}},
  ace:{n:'Rei do Ace',k:.74,o:{skin:PELE[3],hc:'#1f1712',cap:'#6b2fb0',top:'#6b2fb0',tank:1,sh:PRETO,wrist:'#fff',sock:'#fff',shoe:'#e2f04a',rq:'#e2f04a'}},
+  borg:{n:'Bjorn Borgonha',k:.68,d:'Rei do gelo desde 1976. Segure o pulo até o alto.',o:{skin:PELE[0],hc:'#e3c77a',hair:'long',beard:'full',band:'#c8202c',top:'#fff',trim:'#c8202c',collar:'#1d3a63',sh:'#fff',wrist:'#c8202c',sock:'#fff',shoe:'#fff',rq:'#8a5a2c'}},
+ mcenroe:{n:'John McEnrolado',k:.74,d:'Discutiu com o juiz, com a rede e com você. Pule cedo e segure até o alto.',o:{skin:PELE[0],hc:'#6b4327',hair:'curl',band:'#e2382c',mad:1,top:'#f4f4f2',trim:'#2459b8',sh:'#2459b8',wrist:'#e2382c',sock:'#fff',shoe:'#fff',rq:'#8a5a2c'}},
+ pete:{n:'Pete Sampaio',k:.66,d:'Saca, sobe e vai embora. Segure o pulo um pouco antes.',o:{skin:PELE[2],hc:'#1f1712',hair:'curl',top:'#fff',collar:'#1d3a63',sh:'#fff',sock:'#fff',shoe:'#fff',rq:'#1c1f24'}},
+ andre:{n:'André Agachado',k:.62,d:'Devolve até o que você ainda não sacou. Segure o pulo até o alto.',o:{skin:PELE[1],hc:'#5a3b26',hair:'bald',beard:'full',band:'#ff4d8d',top:'#23242a',trim:'#ff4d8d',sh:'#5b87c9',sock:'#fff',shoe:'#23242a',rq:'#e2f04a'}},
+ grave:{n:'Steffi Grave',k:.68,d:'Ninguém escapa daquela direita. Segure o pulo um pouco antes.',o:{skin:PELE[0],hc:'#e7c873',hair:'pony',top:'#fff',trim:'#ffc93a',sh:'#fff',skirt:1,sock:'#fff',shoe:'#fff',rq:'#c8202c'}},
+ guga:{n:'Guga Quer-Ter',k:.78,d:'Desenhou um coração no saibro e parou bem no meio dele. Pule cedo e segure até o alto.',o:{skin:PELE[1],hc:'#6b4327',hair:'curl',smile:1,band:'#2459b8',top:'#2459b8',collar:'#ffd23c',trim:'#ffd23c',sh:'#ffd23c',sock:'#fff',shoe:'#2459b8',rq:'#ffd23c'}},
  topspin:{n:'Mestre Topspin',k:.7,o:{skin:PELE[2],hc:'#241a15',hair:'long',band:'#fff',top:'#1f9e5a',tank:1,sh:'#fff',sock:'#fff',shoe:'#1f9e5a',rq:'#ff7a2c'}}
 };
 /* Do Interclubes em diante, paródias: bn é o nome no torneio; a cor da camisa varia com ele */
@@ -472,9 +479,13 @@ const CAT={
  gs:{n:'Grand Slam',seg:46,sets:3,p:[10,50,100,200,400,800,1300,2000],m:[50,75,110,175,300,550,1050,2000]},
  m:{n:'Masters 1000',seg:33,sets:2,p:[10,50,100,200,400,650,1000],m:[18,30,52,95,170,310,550]},
  q:{n:'ATP 500',seg:29,sets:2,p:[0,50,100,200,330,500],m:[9,18,32,65,120,225]},
+ ed:{n:'Torneio especial',seg:40,sets:3,p:[0,0,0,0,0],v:1600,m:[200,450,900,1600,3000]},
+ el:{n:'Torneio especial',seg:42,sets:3,p:[0,0,0,0,0],v:1650,m:[250,500,1000,1800,3500]},
+ ek:{n:'Torneio especial',seg:52,sets:4,p:[0,0,0,0],v:1900,m:[500,1000,2500,6000]},
+ eh:{n:'Torneio especial',seg:46,sets:3,p:[0,0,0,0,0],v:1700,m:[300,600,1200,2200,4500]},
  f:{n:'só os 8 melhores',seg:36,sets:2,p:[0,200,400,600,1000,1500],m:[165,350,550,800,1500,2500]}
 };
-const NOTA={f1:.03,g0:.005,g1:.01,g2:.015,g3:.02,i1:.04,i2:.06,c50:.1,c75:.15,c100:.2,c125:.3,q:2,m:4,gs:7.5,f:10}; /* valor de cada nota, em mil dólares */
+const NOTA={f1:.03,g0:.005,g1:.01,g2:.015,g3:.02,i1:.04,i2:.06,c50:.1,c75:.15,c100:.2,c125:.3,q:2,m:4,gs:7.5,f:10,ed:12,el:24,ek:18,eh:15}; /* valor de cada nota, em mil dólares */
 const COND={vento:['Ventania','As rajadas mudam o ritmo da corrida'],chuva:['Chuva','Quadra molhada: o pulo sai mais baixo']};
 const SURF={
  terrao:{c:'#80501f',d:'#573411',a:'#c18d52',b:'#a97638',n:'terrão batido'},
@@ -482,6 +493,8 @@ const SURF={
  dura:{c:'#1d5c9e',d:'#123f70',a:'#2f79c4',b:'#4b9a86',n:'quadra dura'},
  saibro:{c:'#a8441f',d:'#742b12',a:'#cf6236',b:'#b9502a',n:'saibro'},
  grama:{c:'#2b6e37',d:'#1a4a24',a:'#5aa84b',b:'#4b963f',n:'grama'},
+ preta:{c:'#23272f',d:'#0d0f13',a:'#434954',b:'#30353e',n:'quadra preta'},
+ real:{c:'#1b5743',d:'#0c2e24',a:'#2a8a68',b:'#1f6e53',n:'quadra real'},
  indoor:{c:'#5a3a86',d:'#3b2460',a:'#3f6fc0',b:'#6a4a9c',n:'quadra coberta'}
 };
 /* A escada da GEN ZY: só o título sobe de taça. b = gigante da final */
@@ -532,8 +545,18 @@ const ATP=[
  {n:'US Open',bn:'Novak Djokoringa',b:'ace',em:'em Nova York',w:'NEW YORK',c:'gs',s:'dura',sky:['#241c4d','#a2558a'],far:'city',fc:'#40336e',mk:'empire',night:1},
  {n:'Xangai',bn:'Sascha Zé Verev',b:'topspin',em:'em Xangai',w:'SHANGHAI',c:'m',s:'dura',sky:['#3a2160','#ee7f7a'],far:'city',fc:'#67407c',mk:'pearl',night:1},
  {n:'Paris Masters',bn:'Holger Runido',b:'gelo',em:'em Paris',w:'PARIS',c:'m',s:'indoor',sky:['#1b1840','#5b4a94'],far:'city',fc:'#38306b',mk:'eiffel',night:1},
- {n:'ATP Finals',b:'fonseck',b2:'topspin',bn2:'Rafa Rodar',em:'em Turim',w:'TORINO',c:'f',s:'indoor',sky:['#17234f','#6a86c4'],far:'sierra',fc:'#42558f',mk:'mole',night:1}
+ {n:'ATP Finals',b:'fonseck',b2:'topspin',bn2:'Rafa Rodar',em:'em Turim',w:'TORINO',c:'f',s:'indoor',sky:['#17234f','#6a86c4'],far:'sierra',fc:'#42558f',mk:'mole',night:1},
+ /* Especiais de fim de ano: bs = gigantes do caminho, na ordem; au = aura do título; não contam pontos */
+ {n:'Davis Cup',esp:1,au:500,cor:'#ffd23c',b:'gelo',bn:'Jannik Sineta',bs:[['topspin','Hubert Hurkapaz'],['ace','Frances Tiafofo'],['gelo','Jannik Sineta']],em:'na Davis Cup',w:'DAVIS CUP',c:'ed',s:'dura',sky:['#1f8f5a','#ffe98a'],far:'city',fc:'#4f9f78',mk:'davis',tor:['#ffd23c','#ffd23c','#1f9e5a','#1f9e5a','#2459b8','#fff'],veste:{top:'#ffd23c',collar:'#1f9e5a',trim:'#1f9e5a',sh:'#2459b8',sock:'#fff'},
+  h:'O Brasil chamou!',t:'Você veste a amarelinha e enfrenta três gigantes: Polônia, Estados Unidos e Itália.'},
+ {n:'Laver Cup',esp:1,au:600,cor:'#8b93a1',b:'mcenroe',bs:[['lorde','Alexandre Bublê'],['muralha','Félix Auge-Alcinha'],['borg'],['mcenroe']],em:'na Laver Cup',w:'LAVER CUP',c:'el',s:'preta',sky:['#0f1a3d','#a3243a'],far:'city',fc:'#2a2f4a',mk:'laver',night:1,tor:['#2459b8','#2459b8','#c8202c','#c8202c','#dfe4ea','#16202b'],
+  h:'Time Europa contra Time Mundo.',t:'Quadra preta, quatro gigantes e cada nota vale o dobro. Os dois capitães vieram jogar.'},
+ {n:'Six Kings Slam',esp:1,au:1000,cor:'#e0b84a',b:'ace',bn:'Novak Djokoringa',bs:[['toro','Rafa Nadalto'],['gelo','Holger Runido'],['topspin','Carlitos Alcatraz'],['ace','Daniil Medveloz'],['gelo','Jannik Sineta'],['ace','Novak Djokoringa']],rei:1,ouro:3,em:'no Six Kings Slam',w:'SIX KINGS SLAM',c:'ek',s:'real',sky:['#14102b','#b07a2c'],far:'hills',fc:'#5a4430',mk:'reis',night:1,tor:['#fff','#fff','#e0b84a','#f4ead0','#8a6a2c','#1b5743'],
+  h:'Seis reis, uma coroa.',t:'São seis gigantes coroados no mesmo torneio. Em troca, chove barra de ouro e paga o maior prêmio do jogo.'},
+ {n:'Legends Exhibition',esp:1,au:800,cor:'#c9b48a',b:'guga',bs:[['pete'],['andre'],['grave'],['guga']],velho:1,em:'na Legends Exhibition',w:'LEGENDS',c:'eh',s:'grama',sky:['#cdbb94','#f4ecd6'],far:'hills',fc:'#a99a78',mk:'fama',tor:['#f4f1e6','#d9cdb0','#8a7a5c','#fff','#b9a888','#4a4030'],
+  h:'As lendas voltaram.',t:'Quatro gigantes de outra época, em filme antigo. Eles jogam no tempo deles, e o tempo deles é rápido.'}
 ];
+const giganteE=(t,i)=>{const[id,bn]=t.bs[i],o=gigante(id,bn);if(t.rei)o.look={...o.look,coroa:1,cap:null};return o};
 const TOUR={g:GZ,f:FOUR,i:INTER,c:ROOTS,a:ATP},CORTE=200;let T=GZ;
 const RK=[[0,900],[100,480],[200,340],[300,255],[400,200],[600,150],[900,105],[1500,72],[2500,46],[4000,28],[6000,17],[8000,10],[10000,7],[12000,4],[13500,3],[14500,2],[15500,1]];
 const rankOf=p=>{if(p>=15500)return 1;let i=1;while(RK[i][0]<=p)i++;const[a,x]=RK[i-1],[b,y]=RK[i];return Math.max(2,Math.round(Math.exp(Math.log(x)+(Math.log(y)-Math.log(x))*(p-a)/(b-a))))};
@@ -648,7 +671,7 @@ function addSeg(novo){
     if(i>=T.length){i=0;year++}
     if(skip)last.noFinals=true;
   }
-  const count={g:i-3,f:.1+i*.12,i:.5+i*.5,c:2+i,a:9+13*(C.ap||0)+i}[C.tour],t=T[i],cat=CAT[t.c],df=1-Math.exp(-count/12),leve=C.tour=='g'?[.78,.85,.91,.96][i]:1,lento=C.tour=='a'?[.87,.87,.91,.96][C.ap||0]||1:.92,sp=leve*lento*Math.min(880,395+300*(1-Math.exp(-count/17))+count*2.6); /* leve: as taças começam mais devagar e mais vazias */
+  const count={g:i-3,f:.1+i*.12,i:.5+i*.5,c:2+i,a:9+13*(C.ap||0)+i+(T[i].esp?6:0)}[C.tour],t=T[i],cat=CAT[t.c],df=1-Math.exp(-count/12),leve=C.tour=='g'?[.78,.85,.91,.96][i]:1,lento=C.tour=='a'?([.87,.87,.91,.96][C.ap||0]||1)*(t.esp?1.04:1):.92,sp=leve*lento*Math.min(880,395+300*(1-Math.exp(-count/17))+count*2.6); /* leve: as taças começam mais devagar e mais vazias */
   const f=1+.38*(1-Math.exp(-count/15)),gs=(1.42-.36*df-Math.min(.08,count*.002))/f*(1+(1-leve)*1.3),z=Math.max(44,sp*.098),n=cat.p.length-1;
   const K=Math.round(cat.seg/gs),x0=last?last.x1:d-HX-400,lead=last?sp*1.7:HX+400+sp*2.4;
   const cond=C.tour=='f'?(t.cond&&Math.random()<.6?t.cond:''):count<1?'':t.n=='Wimbledon'?'chuva':t.s=='indoor'?'':Math.random()<.28?['vento','chuva'][Math.random()*2|0]:'';
@@ -656,7 +679,7 @@ function addSeg(novo){
   const pull=()=>{if(!bag.length)bag=mix(C.tour=='g'?POOL_G.filter(k=>i>1||k!='lesao'):C.tour=='f'?[...POOL_G,'raquete','irriga','smash','tecnico','chuveiro']:C.tour=='i'?[...POOL_I]:C.tour=='c'?[...POOL_C]:Object.keys(OB).filter(k=>!SO_C.includes(k)&&k!='buraco'&&!OB[k].so&&(!OB[k].c||k=='foto')).concat(count>14?['lesao']:[],count>24?['fiscal','furia']:[],count>36?['jato','craque']:[]));return bag.pop()};
   const loc=Object.keys(OB).find(k=>(OB[k].c||[]).includes(t.n)),lk=[2+(Math.random()*(K/2-3)|0),(K/2|0)+(Math.random()*(K/2-3)|0)];
   /* o gigante aparece na final e, menos na Marley, também no meio do caminho */
-  const enc=C.tour=='g'&&!i?[]:t.b=='romero'||C.tour=='a'?[Math.round(K*.36),Math.round(K*.68)]:[Math.round(K*.55)];
+  const enc=t.bs?t.bs.slice(1).map((_,j,a)=>Math.round(K*(.17+(a.length>1?.63/(a.length-1):0)*j))):C.tour=='g'&&!i?[]:t.b=='romero'||C.tour=='a'?[Math.round(K*.36),Math.round(K*.68)]:[Math.round(K*.55)];
   const fila=C.tour=='g'?rodizio(i,enc.length+1):null;if(fila)s.rival=gigante(fila[fila.length-1],null,ALTURA[i]).n;let gi=0;
   let furo=false,x=x0+lead;
   for(let k=0;k<K;k++){
@@ -664,7 +687,7 @@ function addSeg(novo){
     let type=fim||enc.includes(k)?'boss':!last&&!k?(C.tour=='g'?'sagui':'caramelo'):lk.includes(k)&&loc?loc:null;
     if(!type&&k&&count>-3&&!furo&&Math.random()<.1+.2*df)type='buraco';
     if(!type)type=pull();
-    const o=type=='boss'?fila?gigante(fila[gi++],null,ALTURA[i]):C.tour=='f'&&!fim?gigante(['paulao','tomate','macaco','messias'][(i+year+1)%4]):t.b2&&!fim?gigante(t.b2,t.bn2):gigante(t.b,t.bn):OB[type],two=!o.air&&!o.hole&&!o.boss&&o.w<=36&&count>1&&Math.random()<.15+.4*df,tri=two&&count>9&&Math.random()<.4,m=tri?2:two?1:0;
+    const o=type=='boss'?t.bs?giganteE(t,fim?t.bs.length-1:gi++):fila?gigante(fila[gi++],null,ALTURA[i]):C.tour=='f'&&!fim?gigante(['paulao','tomate','macaco','messias'][(i+year+1)%4]):t.b2&&!fim?gigante(t.b2,t.bn2):gigante(t.b,t.bn):OB[type],two=!o.air&&!o.hole&&!o.boss&&o.w<=36&&count>1&&Math.random()<.15+.4*df,tri=two&&count>9&&Math.random()<.4,m=tri?2:two?1:0;
     furo=type=='buraco';if(o.boss)x+=v*gs*.8;
     const w=furo?Math.max(64,v/f*rnd(.17,.2+.12*df)):0,e=furo?w/2-9:o.w/2+11;
     s.obs.push({type,o,x,w,y:o.y||0,hit:false,seed:Math.random()*9,L:x-e-(o.sw?o.h*.62:0),R:x+m*z+e});
@@ -736,7 +759,7 @@ function trilha(s,df){
   /* poder: raro, sempre na primeira parte do torneio para dar tempo de aproveitar */
   if(V.length>2&&querPoder()){const l=V.slice(V.length>6?1:0,Math.ceil(V.length*.7)).filter(a=>!pega.has(a)&&a.ap>45),j=l[Math.random()*l.length|0],c0=V.slice(0,Math.max(1,Math.ceil(V.length*.7))),r=c0[Math.random()*c0.length|0];if(j||r){if(j)pega.add(j);semPw=0;ultPw=mix(Object.keys(PWR).filter(k=>k!=ultPw))[0];s.items.push({...(j?em(j,j.top,56):em(r,.03,34)),k:'pw',id:ultPw})}}
   /* barra de ouro: em um a cada três torneios, no alto de um pulo grande */
-  if(Math.random()<.34){const l=V.slice(0,-1).filter(a=>!pega.has(a)).sort((a,b)=>b.ap-a.ap),j=l[Math.random()*Math.min(3,l.length)|0];if(j){pega.add(j);s.items.push({...em(j,j.top,58),k:'ou'})}}
+  for(let nO=s.t.ouro||(Math.random()<.34?1:0);nO>0;nO--){const l=V.slice(0,-1).filter(a=>!pega.has(a)).sort((a,b)=>b.ap-a.ap),j=l[Math.random()*Math.min(3,l.length)|0];if(j){pega.add(j);s.items.push({...em(j,j.top,58),k:'ou'})}}
   let rq=usa('taqueira')?2:Math.random()<.6?1:0;
   for(const j of mix(V.slice(0,-1).filter(a=>!pega.has(a)))){
     if(rq){rq--;s.items.push({...em(j,j.top,55),k:'rk'});continue}
@@ -761,7 +784,7 @@ function enter(s){PW=null;tiros=[];
     const q=C.sea,win=old.got==old.n,p=old.cat.p[old.got],m=old.cat.m[old.got]*(usa('coroa')?1.5:1)*cresce(),tr=C.tour,p0=pts(),r0=pro(tr)?rankOf(p0):0;
     C.slots[old.i]=p;C.res[old.i]=win?2:1;C.money+=m;C.tot+=p;
     premio=ganha(win,old);sobe1(win,old,tr);$('av').replaceChildren(rosto(C));
-    if(win){q.won.push(old.t.n);C.titles++;if(old.t.c=='gs')C.slams++}
+    if(win){q.won.push(old.t.n);C.titles++;if(old.t.c=='gs')C.slams++;if(old.t.esp)C.ea=(C.ea||0)+old.t.au}
     if(old.noFinals)C.slots[12]=0;
     const r1=pro(tr)?rankOf(pts()):0;if(!C.cv)C.cv=atrasados(tr);if(win&&tr=='g'&&old.i)C.cv=[['nautico','golfe','central'][old.i-1],...C.cv];if(win&&tr=='f'){C.fw=(C.fw||0)+1;C.cv=[['dupla','saque','romero'][(C.fw-1)%3],...C.cv];C.cv=[...new Set(C.cv)]}C.rs=0;if(win&&tr!='g'&&C.money>=1&&(C.bl?C.bl<2&&C.titles-C.bt>=6:tr!='f'||C.fw>1)){C.bl=(C.bl||0)+1;C.bt=C.titles;C.cv=[...C.cv.filter(x=>x!='balada'),'balada']}let mud='',tag='';
     if(tr=='g')tag=win?old.i<3?`Subiu para a ${T[old.i+1].n}!`:'Passou por todas as taças!':old.wo?tx(old.wo):old.got==old.n-1?'Faltou pegar o troféu na final':'Só o título sobe de taça';
@@ -772,6 +795,7 @@ function enter(s){PW=null;tiros=[];
     else if(tr=='f'&&pts()>=METAF&&p0<METAF)tag='Vaga no Interclubes garantida!';
     else if(tr=='i'&&pts()>=META&&p0<META)tag='Vaga no Challenger garantida!';
     else if(old.wo)tag=tx(old.wo);
+    else if(old.t.esp)tag=win?`Título especial: +${old.t.au} aura!`:'';
     else if(old.noFinals)tag='Fora do top 8: sem vaga no ATP Finals';
     if(r1)C.best=Math.min(C.best,r1);after=null;
     if(tr=='g'&&!win){segs.length=segs.indexOf(old)+1;addSeg('mesmo');cur=s=segs[segs.length-1];C.re=(C.re||0)+1}
@@ -780,7 +804,7 @@ function enter(s){PW=null;tiros=[];
       const P=pts(),nt=tr=='g'?'f':tr=='f'?(P>=METAF?'i':'f'):tr=='i'?(P>=META?'c':'i'):r1<=CORTE?'a':'c';
       if(nt!=tr){
         mud=nt=='c'&&tr=='a'?'cai':'sobe';C.tour=nt;T=TOUR[nt];bag=[];
-        C.slots=T.map((_,i)=>nt=='i'||nt=='f'?0:tr=='i'?8:Math.floor(P/T.length)+(i<P%T.length?1:0));
+        const nT=T.filter(x=>!x.esp).length;C.slots=T.map((_,i)=>nt=='i'||nt=='f'||i>=nT?0:tr=='i'?8:Math.floor(P/nT)+(i<P%nT?1:0));
       }else{if(nt!='a')mud='fica';if(nt=='i'||nt=='f')C.slots=T.map(()=>0)}
       segs.length=segs.indexOf(old)+1;addSeg(true);cur=s=segs[segs.length-1];
       C.res=T.map(()=>-1);
@@ -808,8 +832,9 @@ function ticket(old,s,x){
   $('kI').replaceChildren(...(x.win?[pic(()=>at(30,54,()=>trofeu(),1.25))]:[]));
   $('kP').textContent=x.tag;$('kP').hidden=!x.tag;
   $('kB').firstChild.textContent='+'+num(x.p);{const q=C.au0==null?0:aura(C)-C.au0;$('kA').textContent=`+${num(q)} aura`;$('kA').hidden=q<=0}
+  $('kB').hidden=!!old.t.esp&&$('kA').hidden;$('kB').classList.toggle('esp',!!old.t.esp);
   $('tor').classList.toggle('win',!!x.win);
-  lista('kF',[old.t.cat?['Categoria',x.win&&old.i<3?`${old.t.cat} → ${GZ[old.i+1].cat}`:old.t.cat]:!x.r1?[old.t.est?'Four Seasons':'Interclubes',`${after?after.P:pts()} de ${old.t.est?METAF:META} pontos`]:['Ranking',`${x.r0}º → ${x.r1}º`],['Premiação',money(x.m)]]);
+  lista('kF',[old.t.cat?['Categoria',x.win&&old.i<3?`${old.t.cat} → ${GZ[old.i+1].cat}`:old.t.cat]:!x.r1?[old.t.est?'Four Seasons':'Interclubes',`${after?after.P:pts()} de ${old.t.est?METAF:META} pontos`]:old.t.esp?['Ranking','não conta pontos']:['Ranking',`${x.r0}º → ${x.r1}º`],['Premiação',money(x.m)]]);
   $('kO').replaceChildren(...[
     [()=>ballAt(30,30),`${got} de ${nb}`,'bolinhas',got],
     [()=>at(30,52,()=>trofeu()),x.win?'1':'0','troféu',x.win],
@@ -954,7 +979,11 @@ const LEMB={
  'US Open':[['Seu nome na Times Square','Sete segundos. Estava lindo.'],[['Hot dog de 18 dólares','A mostarda era à parte.']]],
  'Xangai':[['Jantar no alto da torre','Giratório, igual ao seu forehand.'],[['Panda de chaveiro','O único que sorriu no aeroporto.']]],
  'Paris Masters':[['Troféu em forma de árvore','Não precisa regar.'],[['Cadeado da ponte','Com as iniciais de você e da raquete.']]],
- 'ATP Finals':[['Fumaça no palco','Agora você só entra em casa assim.'],[['Gianduia de Turim','Acabou antes do hotel.']]]
+ 'ATP Finals':[['Fumaça no palco','Agora você só entra em casa assim.'],[['Gianduia de Turim','Acabou antes do hotel.']]],
+ 'Davis Cup':[['Volta olímpica com a bandeira','A torcida cantou o hino duas vezes. A segunda foi por sua causa.'],[['Vuvuzela autografada','Por alguém da arquibancada. Ninguém sabe quem.'],['Cachecol da seleção','Está calor, mas é pelo Brasil.']]],
+ 'Laver Cup':[['Cadeira de capitão','Com apoio para reclamar do juiz.'],[['Bronca do McEnrolado','Gravada. Ele não estava falando sério. Estava.'],['Toalha dos dois times','Metade azul, metade vermelha, toda molhada.']]],
+ 'Six Kings Slam':[['Raquete de ouro maciço','Pesa quatro quilos. Não serve para jogar.'],[['Tâmaras reais','Uma caixa. Cada uma tem mordomo.'],['Coroa de papelão','Do balcão de lanches da arena.']]],
+ 'Legends Exhibition':[['Raquete de madeira assinada','Por quatro lendas e um cupim.'],[['Foto em preto e branco','Você saiu piscando em 1978.'],['Munhequeira de 1985','Nunca foi lavada. É histórica.']]]
 };
 /* [quem, mensagem]; famosos são paródias inventadas */
 const RECADO={
@@ -1188,7 +1217,7 @@ function ganha(win,s){
 /* Níveis que dependem do torneio que acabou, e o maior título da carreira */
 function sobe1(win,s,tr){
   const n=tr=='g'&&s.got>=s.n-1?s.i*2+1:win&&tr=='f'?9:win&&tr=='i'?11:win&&tr=='c'?13:0;C.nv=Math.max(C.nv||0,n);
-  if(win){const p={g:0,f:10,i:20,c:40,a:1000}[tr]+s.cat.p[s.n]+s.i/20;if(!C.mt||p>=C.mt[1])C.mt=[s.t.n,p]}
+  if(win){const p={g:0,f:10,i:20,c:40,a:1000}[tr]+(s.cat.v||s.cat.p[s.n])+s.i/20;if(!C.mt||p>=C.mt[1])C.mt=[s.t.n,p]}
 }
 /* Leva o que o torneio rendeu para um ponto salvo antes dele */
 const junta=txt=>{const a=JSON.parse(txt);a.conq=C.conq;a.usa=C.usa;a.nv=C.nv;a.med=C.med;a.col=C.col;a.money+=premio.cash;return JSON.stringify(a)};
@@ -1207,7 +1236,7 @@ function medalha(q,o){
   g=was;return c;
 }
 /* Aura: a mesma conta para todo mundo. Soma o que a carreira já fez; gastar dinheiro não tira aura */
-const partesAura=c=>({Nível:grau(c)*200,Títulos:(c.titles||0)*100+(c.slams||0)*1000,Dinheiro:Math.round(12*Math.sqrt(c.money+(c.gasto||0))),Bens:(c.bens||[]).reduce((t,id)=>t+60+Math.round(5*Math.sqrt((peca(id)||{p:0}).p)),0),Coleção:Object.keys(colDe(c)).length*150,'One Point Slam':(c.des?c.des.v:0)*100,Convites:c.au||0});
+const partesAura=c=>({Nível:grau(c)*200,Títulos:(c.titles||0)*100+(c.slams||0)*1000,Dinheiro:Math.round(12*Math.sqrt(c.money+(c.gasto||0))),Bens:(c.bens||[]).reduce((t,id)=>t+60+Math.round(5*Math.sqrt((peca(id)||{p:0}).p)),0),Coleção:Object.keys(colDe(c)).length*150,Especiais:c.ea||0,'One Point Slam':(c.des?c.des.v:0)*100,Convites:c.au||0});
 const aura=c=>c&&c.tour?Object.values(partesAura(c)).reduce((a,b)=>a+b,0):0;
 /* No ranking, a aura vem junto do visual; de quem ainda não abriu esta versão, sai uma estimativa */
 const auraR=x=>{try{const v=JSON.parse(x.vis).aura;if(typeof v=='number'&&v>=0&&v<1e7)return Math.round(v)}catch(e){}return(x.nv||0)*200+(x.tit||0)*100+(x.slams||0)*1000+(x.col||0)*150+Math.round(12*Math.sqrt(Math.max(0,x.din||0)/1000))+(x.des||0)*100};
@@ -1226,7 +1255,20 @@ function abreVaga(){
   $('vS').onclick=()=>{if(mode!='convite'||$('vS').disabled)return;wake();$('vS').blur();if(sobra(a,C)){depoisHub=pinta;conquistas('c')}else vai()};$('vN').onclick=()=>{if(mode!='convite'||$('vN').disabled)return;$('vN').blur();vai()};
 }
 let depoisHub=null;
-const segueJogo=()=>{if((C.cv||[]).length)abreConvite(C.cv[0]);else if(vagas(C)>(C.vv||1)&&sobra(quem(C.at)||At,C))abreVaga();else after?close(after):go()};
+function abreEsp(){
+  const t=cur.t,c=document.createElement('canvas'),was=g,f=SURF[t.s],a=quem(C.at)||At;c.width=960;c.height=432;g=c.getContext('2d');g.scale(3,3);
+  try{const G=g.createLinearGradient(0,0,0,112);G.addColorStop(0,t.sky[0]);G.addColorStop(1,t.sky[1]);g.fillStyle=G;g.fillRect(0,0,320,144);if(t.night)for(let i=0;i<26;i++)circ('#ffffffb0',hash(i)*320,hash(i+50)*80,hash(i+9)*1.3+.3);
+    at(160,112,()=>MARK[t.mk](shade(t.fc,1.1),shade(t.fc,.8)),.4);rect(f.a,0,110,320,34);rect('#ffffffd0',0,128,320,2.5);
+    const n=t.bs.length;t.bs.forEach((_,i)=>{const o=giganteE(t,i),z=Math.min(.98,1.35-n*.07),x=n>4?118+i*36:150+i*(160/n);shadow2(x,138);at(x,138-(i%2?5:0),()=>person({...o.look,mad:1,smile:0},i*.8),-z,z)});
+    shadow2(44,139);const e={...vestido(C),...(t.veste||{})};at(44,139,()=>person(comRaquete({...e,smile:1}),.3),1.1/(e.ly||1));
+    if(t.velho){g.globalCompositeOperation='color';g.globalAlpha=.86;rect('#b08d57',0,0,320,144)}
+  }finally{g=was}
+  mode='convite';held=false;buf=0;$('toast').classList.remove('on');$('vK').textContent=`Torneio especial, ${C.year}`;$('vH').textContent=t.n;$('vI').replaceChildren(c);$('vT').textContent=`${t.h} ${t.t} Mais difícil que um Grand Slam.`;
+  $('vA').textContent=`${money(CAT[t.c].m[CAT[t.c].m.length-1]*cresce())} e +${num(t.au)} aura`;$('vS').textContent='Entrar em quadra';$('vN').hidden=true;trava($('vS'));show('conv');tone([392,523,659,784,1047],.1,'square',.06);
+  $('vS').onclick=()=>{if(mode!='convite'||$('vS').disabled)return;wake();$('vS').blur();C.ev=C.year*100+C.i;segueJogo()};
+}
+const shadow2=(x,y)=>{g.fillStyle='#00000040';g.beginPath();g.ellipse(x,y,20,4,0,0,7);g.fill()};
+const segueJogo=()=>{if((C.cv||[]).length)abreConvite(C.cv[0]);else if(vagas(C)>(C.vv||1)&&sobra(quem(C.at)||At,C))abreVaga();else if(after)close(after);else if(cur.t.esp&&C.ev!=C.year*100+C.i)abreEsp();else go()};
 /* ---------- Convites depois dos títulos: aceitar rende aura; recusar, não. C.cv guarda os que ainda não foram respondidos ---------- */
 const atrasados=tr=>tr=='g'?['nautico','golfe','central'].slice(0,Math.max(0,C.i-1)):['nautico','golfe','central','dupla','saque','romero'];
 const CONV={
@@ -1960,6 +2002,14 @@ const MARK={
  wheel(a,b){circ('#ffffff30',0,-160,130);g.strokeStyle='#fff';g.lineWidth=6;g.beginPath();g.arc(0,-160,130,0,7);g.stroke();for(let i=0;i<12;i++){const q=i*Math.PI/6+clock*.12,x=Math.cos(q)*130,z=-160+Math.sin(q)*130;line('#ffffffb0',2,0,-160,x,z);rect(['#ff6b4a','#ffd24a','#3ec6e0'][i%3],x-9,z,18,16,5)}line(b,9,-60,0,0,-160,60,0);circ(b,0,-160,11)},
  empire(a,b){[[-190,150],[-128,210],[70,190],[134,130]].forEach(([x,h],k)=>{rect(a,x,-h,54,h);rect(b,x+34,-h,20,h);for(let i=0;i<h/20-2;i++)for(let j=0;j<3;j++)if(hash(i*7+j+k*31)>.45)rect('#ffd98a',x+7+j*14,-h+12+i*20,6,9)});rect(a,-52,-190,104,190);rect(a,-36,-250,72,70);rect(a,-20,-290,40,50);rect(b,16,-190,36,190);rect(b,12,-250,24,70);line(a,5,0,-290,0,-350);for(let i=0;i<8;i++)for(let j=0;j<5;j++)if(hash(i*5+j)>.35)rect('#ffd98a',-44+j*17,-178+i*20,7,10)},
  pearl(a,b){line(a,12,-44,0,0,-120,44,0);rect(a,-9,-290,18,290);circ('#f0588f',0,-110,38);circ('#ffffff50',-12,-122,14);circ('#f0588f',0,-226,25);circ('#ffffff50',-8,-234,9);line('#ffb0c8',5,0,-290,0,-350);poly(a,110,0,110,-250,150,-290,168,-270,168,0);poly(b,140,-282,150,-290,168,-270,168,0,140,0);rect(a,-190,-170,60,170,8);rect(b,-150,-170,20,170,6)},
+ davis(a,b){for(const[x,c1,c2]of[[-210,'#1f9e5a','#ffd23c'],[-150,'#fff','#c8202c'],[150,'#2459b8','#fff'],[210,'#1f9e5a','#c8202c']]){line('#e9eef0',5,x,0,x,-250);const w=Math.sin(clock*3+x)*5;poly(c1,x,-248,x+52,-244+w,x+52,-212+w,x,-216);poly(c2,x,-230,x+52,-226+w,x+52,-212+w,x,-216)}
+  rect('#7a4a2a',-92,-34,184,34,4);rect('#5b3520',-78,-62,156,30,4);rect('#a06a3c',-70,-56,140,8);rect('#c9d3da',-22,-112,44,52,4);poly('#dfe7ec',-96,-206,96,-206,62,-130,26,-108,-26,-108,-62,-130);poly('#aebbc4',30,-206,96,-206,62,-130,26,-108,10,-108);g.fillStyle='#f3f7fa';g.beginPath();g.ellipse(0,-206,98,13,0,0,7);g.fill();g.fillStyle='#93a3ae';g.beginPath();g.ellipse(0,-205,84,8,0,0,7);g.fill();g.strokeStyle='#c9d3da';g.lineWidth=9;for(const q of[-1,1]){g.beginPath();g.arc(q*94,-172,22,q>0?-1.5:1.6,q>0?1.6:4.6);g.stroke()}},
+ laver(a,b){for(const[q,c,e]of[[-1,'#2459b8','#16387a'],[1,'#c8202c','#7e121b']]){rect(c,q<0?-190:40,-210,150,210);rect(e,q<0?-76:154,-210,36,210);for(let i=0;i<8;i++)for(let j=0;j<4;j++)if(hash(i*4+j+q*9)>.3)rect('#ffffff90',(q<0?-178:52)+j*24,-196+i*24,12,11)}
+  poly('#ffffff22',-10,-300,-120,0,-40,0);poly('#ffffff22',10,-300,40,0,120,0);rect('#dfe4ea',-34,-60,68,60);rect('#16202b',-26,-52,52,8);poly('#dfe7ec',-34,-168,34,-168,20,-88,-20,-88);rect('#c9d3da',-8,-90,16,32);rect('#f3f7fa',-38,-174,76,9,3)},
+ reis(a,b){for(const x of[-210,130]){rect('#e8d3a0',x,-130,84,130);rect('#c9ad70',x+56,-130,28,130);g.fillStyle='#e0b84a';g.beginPath();g.ellipse(x+42,-130,44,46,0,Math.PI,0);g.fill();line('#e0b84a',4,x+42,-174,x+42,-200);for(let i=0;i<3;i++){g.fillStyle='#5a3a1c';g.beginPath();g.roundRect(x+8+i*26,-74,16,40,[8,8,0,0]);g.fill()}}
+  rect('#f2e2b8',-96,-96,192,96);rect('#d6bd82',50,-96,46,96);g.fillStyle='#5a3a1c';g.beginPath();g.roundRect(-22,-66,44,66,[22,22,0,0]);g.fill();
+  at(0,-96+Math.sin(clock*2)*4,()=>{poly('#ffd23c',-84,0,-98,-106,-48,-52,0,-132,48,-52,98,-106,84,0);poly('#d99a17',30,0,48,-52,98,-106,84,0);rect('#b87d10',-86,-16,172,20,4);for(const[x,z,c]of[[-98,-108,'#c8202c'],[0,-136,'#3ec6e0'],[98,-108,'#c8202c']])circ(c,x,z,9);for(let i=-2;i<3;i++)circ(i%2?'#fff':'#2f8fc4',i*30,-6,5)})},
+ fama(a,b){rect('#efe6d0',-170,-22,340,22);rect('#dccfb0',-154,-40,308,18);for(let i=0;i<7;i++){const x=-140+i*43;rect('#f6efdd',x,-168,22,128);rect('#d3c5a2',x+14,-168,8,128);rect('#efe6d0',x-4,-174,30,8);rect('#efe6d0',x-4,-46,30,8)}rect('#efe6d0',-158,-196,316,24);poly('#f6efdd',-172,-196,0,-262,172,-196);poly('#dccfb0',-120,-202,0,-248,120,-202);at(0,-204,()=>racket(0,0,0,'#8a5a2c'),.62)},
  mole(a,b){rect(a,-70,-110,140,110);rect(b,30,-110,40,110);for(let i=0;i<6;i++)rect('#ffd98a',-60+i*21,-84,10,40,5);g.fillStyle=a;g.beginPath();g.moveTo(-62,-110);g.quadraticCurveTo(-50,-210,-14,-236);g.lineTo(14,-236);g.quadraticCurveTo(50,-210,62,-110);g.fill();g.fillStyle=b;g.beginPath();g.moveTo(0,-236);g.lineTo(14,-236);g.quadraticCurveTo(50,-210,62,-110);g.lineTo(20,-110);g.fill();rect(a,-10,-270,20,36);poly('#e8eefc',-8,-270,0,-352,8,-270)}
 };
 const shade=(h,k)=>(h.length<6?h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:0,'#')+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.substr(i,2),16)*k))).toString(16).padStart(2,'0')).join('');
@@ -1984,7 +2034,7 @@ function stand(t){
     [[24,'#ffd23c','#8a5a3c'],[46,'#3f8fc6','#f0c4a0'],[186,'#e2574c','#5e3b28'],[216,'#fff','#d99e74']].forEach(([x,k,h])=>{q.fillStyle='#f4f6f7';q.beginPath();q.roundRect(x-9,72,18,34,4);q.fill();q.fillStyle=k;q.beginPath();q.roundRect(x-7,78,14,22,5);q.fill();q.fillStyle=h;q.beginPath();q.arc(x,71,6.5,0,7);q.fill();q.fillStyle='#4a3426';q.beginPath();q.arc(x,69.5,6.5,3.1,6.3);q.fill()});
     return tiles[t.n]=c;
   }
-  const s=SURF[t.s],cs=t.night?['#e8b48c','#8f6bb5','#f2dfe0','#5b87c9','#c75f7e','#6b4a3a']:['#fff','#ffd24a','#f07a5a','#6fbbe0','#f2c9a8','#7a5240'];
+  const s=SURF[t.s],cs=t.tor?t.tor:t.night?['#e8b48c','#8f6bb5','#f2dfe0','#5b87c9','#c75f7e','#6b4a3a']:['#fff','#ffd24a','#f07a5a','#6fbbe0','#f2c9a8','#7a5240'];
   q.fillStyle=shade(s.d,.85);q.fillRect(0,0,240,120);
   for(let r=0;r<6;r++){q.fillStyle=shade(s.d,1+r*.07);q.fillRect(0,14+r*18,240,18);
     for(let i=0;i<20;i++){const k=r*41+i,x=i*12+(r%2)*6,yy=22+r*18+hash(k)*3;if(hash(k+9)<.1)continue;q.fillStyle=cs[hash(k+3)*cs.length|0];q.beginPath();q.roundRect(x-4,yy+2,9,10,3);q.fill();q.fillStyle=['#f0c4a0','#8a5a3c','#d99e74','#5e3b28'][hash(k+5)*4|0];q.beginPath();q.arc(x,yy,3.6,0,7);q.fill()}}
@@ -2223,7 +2273,7 @@ function draw(){
   g.setTransform(S,0,0,S,0,0);
   if(shake)g.translate(rnd(-shake,shake),rnd(-shake,shake)*.6);
   const sx=x=>x-d+HX;
-  const HERO=comRaquete(vestido(C));
+  const HERO=comRaquete({...vestido(C),...(cur.t.veste&&mode!='intro'?cur.t.veste:0)});
   const vis=segs.filter(s=>sx(s.x1)>-300&&sx(s.x0)<W+200);
   vis.forEach(s=>{const a=Math.max(-20,sx(s.x0)),b=Math.min(W+20,sx(s.x1));if(b<=a)return;g.save();g.beginPath();g.rect(a,-20,b-a+1,H+40);g.clip();scene(s);g.restore()});
   if(mode!='intro')vis.forEach(s=>{for(const o of s.obs)if(o.o.hole&&!(s.wo&&o.x>d+40)){const x=sx(o.x);if(x>-o.w-90&&x<W+o.w)buraco(x,o.w)}});
@@ -2231,7 +2281,7 @@ function draw(){
   if(mode!='intro')vis.forEach(s=>{
     for(const o of s.obs){const x=HX+(o.x-d)*(1+o.o.r);if(o.sumiu||o.o.hole||x<-90||x>W+120||(s.wo&&o.x>d+40))continue;const oz=o.o.boss?1:o.z||1;
       shadow(x,o.o.w*oz*.55,Math.min(330,o.y));g.globalAlpha=o.hit?.35:o.dor&&clock-o.dor<.06?.45:1;at(x,GY-o.y+1,()=>DR[o.type](o),FLIP.includes(o.type)?-oz:oz,oz);g.globalAlpha=1;
-      if(o.o.boss&&!o.hit)placa(o.o.n,x,Math.max(26,GY-o.o.h*1.13-18));
+      if(o.o.boss&&!o.hit)placa(o.o.n,x,Math.max(26,GY-o.o.h*(o.o.look.coroa?1.34:1.13)-18));
       if(o.o.say&&!o.mute&&!o.hit&&x>HX-10)bubble(o.o.say,Math.min(x,Math.max(x-30,W-90)),GY-94)}
     for(const b of s.balls)if(b.on){const x=sx(b.x);if(x>-30&&x<W+30)ballAt(x,GY-b.y+Math.sin(clock*4+b.x)*3)}
     for(const b of s.items)if(b.on){const x=sx(b.x);if(x<-30||x>W+30)continue;const z=GY-b.y+Math.sin(clock*4+b.x)*2;b.k=='pw'?at(x,z,()=>selPw(b.id),1.1):b.k=='ou'?at(x,z,()=>{raios(34,8,'#fff3b066',clock);barraOuro()},1.1):b.k=='des'?at(x,z,()=>selDes(),1.05):b.k=='col'?at(x,z,()=>{circ('#ffd23c60',0,0,44+Math.sin(clock*6)*4);ouro(b.id)},1.05):b.k=='nt'?at(x,z,()=>{g.rotate(Math.sin(clock*3+b.x)*.12);nota()}):at(x,z,()=>{circ('#ffffff50',0,0,25);g.rotate(Math.sin(clock*3)*.2+.5);racket(0,24,0,'#f2c21c')})}
@@ -2251,6 +2301,9 @@ function draw(){
   if(dizzy)for(let i=0;i<4;i++){const q=clock*5+i*1.57;circ('#ffd52e',HX+2+Math.cos(q)*22,GY-y-92+Math.sin(q)*6,4)}
   clima();
   for(const p of fx)rect(p.c,p.x,p.y,p.s,p.s,2);
+  if(cur.t.velho&&mode!='intro'){ /* filme antigo */
+    g.save();g.globalCompositeOperation='color';g.globalAlpha=.86;g.fillStyle='#b08d57';g.fillRect(-20,-20,W+40,H+40);g.restore();
+    const q=Math.floor(clock*12);for(let i=0;i<3;i++){const x=hash(q+i*7)*W;if(hash(q*3+i)>.45)line('#ffffff55',1,x,0,x+4,H)}for(let i=0;i<7;i++)circ(i%2?'#00000050':'#ffffff60',hash(q*5+i)*W,hash(q*9+i)*H,hash(q+i)*2.2+.5);rect(`rgba(40,26,8,${.05+hash(q)*.05})`,-20,-20,W+40,H+40)}
   if(PW&&mode!='intro'&&!dead)barraPw();
   g.font="400 22px Anton,Impact,sans-serif";g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   for(const p of pops){const x=sx(p.x)+20,z=Math.max(24,GY-p.y-26-(1-p.l)*36);g.globalAlpha=Math.min(1,p.l*3);g.strokeStyle=INK;g.lineWidth=5;g.strokeText(p.t,x,z);g.fillStyle='#fff';g.fillText(p.t,x,z);g.globalAlpha=1}
